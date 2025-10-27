@@ -1,0 +1,8 @@
+﻿<UserControl x:Class="Lingy.UI.Controls.Ico"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="root">
+    <Viewbox Stretch="Uniform" Width="{Binding IconSize, ElementName=root}" Height="{Binding IconSize, ElementName=root}">
+        <ContentPresenter x:Name="IconPresenter" Content="{Binding Icon, ElementName=root}"/>
+    </Viewbox>
+</UserControl>

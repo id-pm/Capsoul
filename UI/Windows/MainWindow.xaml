@@ -1,0 +1,23 @@
+﻿<Window x:Class="Lingy.MainWindow" 
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+        xmlns:local="clr-namespace:Lingy" 
+        xmlns:ui="clr-namespace:Lingy.UI.Controls" 
+        mc:Ignorable="d" 
+        Title="Lingy" Height="450" Width="800" MinHeight="350">
+    <Window.Resources>
+
+    </Window.Resources>
+    <Grid>
+        <Grid x:Name="MainGrid" Background="#2A2A2A">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="MenuColumn" Width="70"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <ContentControl x:Name="MainContent" Grid.Column="1"/>
+            <ui:MenuControl x:Name="MenuControl" Grid.Column="0"/>
+        </Grid>
+    </Grid>
+</Window>   

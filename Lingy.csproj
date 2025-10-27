@@ -1,0 +1,37 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+
+    <!-- Створюємо один файл -->
+    <PublishSingleFile>true</PublishSingleFile>
+
+
+    <!-- Тиша й чистота -->
+    <DebugType>none</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+
+    <!-- Щоб не тягнуло pdb -->
+    <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>
+    <CopyOutputPdbFiles>false</CopyOutputPdbFiles>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+<PropertyGroup Condition="'$(Configuration)'=='Debug'">
+  <DebugType>full</DebugType>
+  <DebugSymbols>true</DebugSymbols>
+</PropertyGroup>
+<ItemGroup>
+  <Page Remove="Resources\ColorsIco.xaml" />
+</ItemGroup>
+<ItemGroup>
+  <PackageReference Include="SmartFormat.NET" Version="3.6.1" />
+</ItemGroup>
+<ItemGroup>
+  <Resource Include="Resources\ColorsIco.xaml">
+    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+  </Resource>
+</ItemGroup>
+</Project>
