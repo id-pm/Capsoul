@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:local="clr-namespace:Lingy.UI.Controls"
+             xmlns:local="clr-namespace:Lingy"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800" Loaded="UserControl_Loaded">
     
@@ -19,8 +19,8 @@
             <Setter Property="LayoutTransform">
                 <Setter.Value>
                     <ScaleTransform x:Name="scale" 
-                                    ScaleX="{Binding Zoom, RelativeSource={RelativeSource AncestorType=UserControl}}" 
-                                    ScaleY="{Binding Zoom, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+                                    ScaleX="{Binding Zoom, Source={x:Static local:AppState.Instance}, Mode=TwoWay}" 
+                                    ScaleY="{Binding Zoom, Source={x:Static local:AppState.Instance}, Mode=TwoWay}"/>
                 </Setter.Value>
             </Setter>
             <Setter Property="Template">
@@ -105,10 +105,10 @@
     </UserControl.Resources>
 
     <Border CornerRadius="8"  Background="#7FBEBEBE"
-            Width="{Binding WidthPanel, RelativeSource={RelativeSource AncestorType=UserControl}}"
+            Width="{Binding WidthPanel, Source={x:Static local:AppState.Instance}, Mode=TwoWay}"
             VerticalAlignment="Top"
             >
-        <ItemsControl x:Name="ButtonList" ItemsSource="{Binding Buttons, ElementName=Root}">
+        <ItemsControl x:Name="ButtonList" ItemsSource="{Binding Buttons, Source={x:Static local:AppState.Instance}}">
             <ItemsControl.ItemsPanel>
                 <ItemsPanelTemplate>
                     <WrapPanel IsItemsHost="True" Orientation="Horizontal"/>

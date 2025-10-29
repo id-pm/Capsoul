@@ -1,12 +1,11 @@
-﻿using Lingy.UI.Controls;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
-using System.Windows.Threading;
+using System.Windows;
 
 namespace Lingy
 {
@@ -147,8 +146,6 @@ namespace Lingy
         private static Dictionary<Key, string> _dictionary;
         private static PopupWindow popup;
         private static TextSnippetWindow textSnippetWindow;
-        private Thread _uiThread;
-        private TaskCompletionSource<bool> _readyTcs = new();
         private static int count = 0;
         private static string textInClipboard = "";
         private static int shiftCount = 0;
@@ -200,23 +197,15 @@ namespace Lingy
         {
             if (IsRunning) return Task.CompletedTask;
             IsRunning = true;
-            _uiThread = new Thread(() =>
-            {
-                Dispatcher.CurrentDispatcher.BeginInvoke(new Action(() =>
-                {
-                    popup = new PopupWindow();
-                    popup.HidePopup();
-                    textSnippetWindow = new TextSnippetWindow();
-                    textSnippetWindow.HidePopup();
-                    _readyTcs.TrySetResult(true);
-                }));
-                Dispatcher.Run();
-            });
-            _uiThread.SetApartmentState(ApartmentState.STA);
-            _uiThread.IsBackground = true;
-            _uiThread.Start();
             _hookID = SetHook(_proc);
-            return _readyTcs.Task;
+            Application.Current.Dispatcher.Invoke(() =>
+            {
+                popup = new PopupWindow();
+                popup.HidePopup();
+                textSnippetWindow = new TextSnippetWindow();
+                textSnippetWindow.HidePopup();
+            });
+            return Task.CompletedTask;
         }
 
         public Task StopAsync(CancellationToken token = default)
@@ -225,7 +214,6 @@ namespace Lingy
             UnhookWindowsHookEx(_hookID);
             IsRunning = false;
             popup.Dispatcher.Invoke(popup.Close);
-            System.Windows.Threading.Dispatcher.FromThread(_uiThread)?.InvokeShutdown();
             return Task.CompletedTask;
         }
         public HookService(Dictionary<Key, string> dictionary)

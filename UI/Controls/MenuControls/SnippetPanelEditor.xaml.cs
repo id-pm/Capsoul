@@ -4,23 +4,23 @@ using System.Windows.Controls;
 namespace Lingy.UI.Controls.MenuControls
 {
     /// <summary>
-    /// Interaction logic for TextSnippetPanel.xaml
+    /// Interaction logic for SnippetPanelEditor.xaml
     /// </summary>
-    public partial class TextSnippetPanel : UserControl
+    public partial class SnippetPanelEditor : UserControl
     {
-        public TextSnippetPanel()
+        public SnippetPanelEditor()
         {
             InitializeComponent();
         }
 
         private void AddButton_Click(object sender, RoutedEventArgs e)
         {
-           // Menu.AddButton(TextInput.Text);
+           TSPanel.AddButton(TextInput.Text);
         }
 
         private void RemoveButton_Click(object sender, RoutedEventArgs e)
         {
-            //Menu.RemoveButton();
+            TSPanel.RemoveButton();
         }
     }
 }

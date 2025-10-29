@@ -38,6 +38,10 @@ namespace Lingy.UI.Controls
         public SliderWithTitle()
         {
             InitializeComponent();
+            ZoomSlider.PreviewMouseLeftButtonUp += (s, e) =>
+            {
+                AppState.Instance.SaveSettings();
+            };
         }
     }
 }

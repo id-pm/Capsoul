@@ -60,9 +60,9 @@ namespace Lingy.UI.Controls
     }
 
     /// <summary>
-    /// Interaction logic for TextSnippetPanel.xaml
+    /// Interaction logic for SnippetPanelEditor.xaml
     /// </summary>
-    public partial class TextSnippetPanel : UserControl
+    public partial class TextSnippetPanel : UserControl, INotifyPropertyChanged
     {
         public bool IsEditMode
         {
@@ -73,8 +73,10 @@ namespace Lingy.UI.Controls
         public static readonly DependencyProperty IsEditModeProperty =
             DependencyProperty.Register(nameof(IsEditMode), typeof(bool), typeof(TextSnippetPanel), new PropertyMetadata(false));
        
-        public static ObservableCollection<MenuButton> Buttons { get; } = [];
+        
         public event EventHandler<string> OnClick;
+        public event PropertyChangedEventHandler PropertyChanged;
+
         private Point _startPoint;
         private Button _draggedButton;
         private bool _isDragging = false;
@@ -82,9 +84,13 @@ namespace Lingy.UI.Controls
         public double Zoom
         {
             get => (double)GetValue(ZoomProperty);
-            set => SetValue(ZoomProperty, value);
+            set {
+                SetValue(ZoomProperty, value);
+                OnPropertyChanged(nameof(Zoom));
+            }
         }
-
+        protected void OnPropertyChanged(string propertyName)
+            => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         public static readonly DependencyProperty ZoomProperty =
             DependencyProperty.Register(nameof(Zoom), typeof(double), typeof(TextSnippetPanel),
                 new PropertyMetadata(1.0));
@@ -95,26 +101,19 @@ namespace Lingy.UI.Controls
         //}
 
         //public static readonly DependencyProperty HeightPanelProperty =
-        //    DependencyProperty.Register(nameof(HeightPanel), typeof(int), typeof(TextSnippetPanel),
+        //    DependencyProperty.Register(nameof(HeightPanel), typeof(int), typeof(SnippetPanelEditor),
         //        new PropertyMetadata(450));
-        public double WidthPanel
-        {
-            get => (double)GetValue(WidthPanelProperty);
-            set => SetValue(WidthPanelProperty, value);
-        }
-
-        public static readonly DependencyProperty WidthPanelProperty =
-            DependencyProperty.Register(nameof(WidthPanel), typeof(int), typeof(TextSnippetPanel),
-                new PropertyMetadata(800));
 
         public TextSnippetPanel()
         {
             InitializeComponent();
-            Buttons.Add(new MenuButton { Text = "Dashboardasdasdasdas"});
-            Buttons.Add(new MenuButton { Text = "Settings"});
-            Buttons.Add(new MenuButton { Text = "About" });
-            ButtonList.ItemsSource = Buttons;
-            
+            DataContext = AppState.Instance;
+            //Buttons.Add(new MenuButton { Text = "Dashboardasdasdasdas"});
+            //Buttons.Add(new MenuButton { Text = "Settings"});
+            //Buttons.Add(new MenuButton { Text = "About" });
+            //ButtonList.ItemsSource = Buttons;
+            AppState.Buttons.Add(new MenuButton { Text = "Dashboardasdasdasdas" });
+
         }
 
         private void UserControl_Loaded(object sender, RoutedEventArgs e)
@@ -208,7 +207,7 @@ namespace Lingy.UI.Controls
             if (hoveredButton != null && hoveredButton != _draggedButton)
             {
                 MoveCursorRelativeToButton(_draggedButton, hoveredButton);
-                Buttons.Move(Buttons.IndexOf(_draggedButton.DataContext as MenuButton), Buttons.IndexOf(hoveredButton.DataContext as MenuButton));
+                //Buttons.Move(Buttons.IndexOf(_draggedButton.DataContext as MenuButton), Buttons.IndexOf(hoveredButton.DataContext as MenuButton));
             }
         }
 
@@ -219,7 +218,7 @@ namespace Lingy.UI.Controls
 
         public void AddButton(string text)
         {
-            Buttons.Add(new MenuButton { Text = text});
+            //Buttons.Add(new MenuButton { Text = text});
         }
 
         public void RemoveButton()

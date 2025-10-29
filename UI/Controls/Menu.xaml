@@ -5,6 +5,8 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:anim="clr-namespace:Lingy.UI.Animations"
              xmlns:ui="clr-namespace:Lingy.UI.Controls"
+             xmlns:local="clr-namespace:Lingy"
+             DataContext="{x:Static local:AppState.Instance}"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="200">
     <UserControl.Resources>
@@ -16,7 +18,7 @@
             <Setter Property="HorizontalContentAlignment" Value="Left"/>
             <Setter Property="BorderBrush" Value="Transparent"/>
             <Setter Property="Margin" Value="5"/>
-            <Setter Property="Height" Value="{DynamicResource MinButtonSize}"/>
+            <Setter Property="Height" Value="{Binding MinButtonSize}"/>
             <Setter Property="HorizontalAlignment" Value="Stretch"/>
             <Setter Property="Template">
                 <Setter.Value>
@@ -92,9 +94,9 @@
             </Grid.RowDefinitions>
 
             <StackPanel Grid.Row="0">
-                <Button Width="{DynamicResource MinButtonSize}" MaxWidth="{DynamicResource MinButtonSize}" HorizontalAlignment="Left" Click="ToggleMenu_Click" Tag="Menu"/>
+                <Button Width="{Binding MinButtonSize}" MaxWidth="{Binding MinButtonSize}" HorizontalAlignment="Left" Click="ToggleMenu_Click" Tag="Menu"/>
                 <Button/>
-                <Button Content="TextSnippetPanel"/>
+                <Button Content="SnippetPanelEditor"/>
                 <Button Content="About"/>
             </StackPanel>
 
