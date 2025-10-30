@@ -13,11 +13,11 @@
     <Grid>
         <Grid x:Name="MainGrid" Background="#2A2A2A">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition x:Name="MenuColumn" Width="70"/>
-                <ColumnDefinition Width="*"/>
+                <ColumnDefinition x:Name="MenuColumn" Width="Auto"/>
+                <ColumnDefinition/>
             </Grid.ColumnDefinitions>
             <ContentControl x:Name="MainContent" Grid.Column="1"/>
-            <ui:MenuControl x:Name="MenuControl" Grid.Column="0"/>
+            <ui:MenuControl x:Name="MenuControl" Grid.Column="0" HorizontalContentAlignment="Left"/>
         </Grid>
     </Grid>
 </Window>   

@@ -1,11 +1,13 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
 
-namespace Lingy.UI.Controls.MenuControls
+namespace Lingy.UI.Controls.MenuItems
 {
     /// <summary>
     /// Interaction logic for SnippetPanelEditor.xaml
     /// </summary>
+
+    [MenuPage("Snippet Panel Editor", "Settings")]
     public partial class SnippetPanelEditor : UserControl
     {
         public SnippetPanelEditor()

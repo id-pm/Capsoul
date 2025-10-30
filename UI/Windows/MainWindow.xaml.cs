@@ -17,8 +17,8 @@ namespace Lingy
         {
             InitializeComponent();
             menuMinSize = MenuColumn.Width.Value;
-            MenuControl.ToggleMenuClicked += OnToggleMenuClicked;
-            MenuControl.MenuOptionSelected += MenuOptionSelected;
+            //MenuControl.ToggleMenuClicked += OnToggleMenuClicked;
+            //MenuControl.MenuOptionSelected += MenuOptionSelected;
             SizeChanged += MainWindow_SizeChanged;
         }
 
@@ -26,9 +26,7 @@ namespace Lingy
         {
             try
             {
-                string namespaceName = "Lingy.UI.Controls.MenuControls";
-
-                // Формуємо повну назву типу
+                string namespaceName = "Lingy.UI.Controls.MenuItems";
                 string fullTypeName = $"{namespaceName}.{e}";
 
                 // Пошук типу за назвою
@@ -70,21 +68,9 @@ namespace Lingy
         }
         private void UpdateMenuMode()
         {
-            if (_isOverlayMode)
-            {
-                MenuControl.HorizontalAlignment = HorizontalAlignment.Left;
-                MenuColumn.Width = new GridLength(0);
-                Grid.SetColumnSpan(MenuControl, 2);
-            }
-            else
-            {
-                MenuControl.Width = Double.NaN;
-                MenuControl.Height = Double.NaN;
-                MenuControl.HorizontalAlignment = HorizontalAlignment.Stretch;
-                MenuControl.VerticalAlignment = VerticalAlignment.Stretch;
-                Grid.SetColumnSpan(MenuControl, 1);
-            }
-            SetMenuSize(!_isMenuOpen);
+            MenuControl.IsMenuPinned(!_isOverlayMode);
+            Grid.SetColumnSpan(MenuControl, _isOverlayMode ? 2 : 1);
+            //SetMenuSize(!_isMenuOpen);
         }
         private void OnToggleMenuClicked(object sender, EventArgs e)
         {

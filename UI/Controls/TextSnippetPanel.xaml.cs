@@ -9,7 +9,7 @@ using System.Windows.Input;
 
 namespace Lingy.UI.Controls
 {
-    public class MenuButton : INotifyPropertyChanged
+    public class SnippetButton : INotifyPropertyChanged
     {
         private bool _isDashed;
         public bool IsDashed
@@ -49,6 +49,20 @@ namespace Lingy.UI.Controls
                 {
                     _text = value;
                     OnPropertyChanged(nameof(Text));
+                }
+            }
+        }
+
+        private string _pageName;
+        public string PageName
+        {
+            get => _pageName;
+            set
+            {
+                if (_pageName != value)
+                {
+                    _pageName = value;
+                    OnPropertyChanged(nameof(PageName));
                 }
             }
         }
@@ -108,11 +122,11 @@ namespace Lingy.UI.Controls
         {
             InitializeComponent();
             DataContext = AppState.Instance;
-            //Buttons.Add(new MenuButton { Text = "Dashboardasdasdasdas"});
-            //Buttons.Add(new MenuButton { Text = "Settings"});
-            //Buttons.Add(new MenuButton { Text = "About" });
+            //Buttons.Add(new SnippetButton { Text = "Dashboardasdasdasdas"});
+            //Buttons.Add(new SnippetButton { Text = "Settings"});
+            //Buttons.Add(new SnippetButton { Text = "About" });
             //ButtonList.ItemsSource = Buttons;
-            AppState.Buttons.Add(new MenuButton { Text = "Dashboardasdasdasdas" });
+            AppState.Buttons.Add(new SnippetButton { Text = "Dashboardasdasdasdas" });
 
         }
 
@@ -138,10 +152,10 @@ namespace Lingy.UI.Controls
                 if (button != null)
                 {
                     if (_selectedButton != null)
-                        (_selectedButton.DataContext as MenuButton).IsSelected = false;
+                        (_selectedButton.DataContext as SnippetButton).IsSelected = false;
                     _selectedButton = sender as Button;
-                    (_selectedButton.DataContext as MenuButton).IsDashed = false;
-                    (_selectedButton.DataContext as MenuButton).IsSelected = true;
+                    (_selectedButton.DataContext as SnippetButton).IsDashed = false;
+                    (_selectedButton.DataContext as SnippetButton).IsSelected = true;
                 }
             }
             _isDragging = false;
@@ -155,10 +169,10 @@ namespace Lingy.UI.Controls
             if(_draggedButton == null)
             {
                 _draggedButton = sender as Button;
-                MenuButton item = _draggedButton.DataContext as MenuButton;
+                SnippetButton item = _draggedButton.DataContext as SnippetButton;
                 item.IsDashed = true;
                 //Buttons.Remove(item);
-                //ButtonList.ItemsSource.Cast<MenuButton>().ToList().Remove(button);
+                //ButtonList.ItemsSource.Cast<SnippetButton>().ToList().Remove(button);
                 _startPoint = e.GetPosition(null);
             }
 
@@ -170,7 +184,7 @@ namespace Lingy.UI.Controls
             {
                 _isDragging = true;
                 Button button = sender as Button;
-                MenuButton data = button.DataContext as MenuButton;
+                SnippetButton data = button.DataContext as SnippetButton;
                 data.IsDashed = true;
                 data.IsSelected = false;
                 DragDropEffects result = DragDrop.DoDragDrop(button, data, DragDropEffects.Move);
@@ -183,16 +197,16 @@ namespace Lingy.UI.Controls
             if (_draggedButton == null) return;
             if(_draggedButton == _selectedButton)
             {
-                (_selectedButton.DataContext as MenuButton).IsSelected = true;
+                (_selectedButton.DataContext as SnippetButton).IsSelected = true;
             }
-            (_draggedButton.DataContext as MenuButton).IsDashed = false;
+            (_draggedButton.DataContext as SnippetButton).IsDashed = false;
             _draggedButton = null;
         }
 
         private void Button_Drop(object sender, DragEventArgs e)
         {
-            //MenuButton source = e.Data.GetData(typeof(MenuButton)) as MenuButton;
-            //MenuButton target = (sender as Button).DataContext as MenuButton;
+            //SnippetButton source = e.Data.GetData(typeof(SnippetButton)) as SnippetButton;
+            //SnippetButton target = (sender as Button).DataContext as SnippetButton;
 
             //int sourceIndex = Buttons.IndexOf(source);
             //int targetIndex = Buttons.IndexOf(target);
@@ -207,7 +221,7 @@ namespace Lingy.UI.Controls
             if (hoveredButton != null && hoveredButton != _draggedButton)
             {
                 MoveCursorRelativeToButton(_draggedButton, hoveredButton);
-                //Buttons.Move(Buttons.IndexOf(_draggedButton.DataContext as MenuButton), Buttons.IndexOf(hoveredButton.DataContext as MenuButton));
+                //Buttons.Move(Buttons.IndexOf(_draggedButton.DataContext as SnippetButton), Buttons.IndexOf(hoveredButton.DataContext as SnippetButton));
             }
         }
 
@@ -218,7 +232,7 @@ namespace Lingy.UI.Controls
 
         public void AddButton(string text)
         {
-            //Buttons.Add(new MenuButton { Text = text});
+            //Buttons.Add(new SnippetButton { Text = text});
         }
 
         public void RemoveButton()

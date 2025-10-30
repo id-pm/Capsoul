@@ -31,8 +31,8 @@
                                 BorderThickness="{TemplateBinding BorderThickness}">
                                 <StackPanel Orientation="Horizontal" Height="{DynamicResource MinButtonSize}" 
                                         VerticalAlignment="Center" HorizontalAlignment="Left">
-                                    <ui:Ico Value="{TemplateBinding Tag}" IconSize="40" Margin="8,0,0,0"/>
-                                    <TextBlock Text="{TemplateBinding Content}" 
+                                    <ui:Ico Value="{Binding Content.Icon, RelativeSource={RelativeSource TemplatedParent}}" IconSize="40" Margin="8,0,0,0"/>
+                                    <TextBlock Text="{Binding Content.Text, RelativeSource={RelativeSource TemplatedParent}}" 
                                            Margin="30,0,0,0" 
                                            VerticalAlignment="Center"/>
                                 </StackPanel>
@@ -82,27 +82,63 @@
             </Setter>
             <EventSetter Event="Click" Handler="SelectMenuOption"/>
         </Style>
+        
+        <Style x:Key="Border" TargetType="Border">
+            <Setter Property="LayoutTransform">
+                <Setter.Value>
+                    <ScaleTransform x:Name="scale" 
+                        ScaleX="{Binding ZoomMenu, Source={x:Static local:AppState.Instance}, Mode=TwoWay}" 
+                        ScaleY="{Binding ZoomMenu, Source={x:Static local:AppState.Instance}, Mode=TwoWay}"/>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Background" Value="#1E1E1E"/>
+            <Setter Property="MinHeight" Value="250"/>
+            <Setter Property="MaxWidth" Value="300"/>
+            <Style.Triggers>
+
+                <DataTrigger  Value="False" Binding="{Binding IsMenuOpened}">
+                    <Setter Property="Width" Value="{Binding MinButtonSizeWithBorder}"/>
+                </DataTrigger>
+
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Value="False" Binding="{Binding IsMenuPinned}"/>
+                        <Condition Value="False" Binding="{Binding IsMenuOpened}"/>
+                    </MultiDataTrigger.Conditions>
+                    <Setter Property="Background" Value="Transparent"/>
+                    <Setter Property="Height" Value="{Binding MinButtonSizeWithBorder}"/>
+                    <Setter Property="MinHeight" Value="{Binding MinButtonSizeWithBorder}"/>
+                    <Setter Property="VerticalAlignment" Value="Top"/>
+                </MultiDataTrigger>
+            </Style.Triggers>
+        </Style>
     </UserControl.Resources>
 
-
-
-    <Border Grid.Column="0" MaxWidth="300" MinHeight="250" Background="#1E1E1E">
-        <Grid>
+    <Border Style="{StaticResource Border}">
+        <Grid x:Name="MenuOptions" >
             <Grid.RowDefinitions>
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
             <StackPanel Grid.Row="0">
-                <Button Width="{Binding MinButtonSize}" MaxWidth="{Binding MinButtonSize}" HorizontalAlignment="Left" Click="ToggleMenu_Click" Tag="Menu"/>
-                <Button/>
-                <Button Content="SnippetPanelEditor"/>
-                <Button Content="About"/>
+                <Button x:Name="MenuButton" Width="{Binding MinButtonSize}" MaxWidth="{Binding MinButtonSize}" HorizontalAlignment="Left" Click="ToggleMenu_Click" Tag="Menu"/>
             </StackPanel>
-
             <StackPanel Grid.Row="1">
-                <Button Content="Settings" Tag="Settings"/>
-                <Button Content="About2"/>
+                <StackPanel.Style>
+                    <Style TargetType="StackPanel">
+                        <Setter Property="Visibility" Value="Visible"/>
+                        <Style.Triggers>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Value="False" Binding="{Binding IsMenuPinned}"/>
+                                    <Condition Value="False" Binding="{Binding IsMenuOpened}"/>
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </MultiDataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </StackPanel.Style>
             </StackPanel>
         </Grid>
     </Border>

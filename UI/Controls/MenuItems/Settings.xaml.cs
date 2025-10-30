@@ -1,11 +1,12 @@
-﻿using System.Windows;
-using System.Windows.Controls;
+﻿using System.Windows.Controls;
 
-namespace Lingy.UI.Controls.MenuControls
+namespace Lingy.UI.Controls.MenuItems
 {
     /// <summary>
     /// Interaction logic for Settings.xaml
     /// </summary>
+    
+    [MenuPage("Settings", Panel = 1)]
     public partial class Settings : UserControl
     {
         public Settings()

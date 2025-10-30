@@ -46,5 +46,52 @@ namespace Lingy.Properties {
                 this["WidthPanel"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        public global::System.Collections.Specialized.StringCollection Buttons {
+            get {
+                return ((global::System.Collections.Specialized.StringCollection)(this["Buttons"]));
+            }
+            set {
+                this["Buttons"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("Dark")]
+        public string Theme {
+            get {
+                return ((string)(this["Theme"]));
+            }
+            set {
+                this["Theme"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool IsMenuOpened {
+            get {
+                return ((bool)(this["IsMenuOpened"]));
+            }
+            set {
+                this["IsMenuOpened"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("1")]
+        public double ZoomMenu {
+            get {
+                return ((double)(this["ZoomMenu"]));
+            }
+            set {
+                this["ZoomMenu"] = value;
+            }
+        }
     }
 }
