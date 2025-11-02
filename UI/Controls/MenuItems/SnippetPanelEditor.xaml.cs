@@ -17,12 +17,7 @@ namespace Lingy.UI.Controls.MenuItems
 
         private void AddButton_Click(object sender, RoutedEventArgs e)
         {
-           TSPanel.AddButton(TextInput.Text);
-        }
-
-        private void RemoveButton_Click(object sender, RoutedEventArgs e)
-        {
-            TSPanel.RemoveButton();
+            TextSnippetPanel.AddButton(TextInput.Text);
         }
     }
 }

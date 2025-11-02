@@ -1,12 +1,4 @@
-﻿<UserControl x:Class="Lingy.UI.Controls.TextSnippetPanel"
-             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:local="clr-namespace:Lingy"
-             mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800" Loaded="UserControl_Loaded">
-    
+﻿<UserControl x:Class="Lingy.UI.Controls.TextSnippetPanel" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local="clr-namespace:Lingy" mc:Ignorable="d" d:DesignHeight="450" d:DesignWidth="800" Loaded="UserControl_Loaded">
     <UserControl.Resources>
         <Style TargetType="Button">
             <Setter Property="Background" Value="#333"/>
@@ -15,12 +7,11 @@
             <Setter Property="HorizontalAlignment" Value="Stretch"/>
             <Setter Property="HorizontalContentAlignment" Value="Left"/>
             <Setter Property="Margin" Value="5"/>
-            <Setter Property="Height" Value="40"/>
+            <Setter Property="Height" Value="Auto"/>
+            <Setter Property="MaxWidth" Value="300"/>
             <Setter Property="LayoutTransform">
                 <Setter.Value>
-                    <ScaleTransform x:Name="scale" 
-                                    ScaleX="{Binding Zoom, Source={x:Static local:AppState.Instance}, Mode=TwoWay}" 
-                                    ScaleY="{Binding Zoom, Source={x:Static local:AppState.Instance}, Mode=TwoWay}"/>
+                    <ScaleTransform ScaleX="{Binding Zoom, Source={x:Static local:AppState.Instance}, Mode=TwoWay}" ScaleY="{Binding Zoom, Source={x:Static local:AppState.Instance}, Mode=TwoWay}"/>
                 </Setter.Value>
             </Setter>
             <Setter Property="Template">
@@ -31,7 +22,6 @@
                                 <TextBlock Text="{TemplateBinding Content}" Margin="10"/>
                             </Border>
                         </Grid>
-
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="BorderMain" Property="Background" Value="#4A90E2"/>
@@ -40,75 +30,17 @@
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding IsDashed}" Value="True">
-                    <Setter Property="Background" Value="Transparent"/>
-                    <Setter Property="BorderBrush" Value="White"/>
-                    <Setter Property="BorderThickness" Value="2"/>
-                    <Setter Property="Opacity" Value="0.4"/>
-                    <Setter Property="Template">
-                        <Setter.Value>
-                            <ControlTemplate TargetType="Button">
-                                <Grid>
-                                    <Rectangle 
-                                        Stroke="DodgerBlue"
-                                        StrokeThickness="2"
-                                        StrokeDashArray="3 2"
-                                        RadiusX="6" RadiusY="6"
-                                        
-                                        Fill="#333"/>
-                                    <ContentPresenter HorizontalAlignment="Center"
-                                                      VerticalAlignment="Center" Margin="10"
-                                                      />
-                                </Grid>
-                            </ControlTemplate>
-                        </Setter.Value>
-                    </Setter>
-                </DataTrigger>
-
-                <DataTrigger Binding="{Binding IsSelected}" Value="True">
-                    <Setter Property="Background" Value="Transparent"/>
-                    <Setter Property="BorderBrush" Value="White"/>
-                    <Setter Property="BorderThickness" Value="2"/>
-                    <Setter Property="Template">
-                        <Setter.Value>
-                            <ControlTemplate TargetType="Button">
-                                <Grid>
-                                    <Rectangle 
-                                        Stroke="Turquoise"
-                                        RadiusX="6" RadiusY="6"
-                                        Fill="#333"/>
-                                    <ContentPresenter HorizontalAlignment="Center"
-                                        VerticalAlignment="Center" Margin="10"/>
-                                </Grid>
-                            </ControlTemplate>
-                        </Setter.Value>
-                    </Setter>
-                </DataTrigger>
-            </Style.Triggers>
         </Style>
-        
-        <DataTemplate x:Key="EditButtonTemplate">
-            <Button Content="{Binding Text}"
-                PreviewMouseLeftButtonDown="Button_PreviewMouseLeftButtonDown"
-                PreviewMouseLeftButtonUp="Button_PreviewMouseLeftButtonUp"
-                PreviewMouseMove="Button_PreviewMouseMove"
-                AllowDrop="True"
-                Drop="Button_Drop"
-                DragOver="Button_DragOver"/>
-        </DataTemplate>
 
+        <DataTemplate x:Key="EditButtonTemplate">
+            <Button Content="{Binding Text}" PreviewMouseLeftButtonDown="Button_PreviewMouseLeftButtonDown" PreviewMouseLeftButtonUp="Button_PreviewMouseLeftButtonUp" PreviewMouseMove="Button_PreviewMouseMove" AllowDrop="True" DragOver="Button_DragOver"/>
+        </DataTemplate>
         <DataTemplate x:Key="NormalButtonTemplate">
-            <Button Content="{Binding Text}"
-                    Click="Button_Click"/>
+            <Button Content="{Binding Text}" Loaded="Button_Loaded" Unloaded="Button_Unloaded" Click="Button_Click"/>
         </DataTemplate>
     </UserControl.Resources>
-
-    <Border CornerRadius="8"  Background="#7FBEBEBE"
-            Width="{Binding WidthPanel, Source={x:Static local:AppState.Instance}, Mode=TwoWay}"
-            VerticalAlignment="Top"
-            >
-        <ItemsControl x:Name="ButtonList" ItemsSource="{Binding Buttons, Source={x:Static local:AppState.Instance}}">
+    <Border CornerRadius="8" Background="#7FBEBEBE" Width="{Binding WidthPanel, Source={x:Static local:AppState.Instance}, Mode=TwoWay}" VerticalAlignment="Top" >
+        <ItemsControl x:Name="ButtonList" Loaded="ButtonList_Loaded" ItemsSource="{Binding Buttons, Source={x:Static local:AppState.Instance}}">
             <ItemsControl.ItemsPanel>
                 <ItemsPanelTemplate>
                     <WrapPanel IsItemsHost="True" Orientation="Horizontal"/>

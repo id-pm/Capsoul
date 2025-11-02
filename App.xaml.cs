@@ -17,10 +17,16 @@ namespace Lingy
         private static Mutex _mutex;
         protected override async void OnStartup(StartupEventArgs e)
         {
+#if DEBUG
+            ShutdownMode = ShutdownMode.OnMainWindowClose;
+#else
+            ShutdownMode = ShutdownMode.OnExplicitShutdown;
+#endif
             //new TextSnippetWindow().ShowPopup();
             //Current.MainWindow = new MainWindow();
             //Current.MainWindow.Show();
             //return;
+
             if (!StartSingleInstanceCheck()) return;
 
             base.OnStartup(e);
@@ -122,6 +128,7 @@ namespace Lingy
         protected override async void OnExit(ExitEventArgs e)
         {
             await ServiceManager.StopAllAsync();
+            AppState.Instance.SaveSettings();
             base.OnExit(e);
         }
     }

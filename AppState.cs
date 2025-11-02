@@ -15,6 +15,18 @@ namespace Lingy
         {
             if (S.Buttons == null)
                 S.Buttons = new StringCollection();
+            if(S.Buttons.Count == 0)
+            {
+                S.Buttons.Add("Sample Snippet 1");
+                S.Buttons.Add("Sample Snippet 2");
+                S.Buttons.Add("Sample Snippet 5");
+                S.Save();
+            }
+            foreach(string btnText in S.Buttons)
+            {
+                Buttons.Add(new SnippetButton { Text = btnText });
+            }
+            Buttons.CollectionChanged += OnCollectionChanged;
         }
         public bool IsMenuOpened
         {
@@ -54,10 +66,46 @@ namespace Lingy
 
         public event PropertyChangedEventHandler PropertyChanged;
         protected void OnPropertyChanged(string name) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+        private void OnCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
+        {
+            switch (e.Action)
+            {
+                case NotifyCollectionChangedAction.Add:
+                    for (int i = 0; i < e.NewItems!.Count; i++)
+                    {
+                        var item = (SnippetButton)e.NewItems[i]!;
+                        int insertIndex = e.NewStartingIndex >= 0 ? e.NewStartingIndex + i : S.Buttons.Count;
+                        S.Buttons.Insert(insertIndex, item.Text);
+                    }
+                    break;
 
+                case NotifyCollectionChangedAction.Remove:
+                    foreach (SnippetButton item in e.OldItems!)
+                        S.Buttons.Remove(item.Text);
+                    break;
+
+                case NotifyCollectionChangedAction.Replace:
+                    for (int i = 0; i < e.NewItems!.Count; i++)
+                        S.Buttons[e.NewStartingIndex + i] = ((SnippetButton)e.NewItems[i])!.Text;
+                    break;
+
+                case NotifyCollectionChangedAction.Move:
+                    var movedItem = S.Buttons[e.OldStartingIndex];
+                    S.Buttons.RemoveAt(e.OldStartingIndex);
+                    S.Buttons.Insert(e.NewStartingIndex, movedItem);
+                    return;
+
+                case NotifyCollectionChangedAction.Reset:
+                    S.Buttons.Clear();
+                    foreach (var item in S.Buttons)
+                        S.Buttons.Add(item);
+                    break;
+            }
+            SaveSettings();
+        }
         public void SaveSettings()
         {
-            Properties.Settings.Default.Save();
+            S.Save();
         }
     }
 }

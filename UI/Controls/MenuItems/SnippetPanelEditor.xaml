@@ -20,9 +20,10 @@
             <ui:SliderWithTitle x:Name="WidthSlider" MinValue="100" MaxValue="1000" SliderValue="{Binding WidthPanel, Source={x:Static local:AppState.Instance}, Mode=TwoWay}"/>
         </StackPanel>
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center">
-            <TextBox x:Name="TextInput" TextWrapping="NoWrap" Text="TextBox" Width="120" Margin="10,0"/>
+            <Button>
+                <TextBox x:Name="TextInput" TextWrapping="NoWrap" Text="TextBox" Width="120" Margin="10,0"/>
+            </Button>
             <Button Content="Add" Width="80" Click="AddButton_Click" Margin="10,0"/>
-            <Button Content="Remove" Width="80" Click="RemoveButton_Click" Margin="10,0"/>
         </StackPanel>
 
     </Grid>

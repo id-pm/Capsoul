@@ -126,7 +126,7 @@ namespace Lingy
         // Блоки клавіш
         PrintScreen = 0x2C,
         ScrollLock = 0x91,
-        Pause = 0x13
+        Pause = 0x13,
     }
 
     internal class HookService : IAppService
@@ -136,13 +136,13 @@ namespace Lingy
         private const int WH_KEYBOARD_LL = 13;
         private const int WM_KEYDOWN = 0x0100;
         private const int WM_KEYUP = 0x0101;
+        private const int KEYEVENTF_EXTENDEDKEY = 0x1;
+        private const int KEYEVENTF_KEYUP = 0x2;
+
         private static bool capsLockState = false;
         private static bool needPressCaps = false;
         private static bool combination = false;
-        private const int KEYEVENTF_EXTENDEDKEY = 0x1;
-        private const int KEYEVENTF_KEYUP = 0x2;
-        private const int VK_SHIFT = 0x10;
-        private const byte VK_CAPITAL = 0x14;
+        private static bool isSnippetPanelOpened = false;
         private static Dictionary<Key, string> _dictionary;
         private static PopupWindow popup;
         private static TextSnippetWindow textSnippetWindow;
@@ -278,13 +278,24 @@ namespace Lingy
                 }
                 if(vkCode == (int)Key.Tab)
                 {
-                    if(capsLockState)
+                    if (capsLockState)
                     {
-                        combination = true;
+                        isSnippetPanelOpened = true;
                         textSnippetWindow.Dispatcher.BeginInvoke(textSnippetWindow.ShowPopup);
                         return (IntPtr)1;
                     }
                 }
+                if (isSnippetPanelOpened && ( vkCode == (int)Key.Left || vkCode == (int)Key.Right || vkCode == (int)Key.Up || vkCode == (int)Key.Down))
+                {
+                    textSnippetWindow.Dispatcher.BeginInvoke(textSnippetWindow.Pressed, (Key)vkCode);
+                    return (IntPtr)1;
+                }
+                if(isSnippetPanelOpened && vkCode == (int)Key.Enter)
+                {
+                    textSnippetWindow.Dispatcher.BeginInvoke(textSnippetWindow.Enter);
+                    return (IntPtr)1;
+                }
+
             }
             else if (wParam == (IntPtr)WM_KEYUP)
             {
@@ -300,7 +311,7 @@ namespace Lingy
                         {
                             int i = --count % translationOptions.Count;
                             if (translationOptions[i].Item2 != textInClipboard)
-                                ClipboardHelper.EnterText(translationOptions[i].Item2);
+                                ClipboardHelper.PasteText(translationOptions[i].Item2);
                         }
                         catch { }
                         translationOptions.Clear();
@@ -312,7 +323,13 @@ namespace Lingy
                     {
                         combination = false;
                         capsLockState = false;
-                        textSnippetWindow.Dispatcher.BeginInvoke(textSnippetWindow.HidePopup);
+                        return (IntPtr)1;
+                    }
+                    if(isSnippetPanelOpened)
+                    {
+                        isSnippetPanelOpened = false;
+                        capsLockState = false;
+                        textSnippetWindow.Dispatcher.Invoke(textSnippetWindow.HidePopup);
                         return (IntPtr)1;
                     }
                     if (!combination & capsLockState)
@@ -321,7 +338,6 @@ namespace Lingy
                         ToggleCapsLock();
                         return (IntPtr)1;
                     }
-
                 }
             }
             return CallNextHookEx(_hookID, nCode, wParam, lParam);
@@ -333,8 +349,7 @@ namespace Lingy
                 if (count == 0)
                 {
                     popup.ShowPopup();
-                    // Копіювання / читання з буфера теж краще робити асинхроно всередині UI або в Task
-                    textInClipboard = ClipboardHelper.GetSelectedTextSafe();
+                    textInClipboard = ClipboardHelper.GetSelectedText();
                     translationOptions = LayoutNormalizerService.DetectLanguageGroups(textInClipboard);
                 }
 
@@ -354,24 +369,24 @@ namespace Lingy
         {
             combination = true;
             capsLockState = false;
-            string text = ClipboardHelper.GetSelectedTextSafe();
+            string text = ClipboardHelper.GetSelectedText();
             if (string.IsNullOrEmpty(text)) return;
             if (text.Any(char.IsUpper))
-                ClipboardHelper.EnterText(text.ToLower());
+                ClipboardHelper.PasteText(text.ToLower());
             else
-                ClipboardHelper.EnterText(text.ToUpper());
+                ClipboardHelper.PasteText(text.ToUpper());
         }
         private static void InsertText(string text)
         {
-            string result = (GetKeyState(VK_SHIFT) & 0x8000) != 0 ? text.ToUpper() : text.ToLower();
+            string result = (GetKeyState((int)Key.Shift) & 0x8000) != 0 ? text.ToUpper() : text.ToLower();
             combination = true;
-            TextInserter.SendText(result);
+            ClipboardHelper.PasteText(result);
             
         }
         private static void ToggleCapsLock()
         {
-            keybd_event(VK_CAPITAL, 0x45, KEYEVENTF_EXTENDEDKEY, UIntPtr.Zero);
-            keybd_event(VK_CAPITAL, 0x45, KEYEVENTF_KEYUP, UIntPtr.Zero);      
+            keybd_event((int)Key.CapsLock, 0x45, KEYEVENTF_EXTENDEDKEY, UIntPtr.Zero);
+            keybd_event((int)Key.CapsLock, 0x45, KEYEVENTF_KEYUP, UIntPtr.Zero);      
         }
 
         [DllImport("user32.dll", CharSet = CharSet.Auto, SetLastError = true)]
@@ -394,89 +409,5 @@ namespace Lingy
 
         [DllImport("user32.dll", SetLastError = true)]
         private static extern void keybd_event(byte bVk, byte bScan, uint dwFlags, UIntPtr dwExtraInfo);
-        public class TextInserter
-        {
-            [StructLayout(LayoutKind.Sequential)]
-            struct INPUT
-            {
-                public uint type;
-                public InputUnion U;
-            }
-
-            [StructLayout(LayoutKind.Explicit)]
-            struct InputUnion
-            {
-                [FieldOffset(0)] public KEYBDINPUT ki;
-                [FieldOffset(0)] public MOUSEINPUT mi; // для повноти
-                [FieldOffset(0)] public HARDWAREINPUT hi;
-            }
-
-            [StructLayout(LayoutKind.Sequential)]
-            struct KEYBDINPUT
-            {
-                public ushort wVk;
-                public ushort wScan;
-                public uint dwFlags;
-                public uint time;
-                public IntPtr dwExtraInfo;
-            }
-
-            [StructLayout(LayoutKind.Sequential)]
-            struct MOUSEINPUT { public int dx, dy; public uint mouseData, dwFlags, time; public IntPtr dwExtraInfo; }
-            [StructLayout(LayoutKind.Sequential)]
-            struct HARDWAREINPUT { public uint uMsg, wParamL, wParamH; }
-
-            const uint INPUT_KEYBOARD = 1;
-            const uint KEYEVENTF_UNICODE = 0x0004;
-            const uint KEYEVENTF_KEYUP = 0x0002;
-
-            [DllImport("user32.dll", SetLastError = true)]
-            static extern uint SendInput(uint nInputs, [MarshalAs(UnmanagedType.LPArray), In] INPUT[] pInputs, int cbSize);
-
-            public static void SendText(string text)
-            {
-                foreach (char c in text)
-                {
-                    INPUT down = new INPUT
-                    {
-                        type = INPUT_KEYBOARD,
-                        U = new InputUnion
-                        {
-                            ki = new KEYBDINPUT
-                            {
-                                wVk = 0,
-                                wScan = c,
-                                dwFlags = KEYEVENTF_UNICODE,
-                                time = 0,
-                                dwExtraInfo = IntPtr.Zero
-                            }
-                        }
-                    };
-
-                    INPUT up = new INPUT
-                    {
-                        type = INPUT_KEYBOARD,
-                        U = new InputUnion
-                        {
-                            ki = new KEYBDINPUT
-                            {
-                                wVk = 0,
-                                wScan = c,
-                                dwFlags = KEYEVENTF_UNICODE | KEYEVENTF_KEYUP,
-                                time = 0,
-                                dwExtraInfo = IntPtr.Zero
-                            }
-                        }
-                    };
-
-                    INPUT[] inputs = new INPUT[] { down, up };
-                    uint sent = SendInput((uint)inputs.Length, inputs, Marshal.SizeOf(typeof(INPUT)));
-                    if (sent != inputs.Length)
-                        throw new Exception("SendInput failed: " + Marshal.GetLastWin32Error());
-
-                    System.Threading.Thread.Sleep(5);
-                }
-            }
-        }
     }
 }

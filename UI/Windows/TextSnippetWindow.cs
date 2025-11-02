@@ -1,14 +1,12 @@
 ﻿using Lingy.UI.Controls;
-using System;
-using System.Runtime.InteropServices;
-using System.Threading;
-using System.Windows.Threading;
-
+using System.Diagnostics;
+using System.Windows.Controls;
 
 namespace Lingy
 {
     public class TextSnippetWindow : CWindow
     {
+        private TextSnippetPanel _panel = new();
         public TextSnippetWindow()
         {
             
@@ -17,14 +15,13 @@ namespace Lingy
             //AllowsTransparency = false;
             //WindowStyle = System.Windows.WindowStyle.ToolWindow;
 #endif
-            TextSnippetPanel panel = new();
-            Content = panel;
-            panel.OnClick += Button_OnClick;
+            Content = _panel;
+            _panel.OnClick += Button_OnClick;
         }
 
         private void Button_OnClick(object sender, string e)
         {
-            HookService.TextInserter.SendText(e);
+            ClipboardHelper.PasteText(e);
         }
 
         public void ShowPopup()
@@ -35,7 +32,17 @@ namespace Lingy
 
         public void HidePopup()
         {
+            _panel.Unselect();
             Hide();
+        }
+
+        public void Pressed(Key key)
+        {
+            _panel.HandleArrowNavigation(key);
+        }
+        public void Enter()
+        {
+            _panel.Enter();
         }
     }
 }
