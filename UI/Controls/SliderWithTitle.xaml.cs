@@ -12,7 +12,6 @@ namespace Lingy.UI.Controls
         public static readonly DependencyProperty SliderValueProperty =
        DependencyProperty.Register("SliderValue", typeof(double), typeof(SliderWithTitle), 
            new FrameworkPropertyMetadata(1.0, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault));
-
         public double SliderValue
         {
             get => (double)GetValue(SliderValueProperty);
@@ -35,6 +34,14 @@ namespace Lingy.UI.Controls
         public static readonly DependencyProperty MaxValueProperty =
             DependencyProperty.Register(nameof(MaxValue), typeof(double), typeof(TextSnippetPanel),
                 new PropertyMetadata(double.NaN));
+        public string Text
+        {
+            get => (string)GetValue(TextProperty);
+            set => SetValue(TextProperty, value);
+        }
+        public static readonly DependencyProperty TextProperty = 
+            DependencyProperty.Register(nameof(Text), typeof(string), typeof(TextSnippetPanel), 
+                new PropertyMetadata(""));
         public SliderWithTitle()
         {
             InitializeComponent();

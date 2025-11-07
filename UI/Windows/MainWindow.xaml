@@ -16,7 +16,8 @@
                 <ColumnDefinition x:Name="MenuColumn" Width="Auto"/>
                 <ColumnDefinition/>
             </Grid.ColumnDefinitions>
-            <ContentControl x:Name="MainContent" Grid.Column="1"/>
+            <Frame x:Name="MainFrame" Grid.Column="1"/>
+            <ContentControl x:Name="MainContent"/>
             <ui:MenuControl x:Name="MenuControl" Grid.Column="0" HorizontalContentAlignment="Left"/>
         </Grid>
     </Grid>

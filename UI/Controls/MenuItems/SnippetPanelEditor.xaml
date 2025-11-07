@@ -5,6 +5,8 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:Lingy"
              xmlns:ui="clr-namespace:Lingy.UI.Controls"
+             xmlns:lex="http://wpflocalizeextension.codeplex.com"
+             xmlns:res="clr-namespace:Lingy.Resources"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
@@ -16,14 +18,22 @@
         <ui:TextSnippetPanel IsEditMode="True" Grid.Row="0" x:Name="TSPanel" VerticalAlignment="Center"
                         Zoom="{Binding Zoom, Source={x:Static local:AppState.Instance}, Mode=TwoWay}"/>
         <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center">
-            <ui:SliderWithTitle x:Name="ZoomSlider" MinValue="0.3" MaxValue="3" SliderValue="{Binding Zoom, Source={x:Static local:AppState.Instance}, Mode=TwoWay}"/>
-            <ui:SliderWithTitle x:Name="WidthSlider" MinValue="100" MaxValue="1000" SliderValue="{Binding WidthPanel, Source={x:Static local:AppState.Instance}, Mode=TwoWay}"/>
+            <ui:SliderWithTitle x:Name="ZoomSlider" 
+                                MinValue="0.3" MaxValue="3" 
+                                SliderValue="{Binding Zoom, Source={x:Static local:AppState.Instance}, Mode=TwoWay}"
+                                Text="{lex:Loc Zoom}"
+                                Width="200"/>
+            <ui:SliderWithTitle x:Name="WidthSlider" 
+                                MinValue="100" MaxValue="1000" 
+                                SliderValue="{Binding WidthPanel, Source={x:Static local:AppState.Instance}, Mode=TwoWay}"
+                                Text="{lex:Loc Width}"
+                                Width="200"/>
         </StackPanel>
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center">
             <Button>
                 <TextBox x:Name="TextInput" TextWrapping="NoWrap" Text="TextBox" Width="120" Margin="10,0"/>
             </Button>
-            <Button Content="Add" Width="80" Click="AddButton_Click" Margin="10,0"/>
+            <Button Content="{lex:Loc Add}" Width="80" Click="AddButton_Click" Margin="10,0"/>
         </StackPanel>
 
     </Grid>

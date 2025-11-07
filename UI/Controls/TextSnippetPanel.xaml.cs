@@ -8,33 +8,12 @@ using System.Windows.Controls;
 using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
-
+using Lingy.Models;
+using Key = System.Windows.Input.Key;
 
 namespace Lingy.UI.Controls
 {
-    public class SnippetButton : INotifyPropertyChanged
-    {
-        
-        private string _text;
-        public string Text
-        {
-            get => _text;
-            set
-            {
-                if (_text != value)
-                {
-                    _text = value;
-                    OnPropertyChanged(nameof(Text));
-                }
-            }
-        }
-        public Button UIElement { get; set; }
-
-        public event PropertyChangedEventHandler PropertyChanged;
-
-        protected void OnPropertyChanged(string propertyName)
-            => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-    }
+   
 
     /// <summary>
     /// Interaction logic for SnippetPanelEditor.xaml
@@ -109,7 +88,7 @@ namespace Lingy.UI.Controls
         {
             SelectedButton = null;
         }
-        public void HandleArrowNavigation(Key key)
+        public void HandleArrowNavigation(System.Windows.Input.Key key)
         {
             if (_wrapPanel == null || _wrapPanel.Children.Count == 0)
                 return;

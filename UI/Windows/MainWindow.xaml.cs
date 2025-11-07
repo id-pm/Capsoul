@@ -16,6 +16,7 @@ namespace Lingy
         public MainWindow()
         {
             InitializeComponent();
+            MainFrame.Navigate(new UI.Pages.KeyboardPage());
             menuMinSize = MenuColumn.Width.Value;
             //MenuControl.ToggleMenuClicked += OnToggleMenuClicked;
             //MenuControl.MenuOptionSelected += MenuOptionSelected;

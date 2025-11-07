@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Lingy
+namespace Lingy.Models
 {
     [AttributeUsage(AttributeTargets.Class)]
     public class MenuPageAttribute : Attribute

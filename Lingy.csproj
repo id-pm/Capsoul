@@ -27,11 +27,11 @@
   <Page Remove="Resources\ColorsIco.xaml" />
 </ItemGroup>
 <ItemGroup>
-  <PackageReference Include="SmartFormat.NET" Version="3.6.1" />
+  <PackageReference Include="WPFLocalizeExtension" Version="3.10.0" />
 </ItemGroup>
 <ItemGroup>
   <Resource Include="Resources\ColorsIco.xaml">
-    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
   </Resource>
 </ItemGroup>
 <ItemGroup>
@@ -40,6 +40,17 @@
     <AutoGen>True</AutoGen>
     <DependentUpon>Settings.settings</DependentUpon>
   </Compile>
+  <Compile Update="Resources\Strings.Designer.cs">
+    <DesignTime>True</DesignTime>
+    <AutoGen>True</AutoGen>
+    <DependentUpon>Strings.resx</DependentUpon>
+  </Compile>
+</ItemGroup>
+<ItemGroup>
+  <EmbeddedResource Update="Resources\Strings.resx">
+    <Generator>PublicResXFileCodeGenerator</Generator>
+    <LastGenOutput>Strings.Designer.cs</LastGenOutput>
+  </EmbeddedResource>
 </ItemGroup>
 <ItemGroup>
   <None Update="Properties\Settings.settings">

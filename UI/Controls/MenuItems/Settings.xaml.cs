@@ -1,4 +1,5 @@
 ﻿using System.Windows.Controls;
+using Lingy.Models;
 
 namespace Lingy.UI.Controls.MenuItems
 {
@@ -12,6 +13,7 @@ namespace Lingy.UI.Controls.MenuItems
         public Settings()
         {
             InitializeComponent();
+
         }
     }
 }

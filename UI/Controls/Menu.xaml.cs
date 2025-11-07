@@ -4,6 +4,7 @@ using System.Linq;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
+using Lingy.Models;
 
 namespace Lingy.UI.Controls
 {
@@ -75,7 +76,6 @@ namespace Lingy.UI.Controls
             foreach (var x in controls)
             {
                 var attr = x.Attr;
-
                 menuItems.Add(new MenuButton
                 {
                     Text = attr.Title,
@@ -87,14 +87,5 @@ namespace Lingy.UI.Controls
 
             return menuItems;
         }
-    }
-
-    public class MenuButton
-    {
-        public string Text { get; set; }
-        public Type PageType { get; set; }
-        public string Icon { get; set; }
-        public int Panel { get; set; }
-        public bool IsActive { get; set; }
     }
 }

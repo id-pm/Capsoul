@@ -4,12 +4,14 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:Lingy.UI.Controls"
+             xmlns:l="clr-namespace:Lingy"
              mc:Ignorable="d">
     <StackPanel>
         <TextBlock HorizontalAlignment="Center">
             <TextBlock.Text>
-                <MultiBinding StringFormat="Zoom: {0:0.0}% | Mode: {1:0.0}">
-                    <Binding ElementName="ZoomSlider" Path="Value"/>
+                <MultiBinding StringFormat="{}{0}: {1:P0}">
+                    <Binding Path="Text"
+                             RelativeSource="{RelativeSource AncestorType=UserControl}"/>
                     <Binding ElementName="ZoomSlider" Path="Value"/>
                 </MultiBinding>
             </TextBlock.Text>

@@ -1,6 +1,5 @@
 ﻿using Lingy.UI.Controls;
-using System.Diagnostics;
-using System.Windows.Controls;
+using System.Windows.Input;
 
 namespace Lingy
 {

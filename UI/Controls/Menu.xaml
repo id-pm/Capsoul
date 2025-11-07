@@ -29,13 +29,26 @@
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 CornerRadius="6"
                                 BorderThickness="{TemplateBinding BorderThickness}">
-                                <StackPanel Orientation="Horizontal" Height="{DynamicResource MinButtonSize}" 
-                                        VerticalAlignment="Center" HorizontalAlignment="Left">
-                                    <ui:Ico Value="{Binding Content.Icon, RelativeSource={RelativeSource TemplatedParent}}" IconSize="40" Margin="8,0,0,0"/>
-                                    <TextBlock Text="{Binding Content.Text, RelativeSource={RelativeSource TemplatedParent}}" 
-                                           Margin="30,0,0,0" 
-                                           VerticalAlignment="Center"/>
-                                </StackPanel>
+                                <Grid Margin="8,0,0,0" x:Name="TextGrid">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <ui:Ico Grid.Column="0"
+                        Value="{Binding Content.Icon, RelativeSource={RelativeSource TemplatedParent}}"
+                        IconSize="40"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Left"/>
+
+                                    <TextBlock Grid.Column="1" x:Name="TextBlockLabel"
+                           Text="{Binding Content.Text, RelativeSource={RelativeSource TemplatedParent}}"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Left"
+                                               TextWrapping="Wrap"
+                           Margin="20,0,0,0"
+                           />
+                                </Grid>
                             </Border>
                             <Border x:Name="indicator" 
                                 Background="Transparent"
@@ -45,7 +58,9 @@
                         </Grid>
 
                         <ControlTemplate.Triggers>
-
+                            <DataTrigger  Value="False" Binding="{Binding IsMenuOpened}">
+                                <Setter TargetName="TextBlockLabel" Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
                             <!-- 🟦 Ефект наведення -->
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Trigger.EnterActions>
@@ -93,10 +108,12 @@
             </Setter>
             <Setter Property="Background" Value="#1E1E1E"/>
             <Setter Property="MinHeight" Value="250"/>
-            <Setter Property="MaxWidth" Value="300"/>
+            <Setter Property="MaxWidth" Value="250"/>
+            <Setter Property="MinWidth" Value="250"/>
             <Style.Triggers>
 
                 <DataTrigger  Value="False" Binding="{Binding IsMenuOpened}">
+                    <Setter Property="MinWidth" Value="0"/>
                     <Setter Property="Width" Value="{Binding MinButtonSizeWithBorder}"/>
                 </DataTrigger>
 

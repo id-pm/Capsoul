@@ -1,9 +1,15 @@
-﻿using System;
+﻿using Lingy.Models;
+using System;
+using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.IO.Pipes;
 using System.Linq;
 using System.Threading;
 using System.Windows;
+using WPFLocalizeExtension.Engine;
+using WPFLocalizeExtension.Extensions;
+using WPFLocalizeExtension.Providers;
 
 namespace Lingy
 {
@@ -17,6 +23,15 @@ namespace Lingy
         private static Mutex _mutex;
         protected override async void OnStartup(StartupEventArgs e)
         {
+            DependencyObject dependency = new();
+            LocalizeDictionary.Instance.Culture = new CultureInfo("uk");
+            ResxLocalizationProvider.SetDefaultAssembly(dependency, "Lingy");
+            ResxLocalizationProvider.SetDefaultDictionary(dependency, "Resources.Strings");
+            LocalizeDictionary.Instance.MissingKeyEvent += (s, e) =>
+            {
+                Debug.WriteLine($"Missing key: {e.Key}");
+                e.MissingKeyResult = $"[{e.Key}]";
+            };
 #if DEBUG
             ShutdownMode = ShutdownMode.OnMainWindowClose;
 #else
@@ -51,6 +66,7 @@ namespace Lingy
                 return;
             }
         }
+
         private bool StartSingleInstanceCheck()
         {
             bool isNewInstance;
