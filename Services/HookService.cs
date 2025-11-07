@@ -131,40 +131,35 @@ namespace Lingy
                     }
                     return (IntPtr)1;
                 }
-                if (capsLockState && _dictionary.TryGetValue((Key)vkCode, out string v))
+
+                if (capsLockState == false) return CallNextHookEx(_hookID, nCode, wParam, lParam);
+
+                if (_dictionary.TryGetValue((Key)vkCode, out string v))
                 {
                     InsertText(v);
                     return (IntPtr)1;
                 }
                 if (vkCode == (int)Key.Space)
                 {
-                    if (capsLockState)
-                    {
-                        ShowPopup();
-                        return (IntPtr)1;
-                    }
+                    ShowPopup();
+                    return (IntPtr)1;
                 }
                 if (vkCode == (int)Key.LShift)
                 {
-                    if (capsLockState)
+                    shiftCount++;
+                    if (shiftCount >= 2)
                     {
-                        shiftCount++;
-                        if (shiftCount >= 2)
-                        {
-                            shiftCount = 0;
-                            UpperText();
-                            return (IntPtr)1;
-                        }
+                        shiftCount = 0;
+                        UpperText();
+                        return (IntPtr)1;
                     }
                 }
                 if(vkCode == (int)Key.Tab)
                 {
-                    if (capsLockState)
-                    {
-                        isSnippetPanelOpened = true;
-                        textSnippetWindow.Dispatcher.BeginInvoke(textSnippetWindow.ShowPopup);
-                        return (IntPtr)1;
-                    }
+                    isSnippetPanelOpened = true;
+                    textSnippetWindow.Dispatcher.BeginInvoke(textSnippetWindow.ShowPopup);
+                    return (IntPtr)1;
+
                 }
                 if (isSnippetPanelOpened && ( vkCode == (int)Key.Left || vkCode == (int)Key.Right || vkCode == (int)Key.Up || vkCode == (int)Key.Down))
                 {
