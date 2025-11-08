@@ -134,9 +134,9 @@ namespace Lingy
 
                 if (capsLockState == false) return CallNextHookEx(_hookID, nCode, wParam, lParam);
 
-                if (_dictionary.TryGetValue((Key)vkCode, out string v))
+                if (_dictionary.TryGetValue((Key)vkCode, out string text))
                 {
-                    InsertText(v);
+                    InsertText(text);
                     return (IntPtr)1;
                 }
                 if (vkCode == (int)Key.Space)

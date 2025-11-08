@@ -78,7 +78,23 @@
         <ItemsControl ItemsSource="{Binding Second}" Grid.Column="2"
               ItemsPanel="{StaticResource KeyboardMainPanel}"
               ItemTemplate="{StaticResource KeyboardRowTemplate}"/>
-
+        
+        <StackPanel Grid.Column="4" Orientation="Horizontal"  VerticalAlignment="Top">
+            <Label Content="Num Lock"/>
+            <Ellipse  Width="8" Height="8" HorizontalAlignment="Left">
+                <Ellipse.Style>
+                    <Style TargetType="Ellipse">
+                        <Setter Property="Fill" Value="Gray"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsNumLockOn}" Value="True">
+                                <Setter Property="Fill" Value="LimeGreen"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Ellipse.Style>
+            </Ellipse>
+        </StackPanel>
+        
         <ItemsControl ItemsSource="{Binding NumRows}" Grid.Column="4"
               ItemsPanel="{StaticResource KeyboardMainPanel}"
               ItemTemplate="{StaticResource KeyboardRowTemplate}"/>

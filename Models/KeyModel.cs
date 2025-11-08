@@ -1,13 +1,27 @@
-﻿using System.Windows;
+﻿using System.ComponentModel;
+using System.Runtime.CompilerServices;
+using System.Windows;
 
 namespace Lingy.Models
 {
-    public class KeyModel
+    public class KeyModel : INotifyPropertyChanged
     {
+        private bool _isPressed;
         public string Label { get; set; }        // Текст клавіші
         public Key Key { get; set; }             // Системна клавіша
         public double Width { get; set; } = 40;  // Ширина кнопки
-        public bool IsPressed { get; set; }      // Чи натиснута
+        public bool IsPressed
+        {
+            get => _isPressed;
+            set
+            {
+                if (_isPressed != value)
+                {
+                    _isPressed = value;
+                    OnPropertyChanged();
+                }
+            }
+        }     // Чи натиснута
         public double GapBefore
         {
             get
@@ -21,5 +35,9 @@ namespace Lingy.Models
         }
         public Thickness Margin { get; set; } = new Thickness(2);
         public bool IsTall { get; set; }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        protected void OnPropertyChanged([CallerMemberName] string name = null)
+            => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
     }
 }

@@ -1,5 +1,4 @@
 ﻿using Lingy.Models;
-using Lingy.UI.Controls;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
@@ -59,13 +58,13 @@ namespace Lingy.UI.Adorners
                     Template = template
                 };
 
-                _innerButton.Click += _innerButton_Click;
+                _innerButton.Click += InnerButton_Click;
                 _visuals.Add(_innerButton);
                 IsHitTestVisible = true;
             }
         }
 
-        private void _innerButton_Click(object sender, RoutedEventArgs e)
+        private void InnerButton_Click(object sender, RoutedEventArgs e)
         {
             AppState.Buttons.Remove(_adornedElement.DataContext as SnippetButton);
         }
