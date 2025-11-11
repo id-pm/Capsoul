@@ -19,13 +19,14 @@ namespace Lingy.UI.Controls
         public event PropertyChangedEventHandler PropertyChanged;
         protected void OnPropertyChanged([CallerMemberName] string name = null)
             => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+        Key[] _duplicates = { Key.Enter, Key.Home, Key.Up, Key.PageUp, Key.Left, Key.Right, Key.End, Key.Down, Key.PageDown, Key.Insert, Key.Delete };
         public KeyboardLayoutMode LayoutMode
         {
             get => _layoutMode;
             set
             {
                 _layoutMode = value;
-                InitKeyboard(); // перебудова клавіатури
+                InitKeyboard();
             }
         }
         private KeyboardLayoutMode _layoutMode = KeyboardLayoutMode.Compact;
@@ -43,6 +44,22 @@ namespace Lingy.UI.Controls
                 OnPropertyChanged(nameof(IsNumLockOn));
             }
         }
+        private KeyModel _selectedKey;
+        public KeyModel SelectedKey
+        {
+            get => _selectedKey;
+            set
+            {
+                if(_selectedKey ==  value) return;
+                if (_selectedKey != null)
+                {
+                    FindKeysAndSetPressed(_selectedKey, false);
+                }
+                _selectedKey = value;
+                FindKeysAndSetPressed(_selectedKey, true);
+                OnPropertyChanged(nameof(SelectedKey));
+            }
+        }
         public KeyboardBinder()
         {
             InitializeComponent();
@@ -51,14 +68,13 @@ namespace Lingy.UI.Controls
             InitKeyboard();
             InitKeyboard2();
             IsNumLockOn = Keyboard.IsKeyToggled(System.Windows.Input.Key.NumLock);
-            // Перехоплення глобальних клавіш
             Loaded += (s, e) =>
             {
                 Window window = Window.GetWindow(this);
                 if (window != null)
                 {
                     window.PreviewKeyDown += Window_KeyDown;
-                    window.PreviewKeyUp += Window_KeyUp;
+                    //window.PreviewKeyUp += Window_KeyUp;
                 }
             };
         }
@@ -285,7 +301,9 @@ namespace Lingy.UI.Controls
             foreach (var keyModel in FindKeysOnKeyboard((Key)keyCode))
             {
                 if (keyModel != null)
-                    keyModel.IsPressed = true;
+                {
+                    SelectedKey = keyModel;
+                }
             }
         }
 
@@ -300,7 +318,23 @@ namespace Lingy.UI.Controls
                     keyModel.IsPressed = false;
             }
         }
-
+        private void FindKeysAndSetPressed(KeyModel keyModel, bool value)
+        {
+            if (_duplicates.Contains(keyModel.Key))
+            {
+                var keys = Main.SelectMany(row => row)
+                      .Concat(Second.SelectMany(row => row))
+                      .Concat(NumRows.SelectMany(row => row))
+                      .Where(k => k.Key == keyModel.Key);
+                foreach (var key in keys)
+                    key.IsPressed = value;
+            }
+            else
+            {
+                keyModel.IsPressed = value;
+            }
+           
+        }
         public IEnumerable<KeyModel> FindKeysOnKeyboard(Key key)
         {
             return Main.SelectMany(row => row)

@@ -5,32 +5,8 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:Lingy.UI.Controls"
              >
-    
+
     <UserControl.Resources>
-        <!-- Стиль клавіші -->
-        <Style TargetType="Button" x:Key="KeyButtonStyle">
-            <Setter Property="Width" Value="{Binding Width}" />
-            <Setter Property="Height" Value="40" />
-            <Setter Property="Margin" Value="{Binding Margin}" />
-            <Setter Property="FontSize" Value="14" />
-            <Setter Property="Background" Value="#333" />
-            <Setter Property="Foreground" Value="White" />
-            <Setter Property="BorderBrush" Value="#666" />
-            <Setter Property="BorderThickness" Value="1" />
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding IsPressed}" Value="True">
-                    <Setter Property="Background" Value="DodgerBlue" />
-                    <Setter Property="Foreground" Value="White" />
-                </DataTrigger>
-                <DataTrigger Binding="{Binding IsTall}" Value="True">
-                    <Setter Property="Height" Value="84"/>
-                    <Setter Property="Margin" Value="2 ,-42,2,2"/>
-                    <Setter Property="VerticalAlignment" Value="Bottom"/>
-                    <!-- накладання -->
-                    <Setter Property="Panel.ZIndex" Value="10"/>
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
         <ItemsPanelTemplate x:Key="KeyboardRowPanel">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"/>
         </ItemsPanelTemplate>
@@ -57,7 +33,7 @@
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <Button Content="{Binding Label}"
-                            Style="{StaticResource KeyButtonStyle}"/>
+                            Style="{StaticResource KeyboardKeyStyle}"/>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>

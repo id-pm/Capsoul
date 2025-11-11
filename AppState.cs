@@ -1,9 +1,11 @@
 ﻿using Lingy.Models;
-using Lingy.UI.Controls;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
+using System.IO;
+using System.Text.Json;
 
 namespace Lingy
 {
@@ -11,7 +13,7 @@ namespace Lingy
     {
         private static readonly Lazy<AppState> _instance = new Lazy<AppState>(() => new AppState());
         private static Properties.Settings S => Properties.Settings.Default;
-
+        public ObservableCollection<KeyTextBinding> Bindings { get; } = new();
         private AppState() 
         {
             if (S.Buttons == null)
@@ -28,11 +30,41 @@ namespace Lingy
                 Buttons.Add(new SnippetButton { Text = btnText });
             }
             Buttons.CollectionChanged += OnCollectionChanged;
+            LoadBindingsCollection();
+            Bindings.CollectionChanged += (_, e) => SaveBindingsCollection();
         }
+        #region BindingsCollection
+        private const string FilePath = "keybindings.json";
+        private void LoadBindingsCollection()
+        {
+            if (File.Exists(FilePath))
+            {
+                var json = File.ReadAllText(FilePath);
+                var loaded = JsonSerializer.Deserialize<List<KeyTextBinding>>(json);
+                if (loaded != null)
+                {
+                    Bindings.Clear();
+                    foreach (var item in loaded)
+                        Bindings.Add(item);
+                }
+            }
+        }
+
+        private void SaveBindingsCollection()
+        {
+            var json = JsonSerializer.Serialize(Bindings, new JsonSerializerOptions { WriteIndented = true });
+            File.WriteAllText(FilePath, json);
+        }
+        #endregion
         public bool IsMenuOpened
         {
             get => S.IsMenuOpened;
             set { if (S.IsMenuOpened != value) { S.IsMenuOpened = value; OnPropertyChanged(nameof(IsMenuOpened)); } }
+        }
+        public bool AltMode
+        {
+            get => S.AltMode;
+            set { if (S.AltMode != value) { S.AltMode = value; OnPropertyChanged(nameof(AltMode)); } }
         }
         private bool _isMenuPinned = true;
         public bool IsMenuPinned

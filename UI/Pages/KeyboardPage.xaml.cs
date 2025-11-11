@@ -10,6 +10,15 @@ namespace Lingy.UI.Pages
         public KeyboardPage()
         {
             InitializeComponent();
+            Keyboard.PropertyChanged += Keyboard_PropertyChanged;
+        }
+
+        private void Keyboard_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
+        {
+           if(e.PropertyName is nameof(Keyboard.SelectedKey))
+           {
+                CustomButton.Content = Keyboard.SelectedKey.Label;
+           }
         }
     }
 }

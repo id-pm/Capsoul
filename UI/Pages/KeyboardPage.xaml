@@ -8,8 +8,73 @@
       xmlns:z="clr-namespace:Lingy.UI.Controls"
       d:DesignHeight="450" d:DesignWidth="800"
       Title="KeyboardPage">
-
+    <Page.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis" />
+        <Style TargetType="Button" BasedOn="{StaticResource KeyboardKeyStyle}">
+            <Setter Property="IsHitTestVisible" Value="False"/>
+        </Style>
+        <Style TargetType="Label" x:Key="L">
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}"/>
+            <Setter Property="Background" Value="{DynamicResource BackgroundBrush}"/>
+            <Setter Property="Width" Value="100"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="IsEnabled" Value="False"/>
+        </Style>
+    </Page.Resources>
     <Grid>
-        <z:KeyboardBinder/>
+        <z:KeyboardBinder x:Name="Keyboard"/>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" Margin="10" >
+            <CheckBox VerticalAlignment="Center" x:Name="ShowPanelCheckBox" IsChecked="{DynamicResource AltMode}">
+                <Label Style="{StaticResource L}" Content="Alt mode"/>
+            </CheckBox>
+        </StackPanel>
+        <Grid VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="10" >
+            <Grid.RowDefinitions>
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0" Grid.Column="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Button Grid.Column="0" Width="100" Content="Caps Lock"/>
+                <Label Grid.Column="1" Style="{StaticResource L}">+</Label>
+                <Button x:Name="CustomButton" Grid.Column="2" Padding="10,0" Content="Press any button" MinWidth="40"/>
+                <Label Grid.Column="4" Style="{StaticResource L}">:</Label>
+                <TextBox Grid.Column="5" Width="200"></TextBox>
+            </Grid>
+            <Label Grid.Row="1" Style="{StaticResource L}" Content="🔃" HorizontalAlignment="Right" Margin="0,0,90,0"/>
+            <Grid Grid.Row="2" Grid.Column="1"  Visibility="{Binding IsChecked, ElementName=ShowPanelCheckBox, Converter={StaticResource BoolToVis}}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="103"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Label Grid.Column="1" Style="{StaticResource L}" FontSize="35" Content="↳" Margin="0,-29,0,-18"/>
+                <Label Grid.Column="2" Style="{StaticResource L}">+</Label>
+                <Button Grid.Column="3" Padding="10,0" Content="Alt" MinWidth="40"/>
+                <Label Grid.Column="5" Style="{StaticResource L}">:</Label>
+                <TextBox Grid.Column="6" Width="200"/>
+            </Grid>
+        </Grid>
     </Grid>
 </Page>
