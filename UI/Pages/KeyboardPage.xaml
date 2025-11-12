@@ -4,6 +4,7 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:Lingy.UI.Pages"
+      xmlns:s="clr-namespace:Lingy"
       mc:Ignorable="d" 
       xmlns:z="clr-namespace:Lingy.UI.Controls"
       d:DesignHeight="450" d:DesignWidth="800"
@@ -12,6 +13,12 @@
         <BooleanToVisibilityConverter x:Key="BoolToVis" />
         <Style TargetType="Button" BasedOn="{StaticResource KeyboardKeyStyle}">
             <Setter Property="IsHitTestVisible" Value="False"/>
+        </Style>
+        <Style TargetType="Button" x:Key="EditButton">
+            <Setter Property="Margin" Value="10,0,0,0"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}"/>
+            <Setter Property="Background" Value="{DynamicResource BackgroundBrush}"/>
         </Style>
         <Style TargetType="Label" x:Key="L">
             <Setter Property="FontWeight" Value="Bold"/>
@@ -28,18 +35,19 @@
             <Setter Property="VerticalContentAlignment" Value="Center"/>
             <Setter Property="IsEnabled" Value="False"/>
         </Style>
+
     </Page.Resources>
     <Grid>
         <z:KeyboardBinder x:Name="Keyboard"/>
         <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" Margin="10" >
-            <CheckBox VerticalAlignment="Center" x:Name="ShowPanelCheckBox" IsChecked="{DynamicResource AltMode}">
+            <CheckBox VerticalAlignment="Center" x:Name="ShowPanelCheckBox" IsChecked="{Binding AltMode, Source={x:Static s:AppState.Instance}, Mode=TwoWay}">
                 <Label Style="{StaticResource L}" Content="Alt mode"/>
             </CheckBox>
         </StackPanel>
         <Grid VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="10" >
             <Grid.RowDefinitions>
                 <RowDefinition></RowDefinition>
-                <RowDefinition></RowDefinition>
+                <RowDefinition x:Name="MyRow"></RowDefinition>
                 <RowDefinition></RowDefinition>
             </Grid.RowDefinitions>
             <Grid Grid.Row="0" Grid.Column="1">
@@ -50,30 +58,53 @@
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
 
-                <Button Grid.Column="0" Width="100" Content="Caps Lock"/>
+                <Button Grid.Column="0" x:Name="Caps" Content="Caps Lock">
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource KeyboardKeyStyle}">
+                            <Setter Property="IsHitTestVisible" Value="False"/>
+                            <Setter Property="Margin" Value="0,0,0,0"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsChecked, ElementName=ShowPanelCheckBox}" Value="True">
+                                    <Setter Property="Margin" Value="0,0,0,-80"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
                 <Label Grid.Column="1" Style="{StaticResource L}">+</Label>
                 <Button x:Name="CustomButton" Grid.Column="2" Padding="10,0" Content="Press any button" MinWidth="40"/>
                 <Label Grid.Column="4" Style="{StaticResource L}">:</Label>
-                <TextBox Grid.Column="5" Width="200"></TextBox>
+                <TextBox x:Name="MainBindTextBox" Grid.Column="5" Width="200"></TextBox>
+                <Button Grid.Column="6" Content="Edit" Style="{StaticResource EditButton}"/>
             </Grid>
-            <Label Grid.Row="1" Style="{StaticResource L}" Content="🔃" HorizontalAlignment="Right" Margin="0,0,90,0"/>
             <Grid Grid.Row="2" Grid.Column="1"  Visibility="{Binding IsChecked, ElementName=ShowPanelCheckBox, Converter={StaticResource BoolToVis}}">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="103"/>
+                    <ColumnDefinition Width="{Binding ActualWidth, ElementName=Caps, Mode=OneWay}"/>
+                    <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-                <Label Grid.Column="1" Style="{StaticResource L}" FontSize="35" Content="↳" Margin="0,-29,0,-18"/>
                 <Label Grid.Column="2" Style="{StaticResource L}">+</Label>
                 <Button Grid.Column="3" Padding="10,0" Content="Alt" MinWidth="40"/>
-                <Label Grid.Column="5" Style="{StaticResource L}">:</Label>
-                <TextBox Grid.Column="6" Width="200"/>
+                <Label Grid.Column="4" Style="{StaticResource L}">+</Label>
+                <Button Grid.Column="5" Padding="10,0" Content="{Binding Content, ElementName=CustomButton}" MinWidth="40"/>
+                <Label Grid.Column="6" Style="{StaticResource L}">:</Label>
+                <TextBox x:Name="AltBindTextBox" Grid.Column="7" Width="200"/>
+                <Label x:Name="label" Grid.Column="7" 
+                    Style="{StaticResource L}" 
+                    Visibility="{Binding IsChecked, ElementName=ShowPanelCheckBox, Converter={StaticResource BoolToVis}}" 
+                    Content="⇅" 
+                    HorizontalAlignment="Center" 
+                    Margin="0,-80,0,0" Cursor="Hand"/>
+                <Button Grid.Column="8" Content="Edit" Style="{StaticResource EditButton}"/>
             </Grid>
         </Grid>
     </Grid>

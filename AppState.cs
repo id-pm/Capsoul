@@ -13,7 +13,7 @@ namespace Lingy
     {
         private static readonly Lazy<AppState> _instance = new Lazy<AppState>(() => new AppState());
         private static Properties.Settings S => Properties.Settings.Default;
-        public ObservableCollection<KeyTextBinding> Bindings { get; } = new();
+        public static ObservableCollection<KeyTextBinding> Bindings { get; } = new();
         private AppState() 
         {
             if (S.Buttons == null)
@@ -50,7 +50,7 @@ namespace Lingy
             }
         }
 
-        private void SaveBindingsCollection()
+        public static void SaveBindingsCollection()
         {
             var json = JsonSerializer.Serialize(Bindings, new JsonSerializerOptions { WriteIndented = true });
             File.WriteAllText(FilePath, json);
@@ -64,7 +64,7 @@ namespace Lingy
         public bool AltMode
         {
             get => S.AltMode;
-            set { if (S.AltMode != value) { S.AltMode = value; OnPropertyChanged(nameof(AltMode)); } }
+            set { if (S.AltMode != value) { S.AltMode = value; S.Save(); OnPropertyChanged(nameof(AltMode)); } }
         }
         private bool _isMenuPinned = true;
         public bool IsMenuPinned

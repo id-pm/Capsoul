@@ -16,6 +16,7 @@ namespace Lingy
         private static Dictionary<IntPtr, Dictionary<char, KeyInfo>>? _reversePerLayout;
         private static Dictionary<IntPtr, (HashSet<char> Letters, string ISO)>? _layoutInfo;
         private static IntPtr[]? _layouts;
+        public record LayoutDetectionResult(string IsoCodes, string TranslatedText, int Score);
         public async Task StartAsync(CancellationToken token = default)
         {
             if (IsRunning) return;
@@ -183,6 +184,11 @@ namespace Lingy
                 _layoutInfo[hkl] = (chars, iso);
             }
         }
+
+
+
+
+
         #region DLL
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
         static extern int GetLocaleInfo(uint Locale, uint LCType, StringBuilder lpLCData, int cchData);

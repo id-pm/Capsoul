@@ -9,7 +9,35 @@
         <Setter Property="Foreground" Value="White" />
         <Setter Property="BorderBrush" Value="#666" />
         <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="{TemplateBinding Background}"
+                 CornerRadius="10"
+                 BorderBrush="{TemplateBinding BorderBrush}"
+                 BorderThickness="1"
+                 Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
         <Style.Triggers>
+            <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Content}" Value="Alt">
+                <Setter Property="Width" Value="60"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Content}" Value="Caps Lock">
+                <Setter Property="Width" Value="72"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsAssigned}" Value="True">
+                <Setter Property="Background" Value="Orange" />
+                <Setter Property="Foreground" Value="Black" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsSystem}" Value="True">
+                <Setter Property="Background" Value="OrangeRed" />
+                <Setter Property="Foreground" Value="Black" />
+            </DataTrigger>
             <DataTrigger Binding="{Binding IsPressed}" Value="True">
                 <Setter Property="Background" Value="DodgerBlue" />
                 <Setter Property="Foreground" Value="White" />

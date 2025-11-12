@@ -7,6 +7,7 @@ namespace Lingy.Models
     public class KeyModel : INotifyPropertyChanged
     {
         private bool _isPressed;
+        private bool _isAssigned;
         public string Label { get; set; }        // Текст клавіші
         public Key Key { get; set; }             // Системна клавіша
         public double Width { get; set; } = 40;  // Ширина кнопки
@@ -21,7 +22,20 @@ namespace Lingy.Models
                     OnPropertyChanged();
                 }
             }
-        }     // Чи натиснута
+        }
+        public bool IsSystem { get; set; }
+        public bool IsAssigned
+        {
+            get => _isAssigned;
+            set
+            {
+                if (_isAssigned != value)
+                {
+                    _isAssigned = value;
+                    OnPropertyChanged();
+                }
+            }
+        } 
         public double GapBefore
         {
             get

@@ -120,7 +120,7 @@ namespace Lingy.UI.Controls
 
             Main.Add(new ObservableCollection<KeyModel>
             {
-                new KeyModel { Label = "Tab", Key = Key.Tab, Width = 60 },
+                new KeyModel { Label = "Tab", Key = Key.Tab, Width = 60, IsSystem = true },
                 new KeyModel { Label = "Q", Key = Key.Q },
                 new KeyModel { Label = "W", Key = Key.W },
                 new KeyModel { Label = "E", Key = Key.E },
@@ -139,7 +139,7 @@ namespace Lingy.UI.Controls
 
             Main.Add(new ObservableCollection<KeyModel>
             {
-                new KeyModel { Label = "Caps Lock", Key = Key.CapsLock, Width = 72 },
+                new KeyModel { Label = "Caps Lock", Key = Key.CapsLock, Width = 72, IsSystem = true},
                 new KeyModel { Label = "A", Key = Key.A },
                 new KeyModel { Label = "S", Key = Key.S },
                 new KeyModel { Label = "D", Key = Key.D },
@@ -156,7 +156,7 @@ namespace Lingy.UI.Controls
 
             Main.Add(new ObservableCollection<KeyModel>
             {
-                new KeyModel { Label = "Shift", Key = Key.LShift, Width = 96 },
+                new KeyModel { Label = "Shift", Key = Key.LShift, Width = 96, IsSystem = true},
                 new KeyModel { Label = "Z", Key = Key.Z },
                 new KeyModel { Label = "X", Key = Key.X },
                 new KeyModel { Label = "C", Key = Key.C },
@@ -174,13 +174,22 @@ namespace Lingy.UI.Controls
             {
                 new KeyModel { Label = "Ctrl", Key = Key.LControl, Width = 60 },
                 new KeyModel { Label = "Win", Key = Key.LWin },
-                new KeyModel { Label = "Alt", Key = Key.LAlt, Width = 60 },
-                new KeyModel { Label = "Space", Key = Key.Space, Width = 252 },
-                new KeyModel { Label = "Alt", Key = Key.RAlt, Width = 60 },
+                new KeyModel { Label = "Alt", Key = Key.LAlt, Width = 60, IsSystem = true},
+                new KeyModel { Label = "Space", Key = Key.Space, Width = 252, IsSystem = true },
+                new KeyModel { Label = "Alt", Key = Key.RAlt, Width = 60, IsSystem = true },
                 new KeyModel { Label = "Win", Key = Key.RWin },
                 new KeyModel { Label = "Menu", Key = Key.Apps, Width = 60 },
                 new KeyModel { Label = "Ctrl", Key = Key.RControl, Width = 60 },
             });
+            foreach(var bind in AppState.Bindings)
+            {
+                foreach (var item in Main)
+                {
+                    var r = item.FirstOrDefault(x => (int)x.Key == bind.KeyCode);
+                    if(r != null)
+                        r.IsAssigned = true;
+                }
+            }
         }
 
         private void InitKeyboard2()
@@ -222,7 +231,15 @@ namespace Lingy.UI.Controls
                 new KeyModel { Label = "↓", Key = Key.Down },
                 new KeyModel { Label = "→", Key = Key.Right },
             });
-
+            foreach (var bind in AppState.Bindings)
+            {
+                foreach (var item in Second)
+                {
+                    var r = item.FirstOrDefault(x => (int)x.Key == bind.KeyCode);
+                    if (r != null)
+                        r.IsAssigned = true;
+                }
+            }
         }
         private void InitKeyboard3()
         {
@@ -257,6 +274,15 @@ namespace Lingy.UI.Controls
                 new KeyModel{Label=".",Key=Key.Decimal},
                 new KeyModel{Label="Enter",Key=Key.Enter, IsTall = true},
             });
+            foreach (var bind in AppState.Bindings)
+            {
+                foreach (var item in NumRows)
+                {
+                    var r = item.FirstOrDefault(x => (int)x.Key == bind.KeyCode);
+                    if (r != null)
+                        r.IsAssigned = true;
+                }
+            }
         }
         private void InitKeyboardNum()
         {
@@ -291,6 +317,15 @@ namespace Lingy.UI.Controls
                 new KeyModel { Label = "Delete", Key = Key.Delete },
                 new KeyModel{Label="Enter", Key=Key.Enter, IsTall = true},
             });
+            foreach (var bind in AppState.Bindings)
+            {
+                foreach (var item in NumRows)
+                {
+                    var r = item.FirstOrDefault(x => (int)x.Key == bind.KeyCode);
+                    if (r != null)
+                        r.IsAssigned = true;
+                }
+            }
         }
 
         private void Window_KeyDown(object sender, KeyEventArgs e)
@@ -298,24 +333,18 @@ namespace Lingy.UI.Controls
             if (e.Key == System.Windows.Input.Key.System) return;
             int keyCode = KeyInterop.VirtualKeyFromKey(e.Key);
             if ((Key)keyCode == Key.NumLock) IsNumLockOn = Keyboard.IsKeyToggled(System.Windows.Input.Key.NumLock);
-            foreach (var keyModel in FindKeysOnKeyboard((Key)keyCode))
+            var keys = FindKeysOnKeyboard((Key)keyCode);
+            if(keys.Count() == 0)
             {
-                if (keyModel != null)
+                SelectedKey = new KeyModel() { Key = (Key)keyCode, Label = e.Key.ToString() };
+            }
+            foreach (var keyModel in keys)
+            {
+                if (keyModel != null && keyModel.IsSystem == false)
                 {
                     SelectedKey = keyModel;
                 }
-            }
-        }
 
-        private void Window_KeyUp(object sender, KeyEventArgs e)
-        {
-            if (e.Key == System.Windows.Input.Key.System) return;
-
-            int keyCode = KeyInterop.VirtualKeyFromKey(e.Key);
-            foreach (var keyModel in FindKeysOnKeyboard((Key)keyCode))
-            {
-                if(keyModel != null) 
-                    keyModel.IsPressed = false;
             }
         }
         private void FindKeysAndSetPressed(KeyModel keyModel, bool value)
