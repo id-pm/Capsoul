@@ -1,15 +1,10 @@
 ﻿using Lingy.Models;
 using System;
-using System.Diagnostics;
-using System.Globalization;
 using System.IO;
 using System.IO.Pipes;
 using System.Linq;
 using System.Threading;
 using System.Windows;
-using WPFLocalizeExtension.Engine;
-using WPFLocalizeExtension.Extensions;
-using WPFLocalizeExtension.Providers;
 
 namespace Lingy
 {
@@ -23,15 +18,7 @@ namespace Lingy
         private static Mutex _mutex;
         protected override async void OnStartup(StartupEventArgs e)
         {
-            DependencyObject dependency = new();
-            LocalizeDictionary.Instance.Culture = new CultureInfo("uk");
-            ResxLocalizationProvider.SetDefaultAssembly(dependency, "Lingy");
-            ResxLocalizationProvider.SetDefaultDictionary(dependency, "Resources.Strings");
-            LocalizeDictionary.Instance.MissingKeyEvent += (s, e) =>
-            {
-                Debug.WriteLine($"Missing key: {e.Key}");
-                e.MissingKeyResult = $"[{e.Key}]";
-            };
+            Loc.SetLanguage("asd");
 #if DEBUG
             ShutdownMode = ShutdownMode.OnMainWindowClose;
 #else
@@ -47,16 +34,8 @@ namespace Lingy
             base.OnStartup(e);
 
             StartPipeServer();
-          
-            var dictionary = new System.Collections.Generic.Dictionary<Key, string>
-            {
-                { Key.S,    "ы" },
-                { Key.Oem3, "ё" },
-                { Key.Oem6, "ъ" },
-                { Key.Oem7, "э" },
-            };
-            ServiceManager.Register(new LayoutNormalizerService());
-            ServiceManager.Register(new HookService(dictionary));
+            ServiceManager.Register(new KeyboardLayoutNormalizerService());
+            ServiceManager.Register(new HookService());
             await ServiceManager.StartAllAsync();
 
             if (!e.Args.Contains("--silent"))

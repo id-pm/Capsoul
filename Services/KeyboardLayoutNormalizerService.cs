@@ -1,0 +1,326 @@
+﻿using Lingy.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
+using static Lingy.Win32;
+
+namespace Lingy
+{
+    internal class KeyboardLayoutNormalizerService : IAppService
+    {
+        private static Dictionary<KeyInfo, char>? _main;
+        private static Dictionary<IntPtr, Dictionary<char, KeyInfo>>? _reversePerLayout;
+        private static Dictionary<IntPtr, (HashSet<char> Letters, string ISO)>? _layoutInfo;
+        private static IntPtr[]? _layouts;
+        public record LayoutDetectionResult(string IsoCodes, string TranslatedText, int Score);
+        public bool IsRunning { get; private set; }
+        public async Task StartAsync(CancellationToken token = default)
+        {
+            if (IsRunning) return;
+            await InitAsync();
+            IsRunning = true;
+        }
+
+        public Task StopAsync(CancellationToken token = default)
+        {
+            IsRunning = false;
+            return Task.CompletedTask;
+        }
+        public static async Task InitAsync()
+        {
+            int count = GetKeyboardLayoutList(0, null!);
+            _layouts = new IntPtr[count];
+            GetKeyboardLayoutList(count, _layouts);
+            await Task.Run(BuildLayoutMaps);
+            
+            
+            //RemoveLayout(_layouts[3]);
+            
+            
+            //var missing = GetMissingLowerSymbols("ru","uk");
+            //foreach(var key in missing)
+            //{
+            //    var bind = AppState.Bindings.FirstOrDefault(x => x.KeyCode == key.VkCode);
+            //    if(bind != null)
+            //    {
+            //        if(string.IsNullOrEmpty(bind.Text))
+            //            bind.Text = key.Symbol.ToString();
+            //        else
+            //            bind.AltText = key.Symbol.ToString();
+            //    }
+            //    else
+            //    {
+            //        AppState.Bindings.Add(new KeyTextBinding((int)key.VkCode, key.Symbol.ToString()));
+            //    }
+            //}
+            //AppState.SaveBindingsCollection();
+            //return;
+
+            //var layoutPairs = new List<(string ISO1, string ISO2, double Similarity)>();
+
+            //var keys = _layoutInfo.Keys.ToArray();
+            //for (int i = 0; i < keys.Length; i++)
+            //{
+            //    for (int j = i + 1; j < keys.Length; j++)
+            //    {
+            //        var a = _layoutInfo[keys[i]].Letters;
+            //        var b = _layoutInfo[keys[j]].Letters;
+            //        double similarity = ComputeJaccard(a, b);
+            //        if (similarity > 0.8)
+            //            layoutPairs.Add((_layoutInfo[keys[i]].ISO, _layoutInfo[keys[j]].ISO, similarity));
+            //    }
+            //}
+        }
+
+
+        public class LayoutDifferenceEntry
+        {
+            public char Symbol { get; set; }
+            public uint VkCode { get; set; }
+            public bool Shifted { get; set; }
+        }
+
+        public static List<LayoutDifferenceEntry> GetMissingLowerSymbols(string isoBase, string isoCompare)
+        {
+            var baseLayout = _layouts.First(l => _layoutInfo[l].ISO == isoBase);
+            var compareLayout = _layouts.First(l => _layoutInfo[l].ISO == isoCompare);
+
+            var baseReverse = _reversePerLayout[baseLayout];
+            var compareReverse = _reversePerLayout[compareLayout];
+
+            var diff = new List<LayoutDifferenceEntry>();
+
+            foreach (var kvp in baseReverse)
+            {
+                char c = kvp.Key;
+                KeyInfo info = kvp.Value;
+
+                if (compareReverse.ContainsKey(c) || !IsPrintable(c) || info.Shift)
+                    continue;
+
+                diff.Add(new LayoutDifferenceEntry
+                {
+                    Symbol = c,
+                    VkCode = info.Vk
+                });
+            }
+
+            return diff.OrderBy(d => d.Symbol).ToList();
+        }
+
+        private static bool IsPrintable(char c)
+        {
+            return char.IsLetterOrDigit(c) || char.IsPunctuation(c) || char.IsSymbol(c);
+        }
+
+
+
+
+
+
+
+
+
+        public static List<(string, string)> DetectLanguageGroups(string input)
+        {
+            if (string.IsNullOrEmpty(input))
+                return new List<(string, string)>();
+
+            var chars = input.ToLowerInvariant();
+            var scored = new List<(int index, int score)>();
+
+#pragma warning disable CS8602 // Dereference of a possibly null reference.
+            for (int i = 0; i < _layouts.Length; i++)
+            {
+                var layout = _layouts[i];
+                if (!_layoutInfo.TryGetValue(layout, out var info))
+                    continue;
+
+                var letters = info.Letters;
+                int score = 0;
+
+                foreach (var c in chars)
+                {
+                    if (letters.Contains(c))
+                        score++;
+                }
+
+                scored.Add((i, score));
+            }
+
+            if (scored.Count == 0)
+                return new List<(string, string)>();
+
+            scored = [.. scored.OrderBy(t => t.score)];
+
+            var best = scored.Last();
+
+            var result = new List<(string, string)>();
+
+            var dict = new Dictionary<string, List<string>>();
+
+            foreach (var item in scored)
+            {
+                var currentLayout = _layouts[item.index];
+                var bestLayout = _layouts[best.index];
+
+                string translated = TranslatePerLayout(input, bestLayout, currentLayout);
+
+                if (!dict.TryGetValue(translated, out var isoList))
+                {
+                    isoList = new List<string>();
+                    dict[translated] = isoList;
+                }
+                isoList.Add(_layoutInfo[currentLayout].ISO);
+            }
+#pragma warning restore CS8602 // Dereference of a possibly null reference.
+
+            foreach (var item in scored)
+            {
+                var currentLayout = _layouts[item.index];
+                var bestLayout = _layouts[best.index];
+                string translated = TranslatePerLayout(input, bestLayout, currentLayout);
+
+                if (dict.TryGetValue(translated, out var isoList))
+                {
+                    result.Add((string.Join(",", isoList.Distinct()), translated));
+                    dict.Remove(translated);
+                }
+            }
+            return result;
+        }
+        private static string TranslatePerLayout(string input, IntPtr targetLayout, IntPtr newLayout)
+        {
+            if (!_reversePerLayout!.ContainsKey(targetLayout))
+                return input;
+
+            var reverse = _reversePerLayout[targetLayout];
+            var sb = new StringBuilder(input.Length);
+            foreach (char c in input)
+            {
+                if (reverse.TryGetValue(c, out KeyInfo keyInfo))
+                {
+                    keyInfo.Hkl = newLayout;
+                    if (_main!.TryGetValue(keyInfo, out char translatedChar))
+                        sb.Append(translatedChar);
+                    else
+                        sb.Append(c);
+                }
+                else
+                    sb.Append(c);
+            }
+            return sb.ToString();
+        }
+
+        static string GetISOLanguage(IntPtr hkl)
+        {
+            int langId = hkl.ToInt32() & 0xFFFF;
+            StringBuilder sb = new StringBuilder(10);
+
+            int ret = GetLocaleInfo((uint)langId, LOCALE_SISO639LANGNAME, sb, sb.Capacity);
+            if (ret > 0)
+                return sb.ToString();
+            else
+                return null!;
+        }
+
+        private static void BuildLayoutMaps()
+        {
+            _main = new Dictionary<KeyInfo, char>(capacity: 4096);
+            _reversePerLayout = new Dictionary<IntPtr, Dictionary<char, KeyInfo>>();
+            _layoutInfo = new Dictionary<IntPtr, (HashSet<char> Letters, string ISO)>();
+
+            if (_layouts == null || _layouts.Length == 0)
+                return;
+
+            Parallel.ForEach(_layouts, hkl =>
+            {
+                var reverse = new Dictionary<char, KeyInfo>(capacity: 512);
+
+                byte[] keyStateNormal = new byte[256];
+                byte[] keyStateShift = new byte[256];
+                GetKeyboardState(keyStateNormal);
+                Array.Copy(keyStateNormal, keyStateShift, 256);
+                keyStateShift[0x10] = 0x80; // VK_SHIFT
+
+                for (uint vk = 0; vk <= 0xFF; vk++)
+                {
+                    if (TryGetChar(vk, keyStateNormal, hkl, out char normalChar))
+                    {
+                        var keyInfo = new KeyInfo(hkl, vk, false);
+                        lock (_main!)
+                            _main[keyInfo] = normalChar;
+
+                        if (!reverse.ContainsKey(normalChar))
+                            reverse[normalChar] = keyInfo;
+                    }
+
+                    if (TryGetChar(vk, keyStateShift, hkl, out char shiftChar))
+                    {
+                        var keyInfo = new KeyInfo(hkl, vk, true);
+                        lock (_main!)
+                            _main[keyInfo] = shiftChar;
+
+                        if (!reverse.ContainsKey(shiftChar))
+                            reverse[shiftChar] = keyInfo;
+                    }
+                }
+
+                lock (_reversePerLayout!)
+                    _reversePerLayout[hkl] = reverse;
+
+                var chars = new HashSet<char>(reverse.Keys);
+                string iso = GetISOLanguage(hkl) ?? "??";
+
+                lock (_layoutInfo!)
+                    _layoutInfo[hkl] = (chars, iso);
+            });
+        }
+        private static bool TryGetChar(uint vk, byte[] keyState, IntPtr hkl, out char ch)
+        {
+            ch = '\0';
+            if (vk is 0x10 or 0x11 or 0x12 or 0x14 or 0x5B or 0x5C or 0x1B or 0x09)
+                return false;
+
+            var sb = new StringBuilder(8);
+            int ret = ToUnicodeEx(vk, 0, keyState, sb, sb.Capacity, 0, hkl);
+
+            if (ret == -1)
+            {
+                ToUnicodeEx(vk, 0, new byte[256], sb, sb.Capacity, 0, hkl);
+                return false;
+            }
+
+            if (ret <= 0 || sb.Length == 0)
+                return false;
+
+            if (ret == 1 && sb.Length > 0)
+            {
+                ch = sb[0];
+                return true;
+            }
+
+            if (ret > 1)
+            {
+                string combined = sb.ToString().Normalize(NormalizationForm.FormC);
+                if (combined.Length > 0)
+                {
+                    ch = combined[0];
+                    return true;
+                }
+            }
+
+            return false;
+        }
+        public static bool RemoveLayout(IntPtr layoutHandle)
+        {
+            if (layoutHandle == GetKeyboardLayout(0))
+                return false;
+
+            return UnloadKeyboardLayout(layoutHandle);
+        }
+    }
+}

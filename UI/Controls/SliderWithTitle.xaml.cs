@@ -1,5 +1,4 @@
-﻿using System;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
 
 namespace Lingy.UI.Controls
@@ -24,7 +23,7 @@ namespace Lingy.UI.Controls
         }
         
         public static readonly DependencyProperty MinValueProperty =
-            DependencyProperty.Register(nameof(MinValue), typeof(double), typeof(TextSnippetPanel),
+            DependencyProperty.Register(nameof(MinValue), typeof(double), typeof(SliderWithTitle),
                 new PropertyMetadata(double.NaN));
         public double MaxValue
         {
@@ -32,7 +31,7 @@ namespace Lingy.UI.Controls
             set => SetValue(MaxValueProperty, value);
         }
         public static readonly DependencyProperty MaxValueProperty =
-            DependencyProperty.Register(nameof(MaxValue), typeof(double), typeof(TextSnippetPanel),
+            DependencyProperty.Register(nameof(MaxValue), typeof(double), typeof(SliderWithTitle),
                 new PropertyMetadata(double.NaN));
         public string Text
         {
@@ -40,7 +39,7 @@ namespace Lingy.UI.Controls
             set => SetValue(TextProperty, value);
         }
         public static readonly DependencyProperty TextProperty = 
-            DependencyProperty.Register(nameof(Text), typeof(string), typeof(TextSnippetPanel), 
+            DependencyProperty.Register(nameof(Text), typeof(string), typeof(SliderWithTitle), 
                 new PropertyMetadata(""));
         public SliderWithTitle()
         {

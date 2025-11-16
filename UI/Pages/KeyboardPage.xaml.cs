@@ -1,5 +1,4 @@
 ﻿using Lingy.Models;
-using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -8,6 +7,8 @@ namespace Lingy.UI.Pages
     /// <summary>
     /// Interaction logic for KeyboardPage.xaml
     /// </summary>
+    /// 
+    [MenuPage("KeyboardPage", "Settings")]
     public partial class KeyboardPage : Page
     {
         private double width = 40;
@@ -26,10 +27,7 @@ namespace Lingy.UI.Pages
         private void SwapBindText(object sender, System.Windows.Input.MouseButtonEventArgs e)
         {
             if (bind == null) return;
-            string temp = bind.Text;
-            bind.Text = bind.AltText;
-            bind.AltText = temp;
-            AppState.SaveBindingsCollection();
+            AppState.Bindings.Swap(bind.KeyCode, out bind);
             MainBindTextBox.Text = bind.Text;
             AltBindTextBox.Text = bind.AltText;
         }
@@ -40,8 +38,7 @@ namespace Lingy.UI.Pages
             MainBindTextBox.IsEnabled = false;
             AltBindTextBox.IsEnabled = false;
             CustomButton.Content = Keyboard.SelectedKey.Label;
-            bind = AppState.Bindings.FirstOrDefault(x => x.KeyCode == (int)Keyboard.SelectedKey.Key);
-            if(bind != null)
+            if(AppState.Bindings.TryGetValue((int)Keyboard.SelectedKey.Key, out bind))
             {
                 MainBindTextBox.Text = bind.Text;
                 AltBindTextBox.Text = bind.AltText;

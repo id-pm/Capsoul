@@ -10,11 +10,10 @@ using System.Windows.Input;
 using System.Windows.Media;
 using Lingy.Models;
 using Key = System.Windows.Input.Key;
+using static Lingy.Win32;
 
 namespace Lingy.UI.Controls
 {
-   
-
     /// <summary>
     /// Interaction logic for SnippetPanelEditor.xaml
     /// </summary>
@@ -323,8 +322,5 @@ namespace Lingy.UI.Controls
 
             SetCursorPos(newX, (int)(targetPoint.Y + target.ActualHeight/2));
         }
-
-        [DllImport("user32.dll")]
-        private static extern bool SetCursorPos(int X, int Y);
     }
 }

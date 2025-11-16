@@ -14,7 +14,6 @@ namespace Lingy.UI.Controls
     public partial class MenuControl : UserControl
     {
         public event EventHandler ToggleMenuClicked;
-        public event EventHandler<string> MenuOptionSelected;
         private Button _activeButton;
 
         public MenuControl()
@@ -34,21 +33,17 @@ namespace Lingy.UI.Controls
 
         private void ToggleMenu_Click(object sender, RoutedEventArgs e)
         {
-            //if (Application.Current.Resources.MergedDictionaries[0].Source.OriginalString.Contains("Dark"))
-            //    ThemeManager.ApplyTheme("Light");
-            //else
-            //    ThemeManager.ApplyTheme("Dark");
+
             ToggleMenuClicked?.Invoke(this, EventArgs.Empty);
-            //AppState.Instance.IsMenuPinned = !AppState.Instance.IsMenuPinned;
             AppState.Instance.IsMenuOpened = !AppState.Instance.IsMenuOpened;
         }
         private void SelectMenuOption(object sender, RoutedEventArgs e)
         {
             if (sender is Button btn && btn.Content is MenuButton mb)
             {
-                var control = (UserControl)Activator.CreateInstance(mb.PageType);
-                ((MainWindow)Application.Current.MainWindow).MainContent.Content = control;
-                if(_activeButton != null)
+                var page = (Page)Activator.CreateInstance(mb.PageType);
+                ((MainWindow)Application.Current.MainWindow).MainFrame.Navigate(page);
+                if (_activeButton != null)
                     _activeButton.Tag = null;
                 _activeButton = btn;
                 _activeButton.Tag = "Active";
@@ -70,7 +65,7 @@ namespace Lingy.UI.Controls
 
             var controls = assembly.GetTypes()
                 .Select(t => new { Type = t, Attr = t.GetCustomAttribute<MenuPageAttribute>() })
-                .Where(x => x.Type.IsSubclassOf(typeof(UserControl)) && x.Attr != null)
+                .Where(x => x.Type.IsSubclassOf(typeof(Page)) && x.Attr != null)
                 .OrderBy(x => x.Attr.Order);
 
             foreach (var x in controls)

@@ -1,12 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using Lingy.Models;
+using static Lingy.Win32;
 
 namespace Lingy
 {
@@ -14,63 +14,16 @@ namespace Lingy
     {
         private static LowLevelKeyboardProc _proc = HookCallback;
         private static IntPtr _hookID = IntPtr.Zero;
-        private const int WH_KEYBOARD_LL = 13;
-        private const int WM_KEYDOWN = 0x0100;
-        private const int WM_KEYUP = 0x0101;
-        private const int KEYEVENTF_EXTENDEDKEY = 0x1;
-        private const int KEYEVENTF_KEYUP = 0x2;
-
         private static bool capsLockState = false;
         private static bool needPressCaps = false;
         private static bool combination = false;
         private static bool isSnippetPanelOpened = false;
-        private static Dictionary<Key, string> _dictionary;
         private static PopupWindow popup;
         private static TextSnippetWindow textSnippetWindow;
         private static int count = 0;
         private static string textInClipboard = "";
         private static int shiftCount = 0;
         private static List<(string, string)> translationOptions;
-        #region SendInput structures
-        [DllImport("user32.dll", SetLastError = true)]
-        internal static extern int SendInput(int nInputs, ref INPUT mi, int cbSize);
-        [StructLayout(LayoutKind.Sequential)]
-        internal struct INPUT
-        {
-            internal int type;
-            internal INPUTUNION union;
-        };
-
-        [StructLayout(LayoutKind.Explicit)]
-        internal struct INPUTUNION
-        {
-            [FieldOffset(0)]
-            internal MOUSEINPUT mouseInput;
-            [FieldOffset(0)]
-            internal KEYBDINPUT keyboardInput;
-        };
-
-        [StructLayout(LayoutKind.Sequential)]
-        internal struct MOUSEINPUT
-        {
-            internal int dx;
-            internal int dy;
-            internal int mouseData;
-            internal int dwFlags;
-            internal int time;
-            internal IntPtr dwExtraInfo;
-        };
-
-        [StructLayout(LayoutKind.Sequential)]
-        internal struct KEYBDINPUT
-        {
-            internal short wVk;
-            internal short wScan;
-            internal int dwFlags;
-            internal int time;
-            internal IntPtr dwExtraInfo;
-        };
-        #endregion
 
         public bool IsRunning { get; private set; }
 
@@ -97,21 +50,6 @@ namespace Lingy
             popup.Dispatcher.Invoke(popup.Close);
             return Task.CompletedTask;
         }
-        public HookService(Dictionary<Key, string> dictionary)
-        {
-            _dictionary = dictionary;
-        }
-        private static IntPtr SetHook(LowLevelKeyboardProc proc)
-        {
-            using (Process curProcess = Process.GetCurrentProcess())
-            using (ProcessModule curModule = curProcess.MainModule!)
-            {
-                return SetWindowsHookEx(WH_KEYBOARD_LL, proc,
-                    GetModuleHandle(curModule.ModuleName), 0);
-            }
-        }
-
-        private delegate IntPtr LowLevelKeyboardProc(int nCode, IntPtr wParam, IntPtr lParam);
 
         private static IntPtr HookCallback(int nCode, IntPtr wParam, IntPtr lParam)
         {
@@ -134,9 +72,9 @@ namespace Lingy
 
                 if (capsLockState == false) return CallNextHookEx(_hookID, nCode, wParam, lParam);
 
-                if (_dictionary.TryGetValue((Key)vkCode, out string text))
+                if (AppState.Bindings.TryGetValue(vkCode, out BindDictionary.TextPair pair))
                 {
-                    InsertText(text);
+                    InsertText(pair.Main);
                     return (IntPtr)1;
                 }
                 if (vkCode == (int)Key.Space)
@@ -226,7 +164,7 @@ namespace Lingy
                 {
                     popup.ShowPopup();
                     textInClipboard = ClipboardHelper.GetSelectedText();
-                    translationOptions = LayoutNormalizerService.DetectLanguageGroups(textInClipboard);
+                    translationOptions = KeyboardLayoutNormalizerService.DetectLanguageGroups(textInClipboard);
                 }
 
                 try
@@ -259,31 +197,5 @@ namespace Lingy
             ClipboardHelper.PasteText(result);
             
         }
-        private static void ToggleCapsLock()
-        {
-            keybd_event((int)Key.CapsLock, 0x45, KEYEVENTF_EXTENDEDKEY, UIntPtr.Zero);
-            keybd_event((int)Key.CapsLock, 0x45, KEYEVENTF_KEYUP, UIntPtr.Zero);      
-        }
-
-        [DllImport("user32.dll", CharSet = CharSet.Auto, SetLastError = true)]
-        private static extern IntPtr SetWindowsHookEx(int idHook, LowLevelKeyboardProc lpfn,
-            IntPtr hMod, uint dwThreadId);
-
-        [DllImport("user32.dll", CharSet = CharSet.Auto, SetLastError = true)]
-        [return: MarshalAs(UnmanagedType.Bool)]
-        private static extern bool UnhookWindowsHookEx(IntPtr hhk);
-
-        [DllImport("user32.dll", CharSet = CharSet.Auto, SetLastError = true)]
-        private static extern IntPtr CallNextHookEx(IntPtr hhk, int nCode,
-            IntPtr wParam, IntPtr lParam);
-
-        [DllImport("kernel32.dll", CharSet = CharSet.Auto, SetLastError = true)]
-        private static extern IntPtr GetModuleHandle(string lpModuleName);
-
-        [DllImport("user32.dll")]
-        private static extern short GetKeyState(int nVirtKey);
-
-        [DllImport("user32.dll", SetLastError = true)]
-        private static extern void keybd_event(byte bVk, byte bScan, uint dwFlags, UIntPtr dwExtraInfo);
     }
 }

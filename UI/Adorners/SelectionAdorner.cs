@@ -34,7 +34,6 @@ namespace Lingy.UI.Adorners
                 contentFactory.SetValue(ContentPresenter.HorizontalAlignmentProperty, HorizontalAlignment.Center);
                 contentFactory.SetValue(ContentPresenter.VerticalAlignmentProperty, VerticalAlignment.Center);
 
-                // додаємо ContentPresenter в Border
                 borderFactory.AppendChild(contentFactory);
                 _innerButton = new Button
                 {

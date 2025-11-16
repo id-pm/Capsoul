@@ -8,9 +8,9 @@ namespace Lingy.Models
     {
         private bool _isPressed;
         private bool _isAssigned;
-        public string Label { get; set; }        // Текст клавіші
-        public Key Key { get; set; }             // Системна клавіша
-        public double Width { get; set; } = 40;  // Ширина кнопки
+        public string Label { get; set; }      
+        public Key Key { get; set; }           
+        public double Width { get; set; } = 40;
         public bool IsPressed
         {
             get => _isPressed;

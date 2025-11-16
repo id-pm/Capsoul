@@ -1,11 +1,8 @@
 ﻿using Lingy.Models;
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
-using System.IO;
-using System.Text.Json;
 
 namespace Lingy
 {
@@ -13,7 +10,8 @@ namespace Lingy
     {
         private static readonly Lazy<AppState> _instance = new Lazy<AppState>(() => new AppState());
         private static Properties.Settings S => Properties.Settings.Default;
-        public static ObservableCollection<KeyTextBinding> Bindings { get; } = new();
+        //public static ObservableCollection<KeyTextBinding> Bindings { get; } = new();
+        public static BindDictionary Bindings { get; } = new BindDictionary("bd.json");
         private AppState() 
         {
             if (S.Buttons == null)
@@ -30,32 +28,8 @@ namespace Lingy
                 Buttons.Add(new SnippetButton { Text = btnText });
             }
             Buttons.CollectionChanged += OnCollectionChanged;
-            LoadBindingsCollection();
-            Bindings.CollectionChanged += (_, e) => SaveBindingsCollection();
+            //Bindings.CollectionChanged += (_, e) => SaveBindingsCollection();
         }
-        #region BindingsCollection
-        private const string FilePath = "keybindings.json";
-        private void LoadBindingsCollection()
-        {
-            if (File.Exists(FilePath))
-            {
-                var json = File.ReadAllText(FilePath);
-                var loaded = JsonSerializer.Deserialize<List<KeyTextBinding>>(json);
-                if (loaded != null)
-                {
-                    Bindings.Clear();
-                    foreach (var item in loaded)
-                        Bindings.Add(item);
-                }
-            }
-        }
-
-        public static void SaveBindingsCollection()
-        {
-            var json = JsonSerializer.Serialize(Bindings, new JsonSerializerOptions { WriteIndented = true });
-            File.WriteAllText(FilePath, json);
-        }
-        #endregion
         public bool IsMenuOpened
         {
             get => S.IsMenuOpened;

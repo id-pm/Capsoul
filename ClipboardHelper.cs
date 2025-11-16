@@ -2,50 +2,12 @@
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
-
+using static Lingy.Win32;
 namespace Lingy
 {
     public static class ClipboardHelper
     {
-        [DllImport("user32.dll")]
-        static extern bool OpenClipboard(IntPtr hWndNewOwner);
-
-        [DllImport("user32.dll")]
-        static extern bool CloseClipboard();
-
-        [DllImport("user32.dll")]
-        static extern bool EmptyClipboard();
-
-        [DllImport("user32.dll")]
-        static extern IntPtr SetClipboardData(uint uFormat, IntPtr hMem);
-
-        [DllImport("user32.dll")]
-        static extern IntPtr GetClipboardData(uint uFormat);
-
-        [DllImport("user32.dll")]
-        static extern bool IsClipboardFormatAvailable(uint format);
-
-        [DllImport("kernel32.dll", SetLastError = true)]
-        static extern IntPtr GlobalAlloc(uint uFlags, UIntPtr dwBytes);
-
-        [DllImport("kernel32.dll", SetLastError = true)]
-        static extern IntPtr GlobalLock(IntPtr hMem);
-
-        [DllImport("kernel32.dll", SetLastError = true)]
-        static extern bool GlobalUnlock(IntPtr hMem);
-
-        [DllImport("kernel32.dll", SetLastError = true)]
-        static extern UIntPtr GlobalSize(IntPtr hMem);
-
-        [DllImport("user32.dll")]
-        static extern void keybd_event(byte bVk, byte bScan, uint dwFlags, UIntPtr dwExtraInfo);
-
-        private const byte VK_CONTROL = 0x11;
-        private const byte VK_V = 0x56;
-        private const uint KEYEVENTF_KEYUP = 0x0002;
-        private const uint GMEM_MOVEABLE = 0x0002;
-        private const uint CF_UNICODETEXT = 13;
-        private const byte VK_C = 0x43;
+        
 
         public static void PasteText(string text)
         {
@@ -183,7 +145,7 @@ namespace Lingy
             EmptyClipboard();
 
             int bytes = (text.Length + 1) * 2;
-            IntPtr hGlobal = GlobalAlloc(GMEM_MOVEABLE, (UIntPtr)bytes);
+            IntPtr hGlobal = GlobalAlloc(KEYEVENTF_KEYUP, (UIntPtr)bytes);
             if (hGlobal == IntPtr.Zero)
             {
                 CloseClipboard();

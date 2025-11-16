@@ -47,10 +47,8 @@ namespace Lingy.UI.Controls
         {
             if (d is not Ico ico || e.NewValue is not string key)
                 return;
-            // Перевірка чи ми в design-time режимі
             if (System.ComponentModel.DesignerProperties.GetIsInDesignMode(d))
             {
-                // Fallback для дизайнера
                 ico.Icon = CreateDesignTimeIcon(key);
                 return;
             }
@@ -70,14 +68,12 @@ namespace Lingy.UI.Controls
             }
             catch (Exception ex)
             {
-                // Краще логування помилок
                 System.Diagnostics.Debug.WriteLine($"Icon load error for key '{key}': {ex.Message}");
                 ico.Icon = CreateFallbackIcon(key);
             }
         }
         private static UIElement CreateDesignTimeIcon(string key)
         {
-            // Простий placeholder для дизайнера
             var textBlock = new TextBlock
             {
                 Text = key ?? "📷",
