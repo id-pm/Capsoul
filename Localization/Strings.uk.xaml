@@ -1,0 +1,13 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <sys:String x:Key="Zoom">Збільшення</sys:String>
+    <sys:String x:Key="Width">Ширина</sys:String>
+    <sys:String x:Key="Add">Додати</sys:String>
+    <sys:String x:Key="Settings">Налаштування</sys:String>
+    <sys:String x:Key="SnippetPanelEditor">Редактор панелі заготовок</sys:String>
+    <sys:String x:Key="KeyboardPage">Клавіатура</sys:String>
+    <sys:String x:Key="Lang">Мова</sys:String>
+    <sys:String x:Key="Theme">Тема</sys:String>
+
+</ResourceDictionary>

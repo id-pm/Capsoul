@@ -1,4 +1,5 @@
 ﻿using System;
+using System.ComponentModel;
 using System.Linq;
 using System.Windows;
 
@@ -6,20 +7,24 @@ namespace Lingy
 {
     public static class Loc
     {
+        public static event PropertyChangedEventHandler PropertyChanged;
         public static string Get(string key)
         {
             return Application.Current.Resources[key] as string ?? $"[{key}]";
         }
+
         public static void SetLanguage(string lang)
         {
             var dict = new ResourceDictionary();
             try
             {
                 dict.Source = new Uri($"Localization/Strings.{lang}.xaml", UriKind.Relative);
+                AppState.Instance.Lang = lang;
             }
             catch
             {
                 dict.Source = new Uri($"Localization/Strings.en.xaml", UriKind.Relative);
+                AppState.Instance.Lang = "en";
             }
 
             var oldDict = Application.Current.Resources.MergedDictionaries
@@ -34,6 +39,7 @@ namespace Lingy
             {
                 Application.Current.Resources.MergedDictionaries.Add(dict);
             }
+            PropertyChanged?.Invoke(new object(), new PropertyChangedEventArgs("Language"));
         }
     }
 }

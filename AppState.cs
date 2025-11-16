@@ -3,6 +3,7 @@ using System;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
+using System.Linq;
 
 namespace Lingy
 {
@@ -28,7 +29,6 @@ namespace Lingy
                 Buttons.Add(new SnippetButton { Text = btnText });
             }
             Buttons.CollectionChanged += OnCollectionChanged;
-            //Bindings.CollectionChanged += (_, e) => SaveBindingsCollection();
         }
         public bool IsMenuOpened
         {
@@ -68,7 +68,16 @@ namespace Lingy
             get => S.WidthPanel;
             set { if (S.WidthPanel != value) { S.WidthPanel = value; OnPropertyChanged(nameof(WidthPanel)); } }
         }
-
+        public string Theme
+        {
+            get => S.Theme;
+            set { if (S.Theme != value) { S.Theme = value; OnPropertyChanged(nameof(Theme)); } }
+        }
+        public string Lang
+        {
+            get => S.Lang;
+            set { if (S.Lang != value) { S.Lang = value; OnPropertyChanged(nameof(Lang)); } }
+        }
         public static ObservableCollection<SnippetButton> Buttons { get; set; } = [];
 
         public event PropertyChangedEventHandler PropertyChanged;

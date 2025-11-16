@@ -7,4 +7,7 @@
     <sys:String x:Key="Settings">Settings</sys:String>
     <sys:String x:Key="SnippetPanelEditor">Snippet Panel Editor</sys:String>
     <sys:String x:Key="KeyboardPage">KeyboardPage</sys:String>
+    <sys:String x:Key="Lang">Language</sys:String>
+    <sys:String x:Key="Theme">Theme</sys:String>
+
 </ResourceDictionary>

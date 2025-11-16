@@ -7,8 +7,19 @@
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
       Title="SettingsPage">
-
-    <Grid>
-        <ComboBox HorizontalAlignment="Left" Margin="306,306,0,0" VerticalAlignment="Top" Width="120" x:Name="LangComboBox"/>
-    </Grid>
+    
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="50">
+            <Grid>
+                <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top">
+                    <Label Content="{DynamicResource Lang}"/>
+                    <ComboBox  Width="120" x:Name="LangComboBox"/>
+                </StackPanel>
+                <StackPanel HorizontalAlignment="Right" VerticalAlignment="Top">
+                    <Label Content="{DynamicResource Theme}"/>
+                    <ComboBox  Width="120" x:Name="ThemeComboBox"/>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
 </Page>

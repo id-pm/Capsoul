@@ -18,7 +18,6 @@ namespace Lingy
         private static Mutex _mutex;
         protected override async void OnStartup(StartupEventArgs e)
         {
-            Loc.SetLanguage("asd");
 #if DEBUG
             ShutdownMode = ShutdownMode.OnMainWindowClose;
 #else
@@ -41,6 +40,8 @@ namespace Lingy
             if (!e.Args.Contains("--silent"))
             {
                 Current.MainWindow = new MainWindow();
+                Loc.SetLanguage(AppState.Instance.Lang);
+                ThemeManager.ApplyTheme(AppState.Instance.Theme);
                 Current.MainWindow.Show();
                 return;
             }

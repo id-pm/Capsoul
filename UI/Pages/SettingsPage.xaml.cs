@@ -1,18 +1,6 @@
 ﻿using Lingy.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace Lingy.UI.Pages
 {
@@ -26,10 +14,27 @@ namespace Lingy.UI.Pages
         public SettingsPage()
         {
             InitializeComponent();
-            //if (Application.Current.Resources.MergedDictionaries[0].Source.OriginalString.Contains("Dark"))
-            //    ThemeManager.ApplyTheme("Light");
-            //else
-            //    ThemeManager.ApplyTheme("Dark");
+            ThemeComboBox.Items.Add("Light");
+            ThemeComboBox.Items.Add("Dark");
+            ThemeComboBox.SelectedIndex = ThemeComboBox.Items.IndexOf(AppState.Instance.Theme);
+            ThemeComboBox.SelectionChanged += ThemeComboBox_SelectionChanged;
+            LangComboBox.Items.Add("en");
+            LangComboBox.Items.Add("uk");
+            LangComboBox.SelectedIndex = LangComboBox.Items.IndexOf(AppState.Instance.Lang);
+            LangComboBox.SelectionChanged += LangComboBox_SelectionChanged;
+        }
+
+        private void LangComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            Loc.SetLanguage(LangComboBox.SelectedItem.ToString());
+        }
+
+        private void ThemeComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (Application.Current.Resources.MergedDictionaries[0].Source.OriginalString.Contains("Dark"))
+                ThemeManager.ApplyTheme("Light");
+            else
+                ThemeManager.ApplyTheme("Dark");
         }
     }
 }
