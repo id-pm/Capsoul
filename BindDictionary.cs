@@ -5,7 +5,6 @@ using System.IO;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using System.Windows.Input;
 
 namespace Lingy
 {
@@ -74,10 +73,16 @@ namespace Lingy
             ScheduleSave();
             return true;
         }
-        public void Add(int key, TextPair item)
+        public KeyTextBinding Add(int key, TextPair item)
         {
             _dict[key] = item;
             ScheduleSave();
+            return new KeyTextBinding
+            {
+                KeyCode = key,
+                Text = _dict[key].Main,
+                AltText = _dict[key].Alt
+            };
         }
         public TextPair Swap(int key)
         {

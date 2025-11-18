@@ -17,6 +17,7 @@ namespace Lingy.UI.Controls
         public ObservableCollection<ObservableCollection<KeyModel>> Second { get; } = [];
         public ObservableCollection<ObservableCollection<KeyModel>> NumRows { get; } = [];
         public event PropertyChangedEventHandler PropertyChanged;
+        public bool IsClicked { get; set; } = true;
         protected void OnPropertyChanged([CallerMemberName] string name = null)
             => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
         Key[] _duplicates = { Key.Enter, Key.Home, Key.Up, Key.PageUp, Key.Left, Key.Right, Key.End, Key.Down, Key.PageDown, Key.Insert, Key.Delete };
@@ -330,7 +331,7 @@ namespace Lingy.UI.Controls
 
         private void Window_KeyDown(object sender, KeyEventArgs e)
         {
-            if (e.Key == System.Windows.Input.Key.System) return;
+            if (e.Key == System.Windows.Input.Key.System || !IsClicked) return;
             int keyCode = KeyInterop.VirtualKeyFromKey(e.Key);
             if ((Key)keyCode == Key.NumLock) IsNumLockOn = Keyboard.IsKeyToggled(System.Windows.Input.Key.NumLock);
             var keys = FindKeysOnKeyboard((Key)keyCode);

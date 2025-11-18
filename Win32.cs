@@ -30,6 +30,16 @@ namespace Lingy
             public int Right;
             public int Bottom;
         }
+        [StructLayout(LayoutKind.Sequential)]
+        public struct KBDLLHOOKSTRUCT
+        {
+            public int vkCode;      // Virtual-Key code
+            public int scanCode;    // Hardware scan code
+            public int flags;       // Event flags (LLKHF_*)
+            public int time;        // Timestamp
+            public IntPtr dwExtraInfo; // Additional info
+        }
+
 
         public const int GWL_EXSTYLE = -20;
         public const int WS_EX_NOACTIVATE = 0x08000000;
@@ -43,8 +53,13 @@ namespace Lingy
         public const byte VK_C = 0x43;
         public const int WH_KEYBOARD_LL = 13;
         public const int WM_KEYDOWN = 0x0100;
+        public const int WM_SYSKEYDOWN = 0x0104;
         public const int WM_KEYUP = 0x0101;
         public const int KEYEVENTF_EXTENDEDKEY = 0x1;
+        public const int LLKHF_EXTENDED = 0x01;      // Extended key
+        public const int LLKHF_INJECTED = 0x10;      // Event injected
+        public const int LLKHF_ALTDOWN = 0x20;      // Logical Alt is down
+        public const int LLKHF_UP = 0x80;      // Key-up event
         public delegate IntPtr LowLevelKeyboardProc(int nCode, IntPtr wParam, IntPtr lParam);
         public static IntPtr SetHook(LowLevelKeyboardProc proc)
         {
@@ -60,19 +75,7 @@ namespace Lingy
             keybd_event((int)Key.CapsLock, 0x45, KEYEVENTF_EXTENDEDKEY, UIntPtr.Zero);
             keybd_event((int)Key.CapsLock, 0x45, KEYEVENTF_KEYUP, UIntPtr.Zero);
         }
-        [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
-        public static extern int GetLocaleInfo(uint Locale, uint LCType, StringBuilder lpLCData, int cchData);
 
-        public const uint LOCALE_SISO639LANGNAME = 0x59;
-
-        [DllImport("user32.dll")]
-        public static extern int GetKeyboardLayoutList(int nBuff, [Out] IntPtr[] lpList);
-
-        [DllImport("user32.dll", SetLastError = true)]
-        public static extern bool UnloadKeyboardLayout(IntPtr hkl);
-
-        [DllImport("user32.dll")]
-        public static extern IntPtr GetKeyboardLayout(uint idThread);
 
         [DllImport("user32.dll")]
         public static extern int ToUnicodeEx(
@@ -106,6 +109,8 @@ namespace Lingy
 
         [DllImport("user32.dll", SetLastError = true)]
         public static extern void keybd_event(byte bVk, byte bScan, uint dwFlags, UIntPtr dwExtraInfo);
+        [DllImport("user32.dll")]
+        public static extern short GetAsyncKeyState(int vKey);
 
         [DllImport("user32.dll")]
         public static extern bool OpenClipboard(IntPtr hWndNewOwner);
@@ -137,6 +142,19 @@ namespace Lingy
 
         [DllImport("kernel32.dll", SetLastError = true)]
         public static extern UIntPtr GlobalSize(IntPtr hMem);
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
+        public static extern int GetLocaleInfo(uint Locale, uint LCType, StringBuilder lpLCData, int cchData);
+
+        public const uint LOCALE_SISO639LANGNAME = 0x59;
+
+        [DllImport("user32.dll")]
+        public static extern int GetKeyboardLayoutList(int nBuff, [Out] IntPtr[] lpList);
+
+        [DllImport("user32.dll", SetLastError = true)]
+        public static extern bool UnloadKeyboardLayout(IntPtr hkl);
+
+        [DllImport("user32.dll")]
+        public static extern IntPtr GetKeyboardLayout(uint idThread);
 
         [DllImport("user32.dll")]
         public static extern IntPtr GetWindowLong(IntPtr hWnd, int nIndex);

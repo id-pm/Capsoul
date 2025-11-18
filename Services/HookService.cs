@@ -15,7 +15,6 @@ namespace Lingy
         private static LowLevelKeyboardProc _proc = HookCallback;
         private static IntPtr _hookID = IntPtr.Zero;
         private static bool capsLockState = false;
-        private static bool needPressCaps = false;
         private static bool combination = false;
         private static bool isSnippetPanelOpened = false;
         private static PopupWindow popup;
@@ -23,9 +22,11 @@ namespace Lingy
         private static int count = 0;
         private static string textInClipboard = "";
         private static int shiftCount = 0;
+        private static int altCount = 0;
         private static List<(string, string)> translationOptions;
 
         public bool IsRunning { get; private set; }
+        private static bool AltPressed => altCount > 0;
 
         public Task StartAsync(CancellationToken token = default)
         {
@@ -53,6 +54,11 @@ namespace Lingy
 
         private static IntPtr HookCallback(int nCode, IntPtr wParam, IntPtr lParam)
         {
+            KBDLLHOOKSTRUCT kbd = Marshal.PtrToStructure<KBDLLHOOKSTRUCT>(lParam);
+            bool injected = (kbd.flags & LLKHF_INJECTED) != 0;
+            if (injected)
+                return CallNextHookEx(_hookID, nCode, wParam, lParam);
+
             if (nCode < 0) return CallNextHookEx(_hookID, nCode, wParam, lParam);
 
             int vkCode = Marshal.ReadInt32(lParam);
@@ -62,16 +68,10 @@ namespace Lingy
                 if (vkCode == (int)Key.CapsLock)
                 {
                     capsLockState = true;
-                    if (needPressCaps)
-                    {
-                        capsLockState = needPressCaps = false;
-                        return CallNextHookEx(_hookID, nCode, wParam, lParam);
-                    }
                     return (IntPtr)1;
                 }
-
                 if (capsLockState == false) return CallNextHookEx(_hookID, nCode, wParam, lParam);
-
+                
                 if (AppState.Bindings.TryGetValue(vkCode, out BindDictionary.TextPair pair))
                 {
                     InsertText(pair.Main);
@@ -111,11 +111,37 @@ namespace Lingy
                 }
 
             }
+            if(wParam == (IntPtr)WM_SYSKEYDOWN)
+            {
+                if (vkCode == (int)Key.LAlt)
+                {
+                    altCount++;
+                    return (IntPtr)1;
+                }
+                if (AppState.Bindings.TryGetValue(vkCode, out BindDictionary.TextPair pair))
+                {
+                    if (AppState.Instance.AltMode && AltPressed)
+                    {
+                        InsertText(pair.Alt);
+                    }
+                    return (IntPtr)1;
+                }
+            }
             else if (wParam == (IntPtr)WM_KEYUP)
             {
+                if (vkCode == (int)Key.LAlt)
+                {
+                    if (AltPressed)
+                    {
+                        return (IntPtr)1;
+                    }
+                }
                 if (vkCode == (int)Key.CapsLock)
                 {
                     shiftCount = 0;
+                    altCount = 0;
+                    if ((GetAsyncKeyState((int)Key.LAlt) & 0x8000) != 0)
+                        keybd_event(0x12, 0, KEYEVENTF_KEYUP, 0);
                     if (count != 0)
                     {
                         popup.Dispatcher.Invoke(popup.HidePopup);
@@ -148,7 +174,6 @@ namespace Lingy
                     }
                     if (!combination & capsLockState)
                     {
-                        needPressCaps = true;
                         ToggleCapsLock();
                         return (IntPtr)1;
                     }

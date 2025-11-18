@@ -4,28 +4,72 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:Lingy.UI.Pages"
+      xmlns:anim="clr-namespace:Lingy.UI.Animations"
       xmlns:s="clr-namespace:Lingy"
-      mc:Ignorable="d" 
       xmlns:z="clr-namespace:Lingy.UI.Controls"
+      mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
       Title="KeyboardPage">
+
     <Page.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis" />
         <Style TargetType="Button" BasedOn="{StaticResource KeyboardKeyStyle}">
             <Setter Property="IsHitTestVisible" Value="False"/>
         </Style>
-        <Style TargetType="Button" x:Key="EditButton">
+        <!-- Універсальний стиль для "Edit" / "Save" / "X" кнопок -->
+        <Style x:Key="EditButton" TargetType="Button">
             <Setter Property="Margin" Value="10,0,0,0"/>
             <Setter Property="Padding" Value="10,0"/>
             <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}"/>
             <Setter Property="Background" Value="{DynamicResource BackgroundBrush}"/>
         </Style>
+
+        <!-- Стиль для ColumnDefinition: дозволяє перемикати Width між Auto / 0 через Tag батьківського Grid -->
+        <Style x:Key="ToggleColumnStyle1" TargetType="ColumnDefinition">
+            <Setter Property="Width" Value="Auto"/>
+            <Style.Triggers>
+                <!-- Приклад: дочірній ColumnDefinition слухає Tag батьківського Grid через RelativeSource -->
+                <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType=Grid, AncestorLevel=1}}" Value="True">
+                    <Setter Property="Width" Value="0"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Стиль другого виду (інверсний) — коли треба змінити Auto <-> 0 у зворотній логіці -->
+        <Style x:Key="ToggleColumnStyle2" TargetType="ColumnDefinition">
+            <Setter Property="Width" Value="0"/>
+            <Style.Triggers>
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType=Grid}}" Value="True"/>
+                        <Condition Binding="{Binding ExtraFlag, RelativeSource={RelativeSource AncestorType=Page}}" Value="True"/>
+                    </MultiDataTrigger.Conditions>
+                    <Setter Property="Width" Value="Auto"/>
+                </MultiDataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Стиль другого виду (інверсний) — коли треба змінити Auto <-> 0 у зворотній логіці -->
+        <Style x:Key="ToggleColumnStyle3" TargetType="ColumnDefinition">
+            <Setter Property="Width" Value="0"/>
+            <Style.Triggers>
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType=Grid}}" Value="True"/>
+                        <Condition Binding="{Binding ExtraFlag, RelativeSource={RelativeSource AncestorType=Page}}" Value="False"/>
+                    </MultiDataTrigger.Conditions>
+                    <Setter Property="Width" Value="Auto"/>
+                </MultiDataTrigger>
+            </Style.Triggers>
+        </Style>
+
         <Style TargetType="Label" x:Key="L">
             <Setter Property="FontWeight" Value="Bold"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
             <Setter Property="FontSize" Value="20"/>
             <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}"/>
         </Style>
+
         <Style TargetType="TextBox">
             <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}"/>
             <Setter Property="Background" Value="{DynamicResource BackgroundBrush}"/>
@@ -33,29 +77,34 @@
             <Setter Property="FontSize" Value="20"/>
             <Setter Property="HorizontalContentAlignment" Value="Center"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
-            <Setter Property="IsEnabled" Value="False"/>
         </Style>
-
     </Page.Resources>
+
     <Grid>
         <z:KeyboardBinder x:Name="Keyboard"/>
+
+        <!-- Панель внизу: Alt mode чекбокс -->
         <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" Margin="10" >
             <CheckBox VerticalAlignment="Center" x:Name="ShowPanelCheckBox" IsChecked="{Binding AltMode, Source={x:Static s:AppState.Instance}, Mode=TwoWay}">
                 <Label Style="{StaticResource L}" Content="Alt mode"/>
             </CheckBox>
         </StackPanel>
+
+        <!-- Основний центрований Grid з трьома рядами (верх / середина / низ) -->
         <Grid VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="10" >
             <Grid.RowDefinitions>
-                <RowDefinition></RowDefinition>
-                <RowDefinition x:Name="MyRow"></RowDefinition>
-                <RowDefinition></RowDefinition>
+                <RowDefinition/>
+                <RowDefinition x:Name="MyRow"/>
+                <RowDefinition/>
             </Grid.RowDefinitions>
-            <Grid Grid.Row="0" Grid.Column="1">
+
+            <Grid Grid.Row="0">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
@@ -74,13 +123,46 @@
                         </Style>
                     </Button.Style>
                 </Button>
+
                 <Label Grid.Column="1" Style="{StaticResource L}">+</Label>
                 <Button x:Name="CustomButton" Grid.Column="2" Padding="10,0" Content="Press any button" MinWidth="40"/>
                 <Label Grid.Column="4" Style="{StaticResource L}">:</Label>
-                <TextBox x:Name="MainBindTextBox" Grid.Column="5" Width="200"></TextBox>
-                <Button Grid.Column="6" Content="Edit" Style="{StaticResource EditButton}"/>
+                <TextBox x:Name="MainBindTextBox" Grid.Column="5" Width="200" IsEnabled="{Binding Tag, ElementName=EditPanel}"/>
+                <Grid Grid.Row="0" Grid.Column="6" x:Name="EditPanel" Height="{Binding ActualHeight, ElementName=Caps}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Style="{StaticResource ToggleColumnStyle1}"/>
+                        <ColumnDefinition Style="{StaticResource ToggleColumnStyle2}"/>
+                        <ColumnDefinition Style="{StaticResource ToggleColumnStyle3}"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.Style>
+                        <Style TargetType="Grid">
+                            <Setter Property="Margin" Value="0,0,0,0"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsChecked, ElementName=ShowPanelCheckBox}" Value="True">
+                                    <Setter Property="Margin" Value="0,0,0,-80"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Grid.Style>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Grid.Column="0">
+                        <Button  Content="Edit" Style="{StaticResource EditButton}" Click="EditText_Click" />
+                    </StackPanel>
+
+                    <!-- Використовуємо DataTemplate для кнопок збереження/відміни -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Grid.Column="1">
+                        <Button Content="Save" Style="{StaticResource EditButton}" Click="AddBindButton_Click" />
+                        <Button Content="Cancel" Style="{StaticResource EditButton}" Click="EditTextCancel_Click"/>
+                        <Button  Content="Remove" Style="{StaticResource EditButton}" Background="Red" Click="RemoveBindButton_Click"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Grid.Column="2">
+                        <Button Content="Add" Style="{StaticResource EditButton}" Click="AddBindButton_Click"/>
+                        <Button Content="Cancel" Style="{StaticResource EditButton}" Click="EditTextCancel_Click"/>
+                    </StackPanel>
+                </Grid>
             </Grid>
-            <Grid Grid.Row="2" Grid.Column="1"  Visibility="{Binding IsChecked, ElementName=ShowPanelCheckBox, Converter={StaticResource BoolToVis}}">
+
+            <Grid Grid.Row="2" Visibility="{Binding IsChecked, ElementName=ShowPanelCheckBox, Converter={StaticResource BoolToVis}}">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="{Binding ActualWidth, ElementName=Caps, Mode=OneWay}"/>
                     <ColumnDefinition Width="Auto"/>
@@ -90,21 +172,18 @@
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="{Binding ActualWidth, ElementName=EditPanel, Mode=OneWay}"/>
                 </Grid.ColumnDefinitions>
+
                 <Label Grid.Column="2" Style="{StaticResource L}">+</Label>
                 <Button Grid.Column="3" Padding="10,0" Content="Alt" MinWidth="40"/>
                 <Label Grid.Column="4" Style="{StaticResource L}">+</Label>
                 <Button Grid.Column="5" Padding="10,0" Content="{Binding Content, ElementName=CustomButton}" MinWidth="40"/>
                 <Label Grid.Column="6" Style="{StaticResource L}">:</Label>
-                <TextBox x:Name="AltBindTextBox" Grid.Column="7" Width="200"/>
-                <Label x:Name="label" Grid.Column="7" 
-                    Style="{StaticResource L}" 
-                    Visibility="{Binding IsChecked, ElementName=ShowPanelCheckBox, Converter={StaticResource BoolToVis}}" 
-                    Content="⇅" 
-                    HorizontalAlignment="Center" 
-                    Margin="0,-80,0,0" Cursor="Hand"/>
-                <Button Grid.Column="8" Content="Edit" Style="{StaticResource EditButton}"/>
+                <TextBox x:Name="AltBindTextBox" Grid.Column="7" Width="200" IsEnabled="{Binding Tag, ElementName=EditPanel}"/>
+                <Label x:Name="label" Grid.Column="7" Style="{StaticResource L}"
+                       Visibility="{Binding IsChecked, ElementName=ShowPanelCheckBox, Converter={StaticResource BoolToVis}}"
+                       Content="⇅" HorizontalAlignment="Center" Margin="0,-80,0,0" Cursor="Hand"/>
             </Grid>
         </Grid>
     </Grid>
