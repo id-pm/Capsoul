@@ -11,13 +11,10 @@
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"/>
         </ItemsPanelTemplate>
 
-        <!-- Панель для всієї клавіатури -->
         <ItemsPanelTemplate x:Key="KeyboardMainPanel">
             <StackPanel Orientation="Vertical" HorizontalAlignment="Left"/>
         </ItemsPanelTemplate>
 
-
-        <!-- Шаблон рядка клавіатури -->
         <DataTemplate x:Key="KeyboardRowTemplate">
             <ItemsControl ItemsSource="{Binding}"
                       ItemsPanel="{StaticResource KeyboardRowPanel}">
@@ -60,10 +57,10 @@
             <Ellipse  Width="8" Height="8" HorizontalAlignment="Left">
                 <Ellipse.Style>
                     <Style TargetType="Ellipse">
-                        <Setter Property="Fill" Value="Gray"/>
+                        <Setter Property="Fill" Value="{DynamicResource IndicatorOff}"/>
                         <Style.Triggers>
                             <DataTrigger Binding="{Binding IsNumLockOn}" Value="True">
-                                <Setter Property="Fill" Value="LimeGreen"/>
+                                <Setter Property="Fill" Value="{DynamicResource IndicatorOn}"/>
                             </DataTrigger>
                         </Style.Triggers>
                     </Style>

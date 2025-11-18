@@ -5,9 +5,9 @@
         <Setter Property="Height" Value="40" />
         <Setter Property="Margin" Value="{Binding Margin}" />
         <Setter Property="FontSize" Value="14" />
-        <Setter Property="Background" Value="#333" />
-        <Setter Property="Foreground" Value="White" />
-        <Setter Property="BorderBrush" Value="#666" />
+        <Setter Property="Background" Value="{DynamicResource Background3Brush}" />
+        <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Template">
             <Setter.Value>

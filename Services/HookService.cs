@@ -111,7 +111,7 @@ namespace Lingy
                 }
 
             }
-            if(wParam == (IntPtr)WM_SYSKEYDOWN)
+            else if(wParam == (IntPtr)WM_SYSKEYDOWN)
             {
                 if (vkCode == (int)Key.LAlt)
                 {

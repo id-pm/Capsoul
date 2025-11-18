@@ -10,8 +10,8 @@
     <Window.Resources>
 
     </Window.Resources>
-    <Grid>
-        <Grid x:Name="MainGrid" Background="#2A2A2A">
+    <Grid KeyboardNavigation.TabNavigation="None">
+        <Grid x:Name="MainGrid" Background="{DynamicResource Background4Brush}">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition x:Name="MenuColumn" Width="Auto"/>
                 <ColumnDefinition/>

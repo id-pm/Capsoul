@@ -80,7 +80,7 @@
         </Style>
     </Page.Resources>
 
-    <Grid>
+    <Grid KeyboardNavigation.TabNavigation="None">
         <z:KeyboardBinder x:Name="Keyboard"/>
 
         <!-- Панель внизу: Alt mode чекбокс -->

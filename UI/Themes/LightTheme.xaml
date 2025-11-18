@@ -1,12 +1,35 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <Color x:Key="BackgroundColor">#FFFFFFFF</Color>
-    <Color x:Key="ForegroundColor">#000000</Color>
-    <Color x:Key="AccentColor">#0078D7</Color>
+    <!-- Основний акцент -->
+    <Color x:Key="AccentLightColor">#0078D7</Color>
 
-    <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource BackgroundColor}"/>
-    <SolidColorBrush x:Key="ForegroundBrush" Color="{StaticResource ForegroundColor}"/>
-    <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}"/>
+    <!-- Фонові кисті -->
+    <SolidColorBrush x:Key="BackgroundBrush" Color="#FFFFFF"/>
+    <!-- основний фон -->
+    <SolidColorBrush x:Key="Background2Brush" Color="#F5F5F5"/>
+    <!-- вторинний фон -->
+    <SolidColorBrush x:Key="Background3Brush" Color="#E0E0E0"/>
+    <!-- третій фон -->
+    <SolidColorBrush x:Key="BackgroundDarkBrush" Color="#CCCCCC"/>
+    <!-- більш темний фон для рамок/тіней -->
+    <SolidColorBrush x:Key="BorderBrush" Color="#CCCCCC"/>
+
+    <!-- Текст / Foreground -->
+    <SolidColorBrush x:Key="ForegroundBrush" Color="#1E1E1E"/>
+    <!-- темний текст на світлому фоні -->
+
+    <!-- Акценти -->
+    <SolidColorBrush x:Key="AccentBrush" Color="#0078D7"/>
+    <!-- основний акцент -->
+    <SolidColorBrush x:Key="AccentLightBrush" Color="#4CC2FF"/>
+    <!-- світліший акцент -->
+    <SolidColorBrush x:Key="AccentLight2Brush" Color="{StaticResource AccentLightColor}"/>
+
+    <!-- Індикатори -->
+    <SolidColorBrush x:Key="IndicatorOn" Color="Green"/>
+    <!-- зелений для активного -->
+    <SolidColorBrush x:Key="IndicatorOff" Color="Gray"/>
+    <!-- сірий для неактивного -->
 
 </ResourceDictionary>
