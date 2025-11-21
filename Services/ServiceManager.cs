@@ -26,7 +26,7 @@ namespace Lingy
             foreach (var service in _services.AsEnumerable().Reverse())
                 await service.StopAsync();
         }
-        public static T? GetService<T>() where T : class, IAppService
+        public static T GetService<T>() where T : class, IAppService
         {
             return _services.OfType<T>().FirstOrDefault();
         }

@@ -16,6 +16,7 @@ namespace Lingy.UI.Controls
         public ObservableCollection<ObservableCollection<KeyModel>> Main { get; } = [];
         public ObservableCollection<ObservableCollection<KeyModel>> Second { get; } = [];
         public ObservableCollection<ObservableCollection<KeyModel>> NumRows { get; } = [];
+        private Dictionary<Key, List<KeyModel>> _duplicateMap;
         public event PropertyChangedEventHandler PropertyChanged;
         public bool IsClicked { get; set; } = true;
         protected void OnPropertyChanged([CallerMemberName] string name = null)
@@ -38,10 +39,7 @@ namespace Lingy.UI.Controls
             set
             {
                 _isNumLockOn = value;
-                if (_isNumLockOn)
-                    InitKeyboard3();
-                else
-                    InitKeyboardNum();
+                InitNumPad(_isNumLockOn);
                 OnPropertyChanged(nameof(IsNumLockOn));
             }
         }
@@ -86,103 +84,103 @@ namespace Lingy.UI.Controls
 
             Main.Add(new ObservableCollection<KeyModel>
             {
-                new KeyModel { Label = "Esc", Key = Key.Escape},
-                new KeyModel { Label = "F1", Key = Key.F1 , GapBefore = 44},
-                new KeyModel { Label = "F2", Key = Key.F2 },
-                new KeyModel { Label = "F3", Key = Key.F3 },
-                new KeyModel { Label = "F4", Key = Key.F4 },
-                new KeyModel { Label = "F5", Key = Key.F5 , GapBefore = 24},
-                new KeyModel { Label = "F6", Key = Key.F6 },
-                new KeyModel { Label = "F7", Key = Key.F7 },
-                new KeyModel { Label = "F8", Key = Key.F8},
-                new KeyModel { Label = "F9", Key = Key.F9 , GapBefore = 24},
-                new KeyModel { Label = "F10", Key = Key.F10 },
-                new KeyModel { Label = "F11", Key = Key.F11 },
-                new KeyModel { Label = "F12", Key = Key.F12 },
+                K("Esc", Key.Escape),
+                K("F1", Key.F1, gapBefore: 44),
+                K("F2", Key.F2),
+                K("F3", Key.F3),
+                K("F4", Key.F4),
+                K("F5", Key.F5, gapBefore: 24),
+                K("F6", Key.F6),
+                K("F7", Key.F7),
+                K("F8", Key.F8),
+                K("F9", Key.F9,gapBefore: 24),
+                K("F10", Key.F10),
+                K("F11", Key.F11),
+                K("F12", Key.F12),
+            });
+            Main.Add(new ObservableCollection<KeyModel>
+            {
+                K("`", Key.Oem3),
+                K("1", Key.D1),
+                K("2", Key.D2),
+                K("3", Key.D3),
+                K("4", Key.D4),
+                K("5", Key.D5),
+                K("6", Key.D6),
+                K("7", Key.D7),
+                K("8", Key.D8),
+                K("9", Key.D9),
+                K("0", Key.D0),
+                K("-", Key.OemMinus),
+                K("=", Key.OemPlus),
+                K("Backspace", Key.Back, 88)
             });
 
             Main.Add(new ObservableCollection<KeyModel>
             {
-                new KeyModel { Label = "`", Key = Key.Oem3 },
-                new KeyModel { Label = "1", Key = Key.D1 },
-                new KeyModel { Label = "2", Key = Key.D2 },
-                new KeyModel { Label = "3", Key = Key.D3 },
-                new KeyModel { Label = "4", Key = Key.D4 },
-                new KeyModel { Label = "5", Key = Key.D5 },
-                new KeyModel { Label = "6", Key = Key.D6 },
-                new KeyModel { Label = "7", Key = Key.D7 },
-                new KeyModel { Label = "8", Key = Key.D8 },
-                new KeyModel { Label = "9", Key = Key.D9 },
-                new KeyModel { Label = "0", Key = Key.D0 },
-                new KeyModel { Label = "-", Key = Key.OemMinus },
-                new KeyModel { Label = "=", Key = Key.OemPlus },
-                new KeyModel { Label = "Backspace", Key = Key.Back, Width = 88 },
+                K("Tab", Key.Tab, 60, true),
+                K("Q", Key.Q),
+                K("W", Key.W),
+                K("E", Key.E),
+                K("R", Key.R),
+                K("T", Key.T),
+                K("Y", Key.Y),
+                K("U", Key.U),
+                K("I", Key.I),
+                K("O", Key.O),
+                K("P", Key.P),
+                K("[", Key.OemOpenBrackets),
+                K("]", Key.Oem6),
+                K("\\", Key.Oem102),
+                K("/", Key.Oem5, 24)
             });
 
             Main.Add(new ObservableCollection<KeyModel>
             {
-                new KeyModel { Label = "Tab", Key = Key.Tab, Width = 60, IsSystem = true },
-                new KeyModel { Label = "Q", Key = Key.Q },
-                new KeyModel { Label = "W", Key = Key.W },
-                new KeyModel { Label = "E", Key = Key.E },
-                new KeyModel { Label = "R", Key = Key.R },
-                new KeyModel { Label = "T", Key = Key.T },
-                new KeyModel { Label = "Y", Key = Key.Y },
-                new KeyModel { Label = "U", Key = Key.U },
-                new KeyModel { Label = "I", Key = Key.I },
-                new KeyModel { Label = "O", Key = Key.O },
-                new KeyModel { Label = "P", Key = Key.P },
-                new KeyModel { Label = "[", Key = Key.OemOpenBrackets },
-                new KeyModel { Label = "]", Key = Key.Oem6 },
-                new KeyModel { Label = "\\", Key = Key.Oem102 },
-                new KeyModel { Label = "/", Key = Key.Oem5,Width=24},
+                K("Caps Lock", Key.CapsLock, 72, true),
+                K("A", Key.A),
+                K("S", Key.S),
+                K("D", Key.D),
+                K("F", Key.F),
+                K("G", Key.G),
+                K("H", Key.H),
+                K("J", Key.J),
+                K("K", Key.K),
+                K("L", Key.L),
+                K(";", Key.Oem1),
+                K("'", Key.OemQuotes),
+                K("Enter", Key.Return, 100)
             });
 
             Main.Add(new ObservableCollection<KeyModel>
             {
-                new KeyModel { Label = "Caps Lock", Key = Key.CapsLock, Width = 72, IsSystem = true},
-                new KeyModel { Label = "A", Key = Key.A },
-                new KeyModel { Label = "S", Key = Key.S },
-                new KeyModel { Label = "D", Key = Key.D },
-                new KeyModel { Label = "F", Key = Key.F },
-                new KeyModel { Label = "G", Key = Key.G },
-                new KeyModel { Label = "H", Key = Key.H },
-                new KeyModel { Label = "J", Key = Key.J },
-                new KeyModel { Label = "K", Key = Key.K },
-                new KeyModel { Label = "L", Key = Key.L },
-                new KeyModel { Label = ";", Key = Key.Oem1 },
-                new KeyModel { Label = "'", Key = Key.OemQuotes },
-                new KeyModel { Label = "Enter", Key = Key.Return, Width = 100 },
+                K("Shift", Key.LShift, 96, true),
+                K("Z", Key.Z),
+                K("X", Key.X),
+                K("C", Key.C),
+                K("V", Key.V),
+                K("B", Key.B),
+                K("N", Key.N),
+                K("M", Key.M),
+                K(",", Key.OemComma),
+                K(".", Key.OemPeriod),
+                K("/", Key.Oem2),
+                K("Shift", Key.RShift, 120)
             });
 
             Main.Add(new ObservableCollection<KeyModel>
             {
-                new KeyModel { Label = "Shift", Key = Key.LShift, Width = 96, IsSystem = true},
-                new KeyModel { Label = "Z", Key = Key.Z },
-                new KeyModel { Label = "X", Key = Key.X },
-                new KeyModel { Label = "C", Key = Key.C },
-                new KeyModel { Label = "V", Key = Key.V },
-                new KeyModel { Label = "B", Key = Key.B },
-                new KeyModel { Label = "N", Key = Key.N },
-                new KeyModel { Label = "M", Key = Key.M },
-                new KeyModel { Label = ",", Key = Key.OemComma },
-                new KeyModel { Label = ".", Key = Key.OemPeriod },
-                new KeyModel { Label = "/", Key = Key.Oem2 },
-                new KeyModel { Label = "Shift", Key = Key.RShift, Width = 120 },
+                K("Ctrl", Key.LControl, 60),
+                K("Win", Key.LWin),
+                K("Alt", Key.LAlt, 60, true),
+                K("Space", Key.Space, 252, true),
+                K("Alt", Key.RAlt, 60, true),
+                K("Win", Key.RWin),
+                K("Menu", Key.Apps, 60),
+                K("Ctrl", Key.RControl, 60)
             });
 
-            Main.Add(new ObservableCollection<KeyModel>
-            {
-                new KeyModel { Label = "Ctrl", Key = Key.LControl, Width = 60 },
-                new KeyModel { Label = "Win", Key = Key.LWin },
-                new KeyModel { Label = "Alt", Key = Key.LAlt, Width = 60, IsSystem = true},
-                new KeyModel { Label = "Space", Key = Key.Space, Width = 252, IsSystem = true },
-                new KeyModel { Label = "Alt", Key = Key.RAlt, Width = 60, IsSystem = true },
-                new KeyModel { Label = "Win", Key = Key.RWin },
-                new KeyModel { Label = "Menu", Key = Key.Apps, Width = 60 },
-                new KeyModel { Label = "Ctrl", Key = Key.RControl, Width = 60 },
-            });
-            foreach(var bind in AppState.Bindings)
+            foreach (var bind in AppState.Bindings)
             {
                 foreach (var item in Main)
                 {
@@ -199,135 +197,155 @@ namespace Lingy.UI.Controls
 
             Second.Add(new ObservableCollection<KeyModel>
             {
-                new KeyModel { Label = "Print Screen", Key = Key.PrintScreen },
-                new KeyModel { Label = "Scroll Lock", Key = Key.Scroll },
-                new KeyModel { Label = "Pause", Key = Key.Pause },
+                K("Print Screen", Key.PrintScreen),
+                K("Scroll Lock", Key.Scroll),
+                K("Pause", Key.Pause)
             });
 
+            // Ряд Insert, Home, Page Up
             Second.Add(new ObservableCollection<KeyModel>
             {
-                new KeyModel { Label = "Insert", Key = Key.Insert },
-                new KeyModel { Label = "Home", Key = Key.Home },
-                new KeyModel { Label = "Page Up", Key = Key.PageUp },
+                K("Insert", Key.Insert),
+                K("Home", Key.Home),
+                K("Page Up", Key.PageUp)
             });
 
+            // Ряд Delete, End, Page Down
             Second.Add(new ObservableCollection<KeyModel>
             {
-                new KeyModel { Label = "Delete", Key = Key.Delete },
-                new KeyModel { Label = "End", Key = Key.End },
-                new KeyModel { Label = "Page Down", Key = Key.PageDown },
+                K("Delete", Key.Delete),
+                K("End", Key.End),
+                K("Page Down", Key.PageDown)
             });
-            
-                        // Порожній рядок — відступ між блоком навігації і стрілками
+
+            // Порожній рядок для відступу між блоком навігації і стрілками
             Second.Add(new ObservableCollection<KeyModel>());
-            
+
+            // Ряд стрілки вгору
             Second.Add(new ObservableCollection<KeyModel>
             {
-                new KeyModel { Label = "↑", Key = Key.Up },
+                K("↑", Key.Up)
             });
 
+            // Ряд стрілки вліво, вниз, вправо
             Second.Add(new ObservableCollection<KeyModel>
             {
-                new KeyModel { Label = "←", Key = Key.Left },
-                new KeyModel { Label = "↓", Key = Key.Down },
-                new KeyModel { Label = "→", Key = Key.Right },
+                K("←", Key.Left),
+                K("↓", Key.Down),
+                K("→", Key.Right)
             });
+
+            // Позначення клавіш, що вже прив’язані
             foreach (var bind in AppState.Bindings)
             {
-                foreach (var item in Second)
+                foreach (var row in Second)
                 {
-                    var r = item.FirstOrDefault(x => (int)x.Key == bind.KeyCode);
-                    if (r != null)
-                        r.IsAssigned = true;
+                    var keyModel = row.FirstOrDefault(k => (int)k.Key == bind.KeyCode);
+                    if (keyModel != null)
+                        keyModel.IsAssigned = true;
                 }
             }
         }
-        private void InitKeyboard3()
+        private void InitNumPad(bool isNumLockOn)
         {
             NumRows.Clear();
+
             NumRows.Add(new());
-            NumRows.Add(new ObservableCollection<KeyModel> {
-                new KeyModel{Label="Num",Key=Key.NumLock},
-                new KeyModel{Label="/",Key=Key.Divide},
-                new KeyModel{Label="*",Key=Key.Multiply},
-                new KeyModel{Label="-",Key=Key.Subtract},
-            });
-            NumRows.Add(new ObservableCollection<KeyModel> {
-                new KeyModel{Label="7",Key=Key.NumPad7},
-                new KeyModel{Label="8",Key=Key.NumPad8},
-                new KeyModel{Label="9",Key=Key.NumPad9},
-                new KeyModel{Label="+",Key=Key.None},
-            });
-            NumRows.Add(new ObservableCollection<KeyModel> {
-                new KeyModel{Label="4",Key=Key.NumPad4},
-                new KeyModel{Label="5",Key=Key.NumPad5},
-                new KeyModel{Label="6",Key=Key.NumPad6},
-                new KeyModel{Label="+",Key=Key.Add, IsTall= true},
-            });
-            NumRows.Add(new ObservableCollection<KeyModel> {
-                new KeyModel{Label="1",Key=Key.NumPad1},
-                new KeyModel{Label="2",Key=Key.NumPad2},
-                new KeyModel{Label="3",Key=Key.NumPad3},
-                new KeyModel{Label="Enter", Key=Key.Enter},
-            });
-            NumRows.Add(new ObservableCollection<KeyModel> {
-                new KeyModel{Label="0",Key=Key.NumPad0,Width=84},
-                new KeyModel{Label=".",Key=Key.Decimal},
-                new KeyModel{Label="Enter",Key=Key.Enter, IsTall = true},
-            });
+
+            if (isNumLockOn)
+            {
+                NumRows.Add(new ObservableCollection<KeyModel>
+                {
+                    K("Num", Key.NumLock),
+                    K("/", Key.Divide),
+                    K("*", Key.Multiply),
+                    K("-", Key.Subtract)
+                });
+
+                NumRows.Add(new ObservableCollection<KeyModel>
+                {
+                    K("7", Key.NumPad7),
+                    K("8", Key.NumPad8),
+                    K("9", Key.NumPad9),
+                    K("+", Key.None)
+                });
+
+                NumRows.Add(new ObservableCollection<KeyModel>
+                {
+                    K("4", Key.NumPad4),
+                    K("5", Key.NumPad5),
+                    K("6", Key.NumPad6),
+                    K("+", Key.Add, isTall: true)
+                });
+
+                NumRows.Add(new ObservableCollection<KeyModel>
+                {
+                    K("1", Key.NumPad1),
+                    K("2", Key.NumPad2),
+                    K("3", Key.NumPad3),
+                    K("Enter", Key.Enter)
+                });
+
+                NumRows.Add(new ObservableCollection<KeyModel>
+                {
+                    K("0", Key.NumPad0, width: 84),
+                    K(".", Key.Decimal),
+                    K("Enter", Key.Enter, isTall: true)
+                });
+            }
+            else
+            {
+                NumRows.Add(new ObservableCollection<KeyModel>
+                {
+                    K("Num", Key.NumLock),
+                    K("/", Key.Divide),
+                    K("*", Key.Multiply),
+                    K("-", Key.Subtract)
+                });
+
+                NumRows.Add(new ObservableCollection<KeyModel>
+                {
+                    K("Home", Key.Home),
+                    K("↑", Key.Up),
+                    K("Page Up", Key.PageUp),
+                    K("+", Key.None)
+                });
+
+                NumRows.Add(new ObservableCollection<KeyModel>
+                {
+                    K("←", Key.Left),
+                    K("Clear", Key.Clear),
+                    K("→", Key.Right),
+                    K("+", Key.Add, isTall: true)
+                });
+
+                NumRows.Add(new ObservableCollection<KeyModel>
+                {
+                    K("End", Key.End),
+                    K("↓", Key.Down),
+                    K("Page Down", Key.PageDown),
+                    K("Enter", Key.Enter)
+                });
+
+                NumRows.Add(new ObservableCollection<KeyModel>
+                {
+                    K("Insert", Key.Insert, width: 84),
+                    K("Delete", Key.Delete),
+                    K("Enter", Key.Enter, isTall: true)
+                });
+            }
+
             foreach (var bind in AppState.Bindings)
             {
-                foreach (var item in NumRows)
+                foreach (var row in NumRows)
                 {
-                    var r = item.FirstOrDefault(x => (int)x.Key == bind.KeyCode);
-                    if (r != null)
-                        r.IsAssigned = true;
+                    var keyModel = row.FirstOrDefault(k => (int)k.Key == bind.KeyCode);
+                    if (keyModel != null)
+                        keyModel.IsAssigned = true;
                 }
             }
         }
-        private void InitKeyboardNum()
-        {
-            NumRows.Clear();
-            NumRows.Add(new());
-            NumRows.Add(new ObservableCollection<KeyModel> {
-                new KeyModel{Label="Num", Key=Key.NumLock},
-                new KeyModel{Label="/", Key=Key.Divide},
-                new KeyModel{Label="*", Key=Key.Multiply},
-                new KeyModel{Label="-", Key=Key.Subtract},
-            });
-            NumRows.Add(new ObservableCollection<KeyModel> {
-                new KeyModel{Label="Home", Key = Key.Home},
-                new KeyModel { Label = "↑", Key = Key.Up },
-                new KeyModel { Label = "Page Up", Key = Key.PageUp },
-                new KeyModel{Label="+", Key=Key.None},
-            });
-            NumRows.Add(new ObservableCollection<KeyModel> {
-                new KeyModel { Label = "←", Key = Key.Left },
-                new KeyModel{Label="Clear", Key=Key.Clear},
-                new KeyModel { Label = "→", Key = Key.Right },
-                new KeyModel{Label="+", Key=Key.Add, IsTall= true},
-            });
-            NumRows.Add(new ObservableCollection<KeyModel> {
-                new KeyModel { Label = "End", Key = Key.End },
-                new KeyModel { Label = "↓", Key = Key.Down },
-                new KeyModel { Label = "Page Down", Key = Key.PageDown },
-                new KeyModel{Label="Enter", Key=Key.Enter},
-            });
-            NumRows.Add(new ObservableCollection<KeyModel> {
-                new KeyModel { Label = "Insert", Key = Key.Insert, Width=84},
-                new KeyModel { Label = "Delete", Key = Key.Delete },
-                new KeyModel{Label="Enter", Key=Key.Enter, IsTall = true},
-            });
-            foreach (var bind in AppState.Bindings)
-            {
-                foreach (var item in NumRows)
-                {
-                    var r = item.FirstOrDefault(x => (int)x.Key == bind.KeyCode);
-                    if (r != null)
-                        r.IsAssigned = true;
-                }
-            }
-        }
+
 
         private void Window_KeyDown(object sender, KeyEventArgs e)
         {
@@ -350,20 +368,15 @@ namespace Lingy.UI.Controls
         }
         private void FindKeysAndSetPressed(KeyModel keyModel, bool value)
         {
-            if (_duplicates.Contains(keyModel.Key))
+            if (_duplicateMap != null && _duplicateMap.TryGetValue(keyModel.Key, out var duplicates))
             {
-                var keys = Main.SelectMany(row => row)
-                      .Concat(Second.SelectMany(row => row))
-                      .Concat(NumRows.SelectMany(row => row))
-                      .Where(k => k.Key == keyModel.Key);
-                foreach (var key in keys)
+                foreach (var key in duplicates)
                     key.IsPressed = value;
             }
             else
             {
                 keyModel.IsPressed = value;
             }
-           
         }
         public IEnumerable<KeyModel> FindKeysOnKeyboard(Key key)
         {
@@ -372,5 +385,55 @@ namespace Lingy.UI.Controls
                        .Concat(NumRows.SelectMany(row => row))
                        .Where(k => k.Key == key);
         }
+        private ObservableCollection<KeyModel> CreateRow(params (string label, Key key, double width, bool isSystem)[] keys)
+        {
+            var row = new ObservableCollection<KeyModel>();
+            foreach (var k in keys)
+                row.Add(new KeyModel { Label = k.label, Key = k.key, Width = k.width, IsSystem = k.isSystem });
+            return row;
+        }
+        private KeyModel K(
+            string label,
+            Key key,
+            double width = 0,
+            bool isSystem = false,
+            bool isTall = false,
+            double gapBefore = 0,
+            bool isAssigned = false)
+        {
+            var keyModel = new KeyModel
+            {
+                Label = label,
+                Key = key,
+                Width = width > 0 ? width : 40,
+                IsSystem = isSystem,
+                IsTall = isTall,
+                IsAssigned = isAssigned
+            };
+
+            if (gapBefore > 0)
+                keyModel.GapBefore = gapBefore;
+
+            return keyModel;
+        }
+
+        private void BuildDuplicateMap()
+        {
+            _duplicateMap = _duplicates.ToDictionary(
+                k => k,
+                k => Main.SelectMany(r => r)
+                         .Concat(Second.SelectMany(r => r))
+                         .Concat(NumRows.SelectMany(r => r))
+                         .Where(x => x.Key == k)
+                         .ToList()
+            );
+        }
+        //private ObservableCollection<KeyModel> CreateRow(params KeyModel[] keys)
+        //{
+        //    var row = new ObservableCollection<KeyModel>();
+        //    foreach (var k in keys)
+        //        row.Add();
+        //    return row;
+        //}
     }
 }

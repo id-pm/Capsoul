@@ -25,17 +25,12 @@
                     <ControlTemplate TargetType="Button">
                         <Grid>
                             <Border x:Name="border"
+                            Background="{DynamicResource BackgroundBrush}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             CornerRadius="6"
                             BorderThickness="{TemplateBinding BorderThickness}">
-                                <Border.Background>
-                                    <!-- Локальний SolidColorBrush: ініціалізується кольором із ресурсу -->
-                                    <SolidColorBrush x:Name="BackgroundBrushLocal"
-                                             Color="{Binding Color, Source={StaticResource BackgroundBrush}}"/>
-                                </Border.Background>
 
-                                <!-- Внутрішній контент -->
-                                <Grid Margin="8,0,0,0" x:Name="TextGrid">
+                                <Grid Margin="8,0,0,0">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="Auto"/>
                                         <ColumnDefinition Width="*"/>
@@ -55,25 +50,29 @@
                                        VerticalAlignment="Center"
                                        HorizontalAlignment="Left"
                                        TextWrapping="Wrap"
-                                       Margin="20,0,0,0"/>
+                                       Margin="20,0,0,0"
+                                       Foreground="{DynamicResource ForegroundBrush}"/>
                                 </Grid>
                             </Border>
+
                             <Border x:Name="indicator" 
-                                Background="Transparent"
-                                CornerRadius="6,0,0,6" 
-                                HorizontalAlignment="Left" 
-                                Width="4" Margin="1,1,0,1"/>
-                            
-                            <!-- Hover effect -->
+                            Background="Transparent"
+                            CornerRadius="6,0,0,6" 
+                            HorizontalAlignment="Left" 
+                            Width="4" Margin="1,1,0,1"/>
+
+                            <!-- VisualStates -->
                             <VisualStateManager.VisualStateGroups>
                                 <VisualStateGroup x:Name="CommonStates">
                                     <VisualState x:Name="Normal"/>
+
                                     <VisualState x:Name="MouseOver">
                                         <Storyboard>
-                                            <ColorAnimation Storyboard.TargetName="BackgroundBrushLocal"
-                                                    Storyboard.TargetProperty="Color"
-                                                    To="{StaticResource AccentLightColor}"
-                                                    Duration="0:0:0.25"/>
+                                            <ColorAnimation 
+                                        Storyboard.TargetName="border"
+                                        Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                        To="{DynamicResource AccentLightColor}"
+                                        Duration="0:0:0.25"/>
                                         </Storyboard>
                                     </VisualState>
                                 </VisualStateGroup>
@@ -81,11 +80,10 @@
                         </Grid>
 
                         <ControlTemplate.Triggers>
-                            <DataTrigger  Value="False" Binding="{Binding IsMenuOpened}">
+                            <DataTrigger Value="False" Binding="{Binding IsMenuOpened}">
                                 <Setter TargetName="TextBlockLabel" Property="Visibility" Value="Collapsed"/>
                             </DataTrigger>
 
-                            <!-- Active menu item -->
                             <Trigger Property="Tag" Value="Active">
                                 <Setter TargetName="indicator" Property="Background" Value="{DynamicResource AccentLightBrush}"/>
                                 <Setter TargetName="border" Property="Background" Value="{DynamicResource BackgroundBrush}"/>
@@ -97,7 +95,8 @@
             </Setter>
             <EventSetter Event="Click" Handler="SelectMenuOption"/>
         </Style>
-        
+
+
         <Style x:Key="Border" TargetType="Border">
             <Setter Property="LayoutTransform">
                 <Setter.Value>
@@ -126,6 +125,13 @@
                     <Setter Property="Height" Value="{Binding MinButtonSizeWithBorder}"/>
                     <Setter Property="MinHeight" Value="{Binding MinButtonSizeWithBorder}"/>
                     <Setter Property="VerticalAlignment" Value="Top"/>
+                    <Setter Property="RenderTransform">
+                        <Setter.Value>
+                            <ScaleTransform 
+                                ScaleX=".7" 
+                                ScaleY=".7" />
+                        </Setter.Value>
+                    </Setter>
                 </MultiDataTrigger>
             </Style.Triggers>
         </Style>

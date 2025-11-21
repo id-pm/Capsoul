@@ -81,11 +81,15 @@
     </Page.Resources>
 
     <Grid KeyboardNavigation.TabNavigation="None">
-        <z:KeyboardBinder x:Name="Keyboard"/>
+        <Label Style="{DynamicResource LabelPage}" Content="{DynamicResource KeyboardPage}"/>
+        <ScrollViewer VerticalAlignment="Top" HorizontalAlignment="Center" Height="300" Margin="10,70" VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Auto">
+            <z:KeyboardBinder x:Name="Keyboard" />
+        </ScrollViewer>
+        
 
         <!-- Панель внизу: Alt mode чекбокс -->
-        <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" Margin="10" >
-            <CheckBox VerticalAlignment="Center" x:Name="ShowPanelCheckBox" IsChecked="{Binding AltMode, Source={x:Static s:AppState.Instance}, Mode=TwoWay}">
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="10" >
+            <CheckBox x:Name="ShowPanelCheckBox" IsChecked="{Binding AltMode, Source={x:Static s:AppState.Instance}, Mode=TwoWay}">
                 <Label Style="{StaticResource L}" Content="Alt mode"/>
             </CheckBox>
         </StackPanel>

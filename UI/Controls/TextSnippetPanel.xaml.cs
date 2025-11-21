@@ -48,7 +48,7 @@ namespace Lingy.UI.Controls
                     ShowAdorner(new SelectionAdorner(_selectedButton, IsEditMode));
             }
         }
-        private bool _isDragging = false;
+        
         public double Zoom
         {
             get => (double)GetValue(ZoomProperty);
@@ -224,7 +224,6 @@ namespace Lingy.UI.Controls
             _startPoint = e.GetPosition(null);
             SelectedButton = sender as Button;
             ShowAdorner(new SelectionAdorner(SelectedButton, IsEditMode));
-            _isDragging = false;
         }
         private void ShowAdorner(Adorner adorner)
         {
@@ -248,7 +247,6 @@ namespace Lingy.UI.Controls
                 var sb = SelectedButton.DataContext as SnippetButton;
                 SelectedButton = SelectedButton;
             }
-            _isDragging = false;
         }
         private void Button_PreviewMouseMove(object sender, MouseEventArgs e)
         {
@@ -261,7 +259,6 @@ namespace Lingy.UI.Controls
             if (Math.Abs(diff.X) > SystemParameters.MinimumHorizontalDragDistance ||
                 Math.Abs(diff.Y) > SystemParameters.MinimumVerticalDragDistance)
             {
-                _isDragging = true;
                 if (SelectedButton != null)
                 {
                     ShowAdorner(new DragAdorner(SelectedButton));

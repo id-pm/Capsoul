@@ -3,9 +3,10 @@
 
     <!-- Основний акцент -->
     <Color x:Key="AccentLightColor">#0078D7</Color>
+    <Color x:Key="BackgroundColor">#FFFFFF</Color>
 
     <!-- Фонові кисті -->
-    <SolidColorBrush x:Key="BackgroundBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource BackgroundColor}"/>
     <!-- основний фон -->
     <SolidColorBrush x:Key="Background2Brush" Color="#F5F5F5"/>
     <!-- вторинний фон -->

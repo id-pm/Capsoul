@@ -113,7 +113,7 @@ namespace Lingy
             }
             else if(wParam == (IntPtr)WM_SYSKEYDOWN)
             {
-                if (vkCode == (int)Key.LAlt)
+                if (vkCode == (int)Key.LAlt && capsLockState)
                 {
                     altCount++;
                     return (IntPtr)1;

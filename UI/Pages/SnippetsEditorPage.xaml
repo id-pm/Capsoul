@@ -36,6 +36,9 @@
             </Button>
             <Button Content="{DynamicResource Add}" Width="80" Click="AddButton_Click" Margin="10,0"/>
         </StackPanel>
-
+        <StackPanel VerticalAlignment="Top" HorizontalAlignment="Right" Margin="10" Orientation="Horizontal">
+            <Label>Mode</Label>
+            <ComboBox Width="200"></ComboBox>
+        </StackPanel>
     </Grid>
 </Page>

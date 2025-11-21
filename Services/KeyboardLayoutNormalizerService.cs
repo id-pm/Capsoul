@@ -11,10 +11,10 @@ namespace Lingy
 {
     internal class KeyboardLayoutNormalizerService : IAppService
     {
-        private static Dictionary<KeyInfo, char>? _main;
-        private static Dictionary<IntPtr, Dictionary<char, KeyInfo>>? _reversePerLayout;
-        private static Dictionary<IntPtr, (HashSet<char> Letters, string ISO)>? _layoutInfo;
-        private static IntPtr[]? _layouts;
+        private static Dictionary<KeyInfo, char> _main;
+        private static Dictionary<IntPtr, Dictionary<char, KeyInfo>> _reversePerLayout;
+        private static Dictionary<IntPtr, (HashSet<char> Letters, string ISO)> _layoutInfo;
+        private static IntPtr[] _layouts;
         public record LayoutDetectionResult(string IsoCodes, string TranslatedText, int Score);
         public bool IsRunning { get; private set; }
         public async Task StartAsync(CancellationToken token = default)

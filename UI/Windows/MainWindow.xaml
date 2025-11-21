@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:Lingy" 
         xmlns:ui="clr-namespace:Lingy.UI.Controls" 
         mc:Ignorable="d" 
-        Title="Lingy" Height="450" Width="800" MinHeight="350">
+        Title="Lingy" Height="510" Width="800" MinHeight="510" MinWidth="530">
     <Window.Resources>
 
     </Window.Resources>
