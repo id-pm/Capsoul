@@ -44,11 +44,11 @@
             <ColumnDefinition Width="15"/>
             <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
-        <ItemsControl ItemsSource="{Binding Main}" Grid.Column="0" 
+        <ItemsControl ItemsSource="{Binding MainKeyboardRows}" Grid.Column="0" 
               ItemsPanel="{StaticResource KeyboardMainPanel}"
               ItemTemplate="{StaticResource KeyboardRowTemplate}"/>
 
-        <ItemsControl ItemsSource="{Binding Second}" Grid.Column="2"
+        <ItemsControl ItemsSource="{Binding NavigationKeyboardRows}" Grid.Column="2"
               ItemsPanel="{StaticResource KeyboardMainPanel}"
               ItemTemplate="{StaticResource KeyboardRowTemplate}"/>
         
@@ -67,8 +67,8 @@
                 </Ellipse.Style>
             </Ellipse>
         </StackPanel>
-        
-        <ItemsControl ItemsSource="{Binding NumRows}" Grid.Column="4"
+
+        <ItemsControl ItemsSource="{Binding NumPadKeyboardRows}" Grid.Column="4"
               ItemsPanel="{StaticResource KeyboardMainPanel}"
               ItemTemplate="{StaticResource KeyboardRowTemplate}"/>
 

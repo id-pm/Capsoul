@@ -13,9 +13,9 @@ namespace Lingy.UI.Controls
 {
     public partial class KeyboardBinder : UserControl, INotifyPropertyChanged
     {
-        public ObservableCollection<ObservableCollection<KeyModel>> Main { get; } = [];
-        public ObservableCollection<ObservableCollection<KeyModel>> Second { get; } = [];
-        public ObservableCollection<ObservableCollection<KeyModel>> NumRows { get; } = [];
+        public ObservableCollection<ObservableCollection<KeyModel>> MainKeyboardRows { get; } = [];
+        public ObservableCollection<ObservableCollection<KeyModel>> NavigationKeyboardRows { get; } = [];
+        public ObservableCollection<ObservableCollection<KeyModel>> NumPadKeyboardRows { get; } = [];
         private Dictionary<Key, List<KeyModel>> _duplicateMap;
         public event PropertyChangedEventHandler PropertyChanged;
         public bool IsClicked { get; set; } = true;
@@ -28,7 +28,7 @@ namespace Lingy.UI.Controls
             set
             {
                 _layoutMode = value;
-                InitKeyboard();
+                //InitMainKeyboard();
             }
         }
         private KeyboardLayoutMode _layoutMode = KeyboardLayoutMode.Compact;
@@ -64,8 +64,9 @@ namespace Lingy.UI.Controls
             InitializeComponent();
             DataContext = this;
             bool isNumLockOn = Keyboard.IsKeyToggled(System.Windows.Input.Key.NumLock);
-            InitKeyboard();
-            InitKeyboard2();
+            InitMainKeyboard();
+            InitNavigationKeyboard();
+            BuildDuplicateMap();
             IsNumLockOn = Keyboard.IsKeyToggled(System.Windows.Input.Key.NumLock);
             Loaded += (s, e) =>
             {
@@ -78,11 +79,11 @@ namespace Lingy.UI.Controls
             };
         }
 
-        private void InitKeyboard()
+        private void InitMainKeyboard()
         {
-            Main.Clear();
+            MainKeyboardRows.Clear();
 
-            Main.Add(new ObservableCollection<KeyModel>
+            MainKeyboardRows.Add(new ObservableCollection<KeyModel>
             {
                 K("Esc", Key.Escape),
                 K("F1", Key.F1, gapBefore: 44),
@@ -98,7 +99,7 @@ namespace Lingy.UI.Controls
                 K("F11", Key.F11),
                 K("F12", Key.F12),
             });
-            Main.Add(new ObservableCollection<KeyModel>
+            MainKeyboardRows.Add(new ObservableCollection<KeyModel>
             {
                 K("`", Key.Oem3),
                 K("1", Key.D1),
@@ -116,7 +117,7 @@ namespace Lingy.UI.Controls
                 K("Backspace", Key.Back, 88)
             });
 
-            Main.Add(new ObservableCollection<KeyModel>
+            MainKeyboardRows.Add(new ObservableCollection<KeyModel>
             {
                 K("Tab", Key.Tab, 60, true),
                 K("Q", Key.Q),
@@ -135,7 +136,7 @@ namespace Lingy.UI.Controls
                 K("/", Key.Oem5, 24)
             });
 
-            Main.Add(new ObservableCollection<KeyModel>
+            MainKeyboardRows.Add(new ObservableCollection<KeyModel>
             {
                 K("Caps Lock", Key.CapsLock, 72, true),
                 K("A", Key.A),
@@ -152,7 +153,7 @@ namespace Lingy.UI.Controls
                 K("Enter", Key.Return, 100)
             });
 
-            Main.Add(new ObservableCollection<KeyModel>
+            MainKeyboardRows.Add(new ObservableCollection<KeyModel>
             {
                 K("Shift", Key.LShift, 96, true),
                 K("Z", Key.Z),
@@ -168,7 +169,7 @@ namespace Lingy.UI.Controls
                 K("Shift", Key.RShift, 120)
             });
 
-            Main.Add(new ObservableCollection<KeyModel>
+            MainKeyboardRows.Add(new ObservableCollection<KeyModel>
             {
                 K("Ctrl", Key.LControl, 60),
                 K("Win", Key.LWin),
@@ -179,82 +180,55 @@ namespace Lingy.UI.Controls
                 K("Menu", Key.Apps, 60),
                 K("Ctrl", Key.RControl, 60)
             });
-
-            foreach (var bind in AppState.Bindings)
-            {
-                foreach (var item in Main)
-                {
-                    var r = item.FirstOrDefault(x => (int)x.Key == bind.KeyCode);
-                    if(r != null)
-                        r.IsAssigned = true;
-                }
-            }
         }
-
-        private void InitKeyboard2()
+        private void InitNavigationKeyboard()
         {
-            Second.Clear();
+            NavigationKeyboardRows.Clear();
 
-            Second.Add(new ObservableCollection<KeyModel>
+            NavigationKeyboardRows.Add(new ObservableCollection<KeyModel>
             {
                 K("Print Screen", Key.PrintScreen),
                 K("Scroll Lock", Key.Scroll),
                 K("Pause", Key.Pause)
             });
 
-            // Ряд Insert, Home, Page Up
-            Second.Add(new ObservableCollection<KeyModel>
+            NavigationKeyboardRows.Add(new ObservableCollection<KeyModel>
             {
                 K("Insert", Key.Insert),
                 K("Home", Key.Home),
                 K("Page Up", Key.PageUp)
             });
 
-            // Ряд Delete, End, Page Down
-            Second.Add(new ObservableCollection<KeyModel>
+            NavigationKeyboardRows.Add(new ObservableCollection<KeyModel>
             {
                 K("Delete", Key.Delete),
                 K("End", Key.End),
                 K("Page Down", Key.PageDown)
             });
 
-            // Порожній рядок для відступу між блоком навігації і стрілками
-            Second.Add(new ObservableCollection<KeyModel>());
+            NavigationKeyboardRows.Add(new ObservableCollection<KeyModel>()); //Empty Row
 
-            // Ряд стрілки вгору
-            Second.Add(new ObservableCollection<KeyModel>
+            NavigationKeyboardRows.Add(new ObservableCollection<KeyModel>
             {
                 K("↑", Key.Up)
             });
 
-            // Ряд стрілки вліво, вниз, вправо
-            Second.Add(new ObservableCollection<KeyModel>
+            NavigationKeyboardRows.Add(new ObservableCollection<KeyModel>
             {
                 K("←", Key.Left),
                 K("↓", Key.Down),
                 K("→", Key.Right)
             });
-
-            // Позначення клавіш, що вже прив’язані
-            foreach (var bind in AppState.Bindings)
-            {
-                foreach (var row in Second)
-                {
-                    var keyModel = row.FirstOrDefault(k => (int)k.Key == bind.KeyCode);
-                    if (keyModel != null)
-                        keyModel.IsAssigned = true;
-                }
-            }
         }
         private void InitNumPad(bool isNumLockOn)
         {
-            NumRows.Clear();
+            NumPadKeyboardRows.Clear();
 
-            NumRows.Add(new());
+            NumPadKeyboardRows.Add(new());
 
             if (isNumLockOn)
             {
-                NumRows.Add(new ObservableCollection<KeyModel>
+                NumPadKeyboardRows.Add(new ObservableCollection<KeyModel>
                 {
                     K("Num", Key.NumLock),
                     K("/", Key.Divide),
@@ -262,7 +236,7 @@ namespace Lingy.UI.Controls
                     K("-", Key.Subtract)
                 });
 
-                NumRows.Add(new ObservableCollection<KeyModel>
+                NumPadKeyboardRows.Add(new ObservableCollection<KeyModel>
                 {
                     K("7", Key.NumPad7),
                     K("8", Key.NumPad8),
@@ -270,7 +244,7 @@ namespace Lingy.UI.Controls
                     K("+", Key.None)
                 });
 
-                NumRows.Add(new ObservableCollection<KeyModel>
+                NumPadKeyboardRows.Add(new ObservableCollection<KeyModel>
                 {
                     K("4", Key.NumPad4),
                     K("5", Key.NumPad5),
@@ -278,7 +252,7 @@ namespace Lingy.UI.Controls
                     K("+", Key.Add, isTall: true)
                 });
 
-                NumRows.Add(new ObservableCollection<KeyModel>
+                NumPadKeyboardRows.Add(new ObservableCollection<KeyModel>
                 {
                     K("1", Key.NumPad1),
                     K("2", Key.NumPad2),
@@ -286,7 +260,7 @@ namespace Lingy.UI.Controls
                     K("Enter", Key.Enter)
                 });
 
-                NumRows.Add(new ObservableCollection<KeyModel>
+                NumPadKeyboardRows.Add(new ObservableCollection<KeyModel>
                 {
                     K("0", Key.NumPad0, width: 84),
                     K(".", Key.Decimal),
@@ -295,7 +269,7 @@ namespace Lingy.UI.Controls
             }
             else
             {
-                NumRows.Add(new ObservableCollection<KeyModel>
+                NumPadKeyboardRows.Add(new ObservableCollection<KeyModel>
                 {
                     K("Num", Key.NumLock),
                     K("/", Key.Divide),
@@ -303,7 +277,7 @@ namespace Lingy.UI.Controls
                     K("-", Key.Subtract)
                 });
 
-                NumRows.Add(new ObservableCollection<KeyModel>
+                NumPadKeyboardRows.Add(new ObservableCollection<KeyModel>
                 {
                     K("Home", Key.Home),
                     K("↑", Key.Up),
@@ -311,7 +285,7 @@ namespace Lingy.UI.Controls
                     K("+", Key.None)
                 });
 
-                NumRows.Add(new ObservableCollection<KeyModel>
+                NumPadKeyboardRows.Add(new ObservableCollection<KeyModel>
                 {
                     K("←", Key.Left),
                     K("Clear", Key.Clear),
@@ -319,7 +293,7 @@ namespace Lingy.UI.Controls
                     K("+", Key.Add, isTall: true)
                 });
 
-                NumRows.Add(new ObservableCollection<KeyModel>
+                NumPadKeyboardRows.Add(new ObservableCollection<KeyModel>
                 {
                     K("End", Key.End),
                     K("↓", Key.Down),
@@ -327,25 +301,14 @@ namespace Lingy.UI.Controls
                     K("Enter", Key.Enter)
                 });
 
-                NumRows.Add(new ObservableCollection<KeyModel>
+                NumPadKeyboardRows.Add(new ObservableCollection<KeyModel>
                 {
                     K("Insert", Key.Insert, width: 84),
                     K("Delete", Key.Delete),
                     K("Enter", Key.Enter, isTall: true)
                 });
             }
-
-            foreach (var bind in AppState.Bindings)
-            {
-                foreach (var row in NumRows)
-                {
-                    var keyModel = row.FirstOrDefault(k => (int)k.Key == bind.KeyCode);
-                    if (keyModel != null)
-                        keyModel.IsAssigned = true;
-                }
-            }
         }
-
 
         private void Window_KeyDown(object sender, KeyEventArgs e)
         {
@@ -380,26 +343,12 @@ namespace Lingy.UI.Controls
         }
         public IEnumerable<KeyModel> FindKeysOnKeyboard(Key key)
         {
-            return Main.SelectMany(row => row)
-                       .Concat(Second.SelectMany(row => row))
-                       .Concat(NumRows.SelectMany(row => row))
+            return MainKeyboardRows.SelectMany(row => row)
+                       .Concat(NavigationKeyboardRows.SelectMany(row => row))
+                       .Concat(NumPadKeyboardRows.SelectMany(row => row))
                        .Where(k => k.Key == key);
         }
-        private ObservableCollection<KeyModel> CreateRow(params (string label, Key key, double width, bool isSystem)[] keys)
-        {
-            var row = new ObservableCollection<KeyModel>();
-            foreach (var k in keys)
-                row.Add(new KeyModel { Label = k.label, Key = k.key, Width = k.width, IsSystem = k.isSystem });
-            return row;
-        }
-        private KeyModel K(
-            string label,
-            Key key,
-            double width = 0,
-            bool isSystem = false,
-            bool isTall = false,
-            double gapBefore = 0,
-            bool isAssigned = false)
+        private KeyModel K(string label, Key key, double width = 0, bool isSystem = false, bool isTall = false, double gapBefore = 0)
         {
             var keyModel = new KeyModel
             {
@@ -407,12 +356,13 @@ namespace Lingy.UI.Controls
                 Key = key,
                 Width = width > 0 ? width : 40,
                 IsSystem = isSystem,
-                IsTall = isTall,
-                IsAssigned = isAssigned
+                IsTall = isTall
             };
 
             if (gapBefore > 0)
                 keyModel.GapBefore = gapBefore;
+            if (AppState.Bindings.ContainsKey((int)key))
+                keyModel.IsAssigned = true;
 
             return keyModel;
         }
@@ -421,9 +371,9 @@ namespace Lingy.UI.Controls
         {
             _duplicateMap = _duplicates.ToDictionary(
                 k => k,
-                k => Main.SelectMany(r => r)
-                         .Concat(Second.SelectMany(r => r))
-                         .Concat(NumRows.SelectMany(r => r))
+                k => MainKeyboardRows.SelectMany(r => r)
+                         .Concat(NavigationKeyboardRows.SelectMany(r => r))
+                         .Concat(NumPadKeyboardRows.SelectMany(r => r))
                          .Where(x => x.Key == k)
                          .ToList()
             );
