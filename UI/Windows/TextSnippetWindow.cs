@@ -8,7 +8,8 @@ namespace Lingy
         private TextSnippetPanel _panel = new();
         public TextSnippetWindow()
         {
-            
+            PositionMode = AppState.Instance.SnippetDisplayMode;
+            AppState.Instance.PropertyChanged += Instance_PropertyChanged;
 #if DEBUG
             //Background = System.Windows.Media.Brushes.RosyBrown;
             //AllowsTransparency = false;
@@ -18,21 +19,17 @@ namespace Lingy
             _panel.OnClick += Button_OnClick;
         }
 
+        private void Instance_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
+        {
+            if(e.PropertyName == nameof(AppState.Instance.SnippetDisplayMode))
+            {
+                PositionMode = AppState.Instance.SnippetDisplayMode;
+            }
+        }
+
         private void Button_OnClick(object sender, string e)
         {
             ClipboardHelper.PasteText(e);
-        }
-
-        public void ShowPopup()
-        {
-            Show();
-            SetPositionNearCursor();
-        }
-
-        public void HidePopup()
-        {
-            _panel.Unselect();
-            Hide();
         }
 
         public void Pressed(Key key)

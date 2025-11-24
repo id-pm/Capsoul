@@ -2,7 +2,6 @@
 using System;
 using System.ComponentModel;
 using System.Diagnostics;
-using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
@@ -189,10 +188,6 @@ namespace Lingy.UI.Controls
             {
                 _wrapPanel = wrapPanel;
             }
-            else
-            {
-                Debug.WriteLine("⚠️ WrapPanel не знайдено навіть після ApplyTemplate");
-            }
         }
         private static T FindVisualChild<T>(DependencyObject parent) where T : DependencyObject
         {
@@ -211,16 +206,26 @@ namespace Lingy.UI.Controls
             }
             return null;
         }
+
         private void UserControl_Loaded(object sender, RoutedEventArgs e)
         {
             if (IsEditMode)
+            {
                 ButtonList.ItemTemplate = (DataTemplate)FindResource("EditButtonTemplate");
+            }
             else
+            {
                 ButtonList.ItemTemplate = (DataTemplate)FindResource("NormalButtonTemplate");
+            }
         }
 
         private void Button_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
+            if(sender == SelectedButton)
+            {
+                Unselect();
+                return;
+            }
             _startPoint = e.GetPosition(null);
             SelectedButton = sender as Button;
             ShowAdorner(new SelectionAdorner(SelectedButton, IsEditMode));
@@ -272,14 +277,13 @@ namespace Lingy.UI.Controls
         private void OnDragCompleted(DragDropEffects result)
         {
             AppState.Instance.SaveSettings();
-            var sb = SelectedButton.DataContext as SnippetButton;
             SelectedButton = SelectedButton;
         }
         private void Button_DragOver(object sender, DragEventArgs e)
         {
             Button hoveredButton = sender as Button;
 
-            if (hoveredButton != null && hoveredButton != SelectedButton)
+            if (SelectedButton != null && hoveredButton != null && hoveredButton != SelectedButton)
             {
                 var Buttons = AppState.Buttons;
                 MoveCursorRelativeToButton(SelectedButton, hoveredButton);
@@ -298,6 +302,9 @@ namespace Lingy.UI.Controls
         }
         private void MoveCursorRelativeToButton(Button btn, Button target)
         {
+            if (btn == null || target == null)
+                return;
+
             var btnPoint = btn.PointToScreen(new Point(0, 0));
             var targetPoint = target.PointToScreen(new Point(0, 0));
             

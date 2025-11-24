@@ -15,6 +15,8 @@
     <SolidColorBrush x:Key="AccentLight2Brush" Color="{StaticResource AccentLightColor}"/>
     <SolidColorBrush x:Key="IndicatorOn" Color="LimeGreen"/>
     <SolidColorBrush x:Key="IndicatorOff" Color="Gray"/>
+    <SolidColorBrush x:Key="GreenButton" Color="Green"/>
+    
     
     
 </ResourceDictionary>

@@ -12,11 +12,11 @@
         <StackPanel Margin="50">
             <Grid>
                 <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top">
-                    <Label Content="{DynamicResource Lang}"/>
+                    <TextBlock Text="{DynamicResource Lang}"/>
                     <ComboBox  Width="120" x:Name="LangComboBox"/>
                 </StackPanel>
                 <StackPanel HorizontalAlignment="Right" VerticalAlignment="Top">
-                    <Label Content="{DynamicResource Theme}"/>
+                    <TextBlock Text="{DynamicResource Theme}"/>
                     <ComboBox  Width="120" x:Name="ThemeComboBox"/>
                 </StackPanel>
             </Grid>

@@ -11,9 +11,11 @@
       Title="LayoutTransliterationPage">
 
     <Grid>
+        <TextBlock Style="{DynamicResource NamePage}" Text="{DynamicResource KeyboardPage}"/>
         <StackPanel>
-            <Label>Transliteration</Label>
-            <CheckBox>менять язике на нужони</CheckBox>
+            <CheckBox>
+                <TextBlock Text="{DynamicResource Change the language during transliteration}"/>
+            </CheckBox>
             <ComboBox Height="20" Width="200">position</ComboBox>
             <ui:SliderWithTitle x:Name="WidthSlider" 
                 MinValue="100" MaxValue="1000" 
@@ -21,12 +23,19 @@
                 Text="{DynamicResource Width}"
                 Width="200"/>
             <StackPanel Orientation="Horizontal">
-                <Label>Start position </Label>
+                <TextBlock>Start position </TextBlock>
                 <RadioButton Content="RadioButton"/>
                 <RadioButton Content="RadioButton"/>
                 <RadioButton Content="RadioButton"/>
             </StackPanel>
         </StackPanel>
-        
+        <StackPanel VerticalAlignment="Top" HorizontalAlignment="Right" Margin="10" Orientation="Horizontal">
+            <TextBlock Margin="5" Text="{DynamicResource Display mode}"/>
+            <ComboBox Width="200" x:Name="DisplayModeComboBox" SelectionChanged="DisplayModeComboBox_SelectionChanged" Loaded="DisplayModeComboBox_Loaded">
+                <ComboBoxItem Content="{DynamicResource Near cursor}" Tag="{x:Static root:WindowPositionMode.NearCursor}"></ComboBoxItem>
+                <ComboBoxItem Content="{DynamicResource Follow cursor}" Tag="{x:Static root:WindowPositionMode.FollowCursor}"></ComboBoxItem>
+                <ComboBoxItem Content="{DynamicResource Screen center}" Tag="{x:Static root:WindowPositionMode.CenterScreen}"></ComboBoxItem>
+            </ComboBox>
+        </StackPanel>
     </Grid>
 </Page>

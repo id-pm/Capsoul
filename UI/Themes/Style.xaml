@@ -50,15 +50,6 @@
             </DataTrigger>
         </Style.Triggers>
     </Style>
-    <Style TargetType="Label" x:Key="LabelPage">
-        <Setter Property="Margin" Value="50,0,0,0"/>
-        <Setter Property="FontSize" Value="25"/>
-    </Style>
-
-
-
-
-
 
 
     <Style TargetType="ComboBoxItem">
@@ -132,9 +123,6 @@
             </Setter.Value>
         </Setter>
     </Style>
-
-
-
 
 
     <!-- Flat ComboBox -->
@@ -254,6 +242,7 @@
             </Setter.Value>
         </Setter>
     </Style>
+    
     <Style TargetType="CheckBox" x:Key="CircleCheckbox">
         <Setter Property="Cursor" Value="Hand"></Setter>
         <Setter Property="Content" Value=""></Setter>
@@ -318,6 +307,7 @@
             </Setter.Value>
         </Setter>
     </Style>
+    
     <Style x:Key="CheckRadioFocusVisual" TargetType="Control">
         <Setter Property="Template">
             <Setter.Value>
@@ -327,6 +317,7 @@
             </Setter.Value>
         </Setter>
     </Style>
+    
     <Style TargetType="{x:Type CheckBox}">
         <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
         <Setter Property="BorderThickness" Value="1"/>
@@ -404,6 +395,11 @@
             </Setter.Value>
         </Setter>
     </Style>
-    
+
+    <Style TargetType="TextBlock" x:Key="NamePage">
+        <Setter Property="Margin" Value="50,7,0,0"/>
+        <Setter Property="FontSize" Value="25"/>
+        <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}"/>
+    </Style>
 
 </ResourceDictionary>

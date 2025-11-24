@@ -36,9 +36,9 @@ namespace Lingy
             Application.Current.Dispatcher.Invoke(() =>
             {
                 popup = new PopupWindow();
-                popup.HidePopup();
+                popup.Hide();
                 textSnippetWindow = new TextSnippetWindow();
-                textSnippetWindow.HidePopup();
+                textSnippetWindow.Hide();
             });
             return Task.CompletedTask;
         }
@@ -95,7 +95,7 @@ namespace Lingy
                 if(vkCode == (int)Key.Tab)
                 {
                     isSnippetPanelOpened = true;
-                    textSnippetWindow.Dispatcher.BeginInvoke(textSnippetWindow.ShowPopup);
+                    textSnippetWindow.Dispatcher.BeginInvoke(textSnippetWindow.Show);
                     return (IntPtr)1;
 
                 }
@@ -144,7 +144,7 @@ namespace Lingy
                         keybd_event(0x12, 0, KEYEVENTF_KEYUP, 0);
                     if (count != 0)
                     {
-                        popup.Dispatcher.Invoke(popup.HidePopup);
+                        popup.Dispatcher.Invoke(popup.Hide);
                         combination = false;
                         capsLockState = false;
                         try
@@ -169,7 +169,7 @@ namespace Lingy
                     {
                         isSnippetPanelOpened = false;
                         capsLockState = false;
-                        textSnippetWindow.Dispatcher.Invoke(textSnippetWindow.HidePopup);
+                        textSnippetWindow.Dispatcher.Invoke(textSnippetWindow.Hide);
                         return (IntPtr)1;
                     }
                     if (!combination & capsLockState)
@@ -187,7 +187,7 @@ namespace Lingy
             {
                 if (count == 0)
                 {
-                    popup.ShowPopup();
+                    popup.Show();
                     textInClipboard = ClipboardHelper.GetSelectedText();
                     translationOptions = KeyboardLayoutNormalizerService.DetectLanguageGroups(textInClipboard);
                 }

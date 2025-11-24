@@ -1,9 +1,7 @@
-﻿using System;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
 using System.Windows.Media;
-using System.Windows.Threading;
 
 namespace Lingy
 {
@@ -13,72 +11,58 @@ namespace Lingy
     public partial class PopupWindow : CWindow
     {
         private TextBlock _textBlock;
-        private DispatcherTimer _timer;
-        private Border border;
+        private Border _border;
         public PopupWindow()
         {
-            border = new Border
-            {
-                Background = Brushes.White,
-                BorderThickness = new Thickness(1),
-                BorderBrush = Brushes.Red,
-                CornerRadius = new CornerRadius(5),
-                Width = this.Width,
-                Height = this.Height
-            };
-
+            PositionMode = AppState.Instance.TranslitDisplayMode;
+            AppState.Instance.PropertyChanged += Instance_PropertyChanged;
             _textBlock = new TextBlock
             {
-                Text = "",
                 FontSize = 12,
                 FontWeight = FontWeights.Bold,
                 Foreground = Brushes.Black,
                 TextAlignment = TextAlignment.Center,
                 VerticalAlignment = VerticalAlignment.Center,
-                HorizontalAlignment = HorizontalAlignment.Center,
             };
 
-            border.Child = _textBlock;
-            Content = border;
-            _timer = new DispatcherTimer
+            _border = new Border
             {
-                Interval = TimeSpan.FromMilliseconds(20) // ~50 FPS
+                Background = Brushes.White,
+                BorderBrush = Brushes.Red,
+                BorderThickness = new Thickness(1),
+                CornerRadius = new CornerRadius(5),
+                Child = _textBlock
             };
-            _timer.Tick += Timer_Tick!;
+
+            Content = _border;
         }
 
-        public void SetText(string text, string lang = null!)
+        private void Instance_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == nameof(AppState.Instance.TranslitDisplayMode))
+            {
+                PositionMode = AppState.Instance.TranslitDisplayMode;
+            }
+        }
+
+        public void SetText(string text, string lang = null)
         {
             _textBlock.Inlines.Clear();
+
             if (!string.IsNullOrEmpty(lang))
-            {
                 _textBlock.Inlines.Add(new Run($"[{lang.ToUpper()}] ") { Foreground = Brushes.Gray });
-            }
-            _textBlock.Inlines.Add(new Run(text) { Foreground = Brushes.Black });
+
+            _textBlock.Inlines.Add(new Run(text));
+
             _textBlock.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-            Size size = _textBlock.DesiredSize;
-            border.Width = size.Width + 20;
-            border.Height = size.Height + 5;
-            Width = border.Width + 5;
-            Height = border.Height + 5;
-        }
+            double w = _textBlock.DesiredSize.Width + 20;
+            double h = _textBlock.DesiredSize.Height + 5;
 
-        public void ShowPopup()
-        {
-            Show();
-            _timer.Start();
-        }
+            _border.Width = w;
+            _border.Height = h;
 
-        public void HidePopup()
-        {
-            _timer.Stop();
-            Hide();
+            Width = w + 5;
+            Height = h + 5;
         }
-
-        private void Timer_Tick(object sender, EventArgs e)
-        {
-            SetPositionNearCursor();
-        }
-
     }
 }

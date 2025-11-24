@@ -52,9 +52,16 @@
               ItemsPanel="{StaticResource KeyboardMainPanel}"
               ItemTemplate="{StaticResource KeyboardRowTemplate}"/>
         
-        <StackPanel Grid.Column="4" Orientation="Horizontal"  VerticalAlignment="Top">
-            <Label Content="Num Lock"/>
-            <Ellipse  Width="8" Height="8" HorizontalAlignment="Left">
+        <StackPanel Grid.Column="4" Orientation="Horizontal"  VerticalAlignment="Top" Margin="10">
+            <TextBlock Text="Num Lock">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}"/>
+                        <Setter Property="FontSize" Value="15"/>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+            <Ellipse  Width="10" Height="10" HorizontalAlignment="Left" Margin="10,6">
                 <Ellipse.Style>
                     <Style TargetType="Ellipse">
                         <Setter Property="Fill" Value="{DynamicResource IndicatorOff}"/>

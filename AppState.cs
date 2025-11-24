@@ -3,7 +3,6 @@ using System;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
-using System.Linq;
 
 namespace Lingy
 {
@@ -21,7 +20,7 @@ namespace Lingy
             {
                 S.Buttons.Add("Sample Snippet 1");
                 S.Buttons.Add("Sample Snippet 2");
-                S.Buttons.Add("Sample Snippet 5");
+                S.Buttons.Add("Sample Snippet 3");
                 S.Save();
             }
             foreach(string btnText in S.Buttons)
@@ -67,6 +66,16 @@ namespace Lingy
         {
             get => S.WidthPanel;
             set { if (S.WidthPanel != value) { S.WidthPanel = value; OnPropertyChanged(nameof(WidthPanel)); } }
+        }
+        public WindowPositionMode SnippetDisplayMode
+        {
+            get => (WindowPositionMode)S.SnippetDisplayMode;
+            set { if(S.SnippetDisplayMode != (ushort)value) {  S.SnippetDisplayMode = (ushort)value; OnPropertyChanged(nameof(SnippetDisplayMode)); } }
+        }
+        public WindowPositionMode TranslitDisplayMode
+        {
+            get => (WindowPositionMode)S.TranslitDisplayMode;
+            set { if(S.TranslitDisplayMode != (ushort)value) {  S.TranslitDisplayMode = (ushort)value; OnPropertyChanged(nameof(TranslitDisplayMode)); } }
         }
         public string Theme
         {
@@ -124,4 +133,5 @@ namespace Lingy
             S.Save();
         }
     }
+    
 }

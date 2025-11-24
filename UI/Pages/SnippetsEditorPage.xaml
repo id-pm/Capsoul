@@ -9,36 +9,111 @@
              mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
       Title="SnippetsEditorPage">
-
-    <Grid>
+    <Page.Resources>
+        <Style TargetType="Button" x:Key="SnippetButton">
+            <Setter Property="Background" Value="{DynamicResource Background3Brush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Height" Value="Auto"/>
+            <Setter Property="MaxWidth" Value="300"/>
+            <Setter Property="LayoutTransform">
+                <Setter.Value>
+                    <ScaleTransform ScaleX="{Binding Zoom, Source={x:Static local:AppState.Instance}, Mode=TwoWay}" ScaleY="{Binding Zoom, Source={x:Static local:AppState.Instance}, Mode=TwoWay}"/>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <Border x:Name="BorderMain"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="6,0,0,6"
+                                HorizontalAlignment="Center">
+                                <TextBox x:Name="EditBox" Text="{TemplateBinding Content}"
+                                     Margin="10"
+                                     Background="Transparent"
+                                     BorderThickness="0"
+                                     Foreground="{DynamicResource ForegroundBrush}"
+                                     GotKeyboardFocus="EditBox_GotKeyboardFocus"
+                                     LostKeyboardFocus="EditBox_LostKeyboardFocus"/>
+                            </Border>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="BorderMain" Property="Background" Value="{DynamicResource AccentLight2Brush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}"/>
+            <Setter Property="HorizontalAlignment" Value="Right"/>
+            <Setter Property="VerticalAlignment" Value="Top"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+    </Page.Resources>
+    <Grid MouseDown="Window_PreviewMouseDown">
         <Grid.RowDefinitions >
             <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
+  
         <ui:TextSnippetPanel IsEditMode="True" Grid.Row="0" x:Name="TSPanel" VerticalAlignment="Center"
                     Zoom="{Binding Zoom, Source={x:Static local:AppState.Instance}, Mode=TwoWay}"/>
-        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center">
-            <ui:SliderWithTitle x:Name="ZoomSlider" 
-                            MinValue="0.3" MaxValue="3" 
-                            SliderValue="{Binding Zoom, Source={x:Static local:AppState.Instance}, Mode=TwoWay}"
-                            Text="{DynamicResource Zoom}"
-                            Width="200"/>
-            <ui:SliderWithTitle x:Name="WidthSlider" 
-                            MinValue="100" MaxValue="1000" 
-                            SliderValue="{Binding WidthPanel, Source={x:Static local:AppState.Instance}, Mode=TwoWay}"
-                            Text="{DynamicResource Width}"
-                            Width="200"/>
-        </StackPanel>
-        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center">
-            <Button>
-                <TextBox x:Name="InputTextBox" TextWrapping="NoWrap" Text="TextBox" Width="120" Margin="10,0"/>
-            </Button>
-            <Button Content="{DynamicResource Add}" Width="80" Click="AddButton_Click" Margin="10,0"/>
-        </StackPanel>
+        <Grid Grid.Row="1" Background="{DynamicResource Background2Brush}" HorizontalAlignment="Center" Margin="10">
+            <Grid.RowDefinitions >
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="aboba" Width="*"></ColumnDefinition>
+                <ColumnDefinition Width="Auto"></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Grid.RowSpan="2" BorderBrush="{DynamicResource AccentLight2Brush}" BorderThickness="0,0,1,0" />
+            <Border Grid.ColumnSpan="2" Grid.Row="1" BorderBrush="{DynamicResource AccentLight2Brush}" BorderThickness="0,1,0,0"/>
+
+            <TextBlock Text="{DynamicResource Size}" Grid.Row="0" Grid.Column="0"/>
+            <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10">
+                <ui:SliderWithTitle x:Name="ZoomSlider" 
+                     MinValue="0.3" MaxValue="3" 
+                     SliderValue="{Binding Zoom, Source={x:Static local:AppState.Instance}, Mode=TwoWay}"
+                     Text="{DynamicResource Zoom}"
+                     Width="200"/>
+                <ui:SliderWithTitle x:Name="WidthSlider" 
+                     MinValue="100" MaxValue="2000" 
+                     SliderValue="{Binding WidthPanel, Source={x:Static local:AppState.Instance}, Mode=TwoWay}"
+                     Text="{DynamicResource Width}"
+                     Width="200"/>
+            </StackPanel>
+            <TextBlock Text="{DynamicResource AddNewButton}" Grid.Row="1" Grid.Column="0"/>
+            <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10">
+                <Button x:Name="NewButton" Style="{StaticResource SnippetButton}" Content="{DynamicResource EnterText}" Tag="{DynamicResource EnterText}"/>
+                <Button Content="{DynamicResource Add}" Padding="20,0" MinWidth="60" Click="AddButton_Click" Foreground="{DynamicResource ForegroundBrush}" Cursor="Hand">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{DynamicResource GreenButton}" 
+                     CornerRadius="0,6,6,0"
+                     BorderThickness="0"
+                     Padding="4,0">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </StackPanel>
+        </Grid>
+       
         <StackPanel VerticalAlignment="Top" HorizontalAlignment="Right" Margin="10" Orientation="Horizontal">
-            <Label>Mode</Label>
-            <ComboBox Width="200"></ComboBox>
+            <TextBlock Margin="5" Text="{DynamicResource Display mode}"/>
+            <ComboBox Width="200" x:Name="DisplayModeComboBox" SelectionChanged="DisplayModeComboBox_SelectionChanged" Loaded="DisplayModeComboBox_Loaded">
+                <ComboBoxItem Content="{DynamicResource Near cursor}" Tag="{x:Static local:WindowPositionMode.NearCursor}"></ComboBoxItem>
+                <ComboBoxItem Content="{DynamicResource Screen center}" Tag="{x:Static local:WindowPositionMode.CenterScreen}"></ComboBoxItem>
+            </ComboBox>
         </StackPanel>
     </Grid>
 </Page>

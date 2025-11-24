@@ -117,5 +117,29 @@ namespace Lingy.Properties {
                 this["Lang"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public ushort SnippetDisplayMode {
+            get {
+                return ((ushort)(this["SnippetDisplayMode"]));
+            }
+            set {
+                this["SnippetDisplayMode"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("1")]
+        public ushort TranslitDisplayMode {
+            get {
+                return ((ushort)(this["TranslitDisplayMode"]));
+            }
+            set {
+                this["TranslitDisplayMode"] = value;
+            }
+        }
     }
 }

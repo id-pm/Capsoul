@@ -63,10 +63,11 @@
             </Style.Triggers>
         </Style>
 
-        <Style TargetType="Label" x:Key="L">
+        <Style TargetType="TextBlock" x:Key="L">
             <Setter Property="FontWeight" Value="Bold"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
             <Setter Property="FontSize" Value="20"/>
+            <Setter Property="Margin" Value="5,0"/>
             <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}"/>
         </Style>
 
@@ -81,7 +82,7 @@
     </Page.Resources>
 
     <Grid KeyboardNavigation.TabNavigation="None">
-        <Label Style="{DynamicResource LabelPage}" Content="{DynamicResource KeyboardPage}"/>
+        <TextBlock Style="{DynamicResource NamePage}" Text="{DynamicResource KeyboardPage}"/>
         <ScrollViewer VerticalAlignment="Top" HorizontalAlignment="Center" Height="300" Margin="10,70" VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Auto">
             <z:KeyboardBinder x:Name="Keyboard" />
         </ScrollViewer>
@@ -90,7 +91,7 @@
         <!-- Панель внизу: Alt mode чекбокс -->
         <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="10" >
             <CheckBox x:Name="ShowPanelCheckBox" IsChecked="{Binding AltMode, Source={x:Static s:AppState.Instance}, Mode=TwoWay}">
-                <Label Style="{StaticResource L}" Content="Alt mode"/>
+                <TextBlock Style="{StaticResource L}" Text="Alt mode"/>
             </CheckBox>
         </StackPanel>
 
@@ -128,9 +129,9 @@
                     </Button.Style>
                 </Button>
 
-                <Label Grid.Column="1" Style="{StaticResource L}">+</Label>
+                <TextBlock Grid.Column="1" Style="{StaticResource L}">+</TextBlock>
                 <Button x:Name="CustomButton" Grid.Column="2" Padding="10,0" Content="Press any button" MinWidth="40"/>
-                <Label Grid.Column="4" Style="{StaticResource L}">:</Label>
+                <TextBlock Grid.Column="4" Style="{StaticResource L}">:</TextBlock>
                 <TextBox x:Name="MainBindTextBox" Grid.Column="5" Width="200" IsEnabled="{Binding Tag, ElementName=EditPanel}"/>
                 <Grid Grid.Row="0" Grid.Column="6" x:Name="EditPanel" Height="{Binding ActualHeight, ElementName=Caps}">
                     <Grid.ColumnDefinitions>
@@ -179,15 +180,15 @@
                     <ColumnDefinition Width="{Binding ActualWidth, ElementName=EditPanel, Mode=OneWay}"/>
                 </Grid.ColumnDefinitions>
 
-                <Label Grid.Column="2" Style="{StaticResource L}">+</Label>
+                <TextBlock Grid.Column="2" Style="{StaticResource L}">+</TextBlock>
                 <Button Grid.Column="3" Padding="10,0" Content="Alt" MinWidth="40"/>
-                <Label Grid.Column="4" Style="{StaticResource L}">+</Label>
+                <TextBlock Grid.Column="4" Style="{StaticResource L}">+</TextBlock>
                 <Button Grid.Column="5" Padding="10,0" Content="{Binding Content, ElementName=CustomButton}" MinWidth="40"/>
-                <Label Grid.Column="6" Style="{StaticResource L}">:</Label>
+                <TextBlock Grid.Column="6" Style="{StaticResource L}">:</TextBlock>
                 <TextBox x:Name="AltBindTextBox" Grid.Column="7" Width="200" IsEnabled="{Binding Tag, ElementName=EditPanel}"/>
-                <Label x:Name="label" Grid.Column="7" Style="{StaticResource L}"
+                <TextBlock x:Name="label" Grid.Column="7" Style="{StaticResource L}"
                        Visibility="{Binding IsChecked, ElementName=ShowPanelCheckBox, Converter={StaticResource BoolToVis}}"
-                       Content="⇅" HorizontalAlignment="Center" Margin="0,-80,0,0" Cursor="Hand"/>
+                       Text="⇅" HorizontalAlignment="Center" Margin="0,-80,0,0" Cursor="Hand"/>
             </Grid>
         </Grid>
     </Grid>
