@@ -1,36 +1,35 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <!-- Основний акцент -->
-    <Color x:Key="AccentLightColor">#0078D7</Color>
+
+    <Color x:Key="AccentLightColor">#4CC2FF</Color>
     <Color x:Key="BackgroundColor">#FFFFFF</Color>
+    <Color x:Key="BorderColor">#CCCCCC</Color>
 
-    <!-- Фонові кисті -->
-    <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource BackgroundColor}"/>
-    <!-- основний фон -->
-    <SolidColorBrush x:Key="Background2Brush" Color="#F5F5F5"/>
-    <!-- вторинний фон -->
-    <SolidColorBrush x:Key="Background3Brush" Color="#E0E0E0"/>
-    <!-- третій фон -->
-    <SolidColorBrush x:Key="BackgroundDarkBrush" Color="#CCCCCC"/>
-    <!-- більш темний фон для рамок/тіней -->
-    <SolidColorBrush x:Key="BorderBrush" Color="#CCCCCC"/>
+    <SolidColorBrush x:Key="BackgroundMenuBrush" Color="#F9F9F9"/>
+    <SolidColorBrush x:Key="BackgroundButtonBrush" Color="#F0F0F0"/>
 
-    <!-- Текст / Foreground -->
-    <SolidColorBrush x:Key="ForegroundBrush" Color="#1E1E1E"/>
-    <!-- темний текст на світлому фоні -->
+    <SolidColorBrush x:Key="ComboBoxAccentBrush" Color="{DynamicResource AccentLightColor}" />
+    <SolidColorBrush x:Key="ComboBoxNormalBackgroundBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="ComboBoxNormalForegroundBrush" Color="#333333" />
+    <SolidColorBrush x:Key="ComboBoxDisabledForegroundBrush" Color="#999999" />
+    <SolidColorBrush x:Key="ComboBoxDisabledBackgroundBrush" Color="#EEEEEE" />
+    <SolidColorBrush x:Key="ComboBoxDisabledBorderBrush" Color="{DynamicResource BorderColor}" />
 
-    <!-- Акценти -->
-    <SolidColorBrush x:Key="AccentBrush" Color="#0078D7"/>
-    <!-- основний акцент -->
-    <SolidColorBrush x:Key="AccentLightBrush" Color="#4CC2FF"/>
-    <!-- світліший акцент -->
-    <SolidColorBrush x:Key="AccentLight2Brush" Color="{StaticResource AccentLightColor}"/>
-
-    <!-- Індикатори -->
-    <SolidColorBrush x:Key="IndicatorOn" Color="Green"/>
-    <!-- зелений для активного -->
+    <SolidColorBrush x:Key="BackgroundBrush" Color="{DynamicResource BackgroundColor}"/>
+    <SolidColorBrush x:Key="BackgroundPanelBrush" Color="#FAFAFA"/>
+    <SolidColorBrush x:Key="BackgroundSnippetButtonBrush" Color="#EAEAEA"/>
+    <SolidColorBrush x:Key="BorderBrush" Color="{DynamicResource BorderColor}"/>
+    <SolidColorBrush x:Key="ForegroundBrush" Color="#222222"/>
+    <SolidColorBrush x:Key="AccentLightBrush" Color="{DynamicResource AccentLightColor}"/>
+    <SolidColorBrush x:Key="IndicatorOn" Color="LimeGreen"/>
     <SolidColorBrush x:Key="IndicatorOff" Color="Gray"/>
-    <!-- сірий для неактивного -->
+    <SolidColorBrush x:Key="GreenButton" Color="#28A745"/>
 
+    <SolidColorBrush x:Key="Ico1Brush" Color="#E5594F"/>
+    <SolidColorBrush x:Key="Ico2Brush" Color="#C45FA0"/>
+    <SolidColorBrush x:Key="Ico3Brush" Color="#F39A2B"/>
+    <SolidColorBrush x:Key="Ico4Brush" Color="#F0D043"/>
+    <SolidColorBrush x:Key="Ico5Brush" Color="#4A5699"/>
+    <SolidColorBrush x:Key="Ico6Brush" Color="#6277BA"/>
 </ResourceDictionary>

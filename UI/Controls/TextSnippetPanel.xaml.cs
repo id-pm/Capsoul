@@ -1,7 +1,6 @@
 ﻿using Lingy.UI.Adorners;
 using System;
 using System.ComponentModel;
-using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
@@ -58,18 +57,10 @@ namespace Lingy.UI.Controls
         }
         protected void OnPropertyChanged(string propertyName)
             => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+
         public static readonly DependencyProperty ZoomProperty =
             DependencyProperty.Register(nameof(Zoom), typeof(double), typeof(TextSnippetPanel),
                 new PropertyMetadata(1.0));
-        //public int HeightPanel
-        //{
-        //    get => (int)GetValue(HeightPanelProperty);
-        //    set => SetValue(HeightPanelProperty, value);
-        //}
-
-        //public static readonly DependencyProperty HeightPanelProperty =
-        //    DependencyProperty.Register(nameof(HeightPanel), typeof(int), typeof(SnippetPanelEditor),
-        //        new PropertyMetadata(450));
 
         public TextSnippetPanel()
         {

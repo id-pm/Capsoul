@@ -14,14 +14,14 @@
     <Page.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis" />
         <Style TargetType="Button" BasedOn="{StaticResource KeyboardKeyStyle}">
-            <Setter Property="IsHitTestVisible" Value="False"/>
+
         </Style>
-        <!-- Універсальний стиль для "Edit" / "Save" / "X" кнопок -->
+        <Style TargetType="TextBlock" BasedOn="{StaticResource basic}"/>
         <Style x:Key="EditButton" TargetType="Button">
             <Setter Property="Margin" Value="10,0,0,0"/>
             <Setter Property="Padding" Value="10,0"/>
             <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}"/>
-            <Setter Property="Background" Value="{DynamicResource BackgroundBrush}"/>
+            <Setter Property="Background" Value="{DynamicResource BackgroundButtonBrush}"/>
         </Style>
 
         <!-- Стиль для ColumnDefinition: дозволяє перемикати Width між Auto / 0 через Tag батьківського Grid -->
@@ -48,7 +48,14 @@
                 </MultiDataTrigger>
             </Style.Triggers>
         </Style>
-
+        <Style TargetType="Ellipse">
+            <Setter Property="Width" Value="10"/>
+            <Setter Property="Height" Value="10"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="Margin" Value="10,6"/>
+            <Setter Property="Margin" Value="10,6"/>
+            
+        </Style>
         <!-- Стиль другого виду (інверсний) — коли треба змінити Auto <-> 0 у зворотній логіці -->
         <Style x:Key="ToggleColumnStyle3" TargetType="ColumnDefinition">
             <Setter Property="Width" Value="0"/>
@@ -83,8 +90,26 @@
 
     <Grid KeyboardNavigation.TabNavigation="None">
         <TextBlock Style="{DynamicResource NamePage}" Text="{DynamicResource KeyboardPage}"/>
-        <ScrollViewer VerticalAlignment="Top" HorizontalAlignment="Center" Height="300" Margin="10,70" VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Auto">
-            <z:KeyboardBinder x:Name="Keyboard" />
+        
+        <ScrollViewer VerticalAlignment="Top" HorizontalAlignment="Center" Height="320" Margin="10,70" VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Auto">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="auto"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Left"  Margin="10">
+                    <Ellipse Fill="{DynamicResource BindedButtonColor}"/>
+                    <TextBlock Text="{DynamicResource BindedButton}"/>
+                    <Ellipse Fill="{DynamicResource SystemButtonColor}"/>
+                    <TextBlock Text="{DynamicResource SystemButton}"/>
+                    <Ellipse Fill="{DynamicResource SelectedButtonColor}"/>
+                    <TextBlock Text="{DynamicResource SelectedButton}"/>
+                </StackPanel>
+                <z:KeyboardBinder x:Name="Keyboard" Grid.Row="1" />
+            </Grid>
         </ScrollViewer>
         
 

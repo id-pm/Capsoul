@@ -12,9 +12,12 @@ namespace Lingy
     {
         private TextBlock _textBlock;
         private Border _border;
-        public PopupWindow()
+        public PopupWindow(bool inCenter = false)
         {
-            PositionMode = AppState.Instance.TranslitDisplayMode;
+            if (inCenter)
+                PositionMode = WindowPositionMode.CenterScreen;
+            else
+                PositionMode = AppState.Instance.TranslitDisplayMode;
             AppState.Instance.PropertyChanged += Instance_PropertyChanged;
             _textBlock = new TextBlock
             {
@@ -35,6 +38,8 @@ namespace Lingy
             };
 
             Content = _border;
+            var scaleTransform = new ScaleTransform(AppState.Instance.ZoomTranslit, AppState.Instance.ZoomTranslit);
+            _border.LayoutTransform = scaleTransform;
         }
 
         private void Instance_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
@@ -43,6 +48,11 @@ namespace Lingy
             {
                 PositionMode = AppState.Instance.TranslitDisplayMode;
             }
+            if(e.PropertyName == nameof(AppState.Instance.ZoomTranslit))
+            {
+                _border.LayoutTransform = new ScaleTransform(AppState.Instance.ZoomTranslit, AppState.Instance.ZoomTranslit);
+            }
+
         }
 
         public void SetText(string text, string lang = null)

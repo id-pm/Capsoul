@@ -52,6 +52,10 @@ namespace Lingy.UI.Controls
         public void IsMenuPinned(bool isPinned)
         {
             AppState.Instance.IsMenuPinned = isPinned;
+            if (!isPinned)
+            {
+                AppState.Instance.IsMenuOpened = false;
+            }
         }
     }
 

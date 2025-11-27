@@ -187,8 +187,8 @@ namespace Lingy.UI.Controls
 
             NavigationKeyboardRows.Add(new ObservableCollection<KeyModel>
             {
-                K("Print Screen", Key.PrintScreen),
-                K("Scroll Lock", Key.Scroll),
+                K("Print\n Screen", Key.PrintScreen),
+                K("Scroll\n Lock", Key.Scroll),
                 K("Pause", Key.Pause)
             });
 
@@ -196,14 +196,14 @@ namespace Lingy.UI.Controls
             {
                 K("Insert", Key.Insert),
                 K("Home", Key.Home),
-                K("Page Up", Key.PageUp)
+                K("Page\n Up", Key.PageUp)
             });
 
             NavigationKeyboardRows.Add(new ObservableCollection<KeyModel>
             {
                 K("Delete", Key.Delete),
                 K("End", Key.End),
-                K("Page Down", Key.PageDown)
+                K("Page\n Down", Key.PageDown)
             });
 
             NavigationKeyboardRows.Add(new ObservableCollection<KeyModel>()); //Empty Row
@@ -281,7 +281,7 @@ namespace Lingy.UI.Controls
                 {
                     K("Home", Key.Home),
                     K("↑", Key.Up),
-                    K("Page Up", Key.PageUp),
+                    K("Page\n Up", Key.PageUp),
                     K("+", Key.None)
                 });
 
@@ -297,7 +297,7 @@ namespace Lingy.UI.Controls
                 {
                     K("End", Key.End),
                     K("↓", Key.Down),
-                    K("Page Down", Key.PageDown),
+                    K("Page\n Down", Key.PageDown),
                     K("Enter", Key.Enter)
                 });
 
@@ -377,6 +377,17 @@ namespace Lingy.UI.Controls
                          .Where(x => x.Key == k)
                          .ToList()
             );
+        }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            SelectedKey = ((Button)sender).DataContext as KeyModel;
+        }
+
+        private void Button_MouseEnter(object sender, MouseEventArgs e)
+        {
+           Button button = (Button)sender;
+            button.ToolTip = "asda";
         }
         //private ObservableCollection<KeyModel> CreateRow(params KeyModel[] keys)
         //{

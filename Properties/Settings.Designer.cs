@@ -26,12 +26,12 @@ namespace Lingy.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("1")]
-        public double Zoom {
+        public double ZoomSnippetPanel {
             get {
-                return ((double)(this["Zoom"]));
+                return ((double)(this["ZoomSnippetPanel"]));
             }
             set {
-                this["Zoom"] = value;
+                this["ZoomSnippetPanel"] = value;
             }
         }
         
@@ -139,6 +139,30 @@ namespace Lingy.Properties {
             }
             set {
                 this["TranslitDisplayMode"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("1")]
+        public double ZoomTranslit {
+            get {
+                return ((double)(this["ZoomTranslit"]));
+            }
+            set {
+                this["ZoomTranslit"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool ToggleLang {
+            get {
+                return ((bool)(this["ToggleLang"]));
+            }
+            set {
+                this["ToggleLang"] = value;
             }
         }
     }

@@ -11,7 +11,7 @@
 
     </Window.Resources>
     <Grid KeyboardNavigation.TabNavigation="None">
-        <Grid x:Name="MainGrid" Background="{DynamicResource Background4Brush}">
+        <Grid x:Name="MainGrid" Background="{DynamicResource BackgroundBrush}">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition x:Name="MenuColumn" Width="Auto"/>
                 <ColumnDefinition/>

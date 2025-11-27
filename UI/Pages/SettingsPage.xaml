@@ -7,6 +7,12 @@
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
       Title="SettingsPage">
+    <Page.Resources>
+        <Style TargetType="TextBlock" BasedOn="{StaticResource basic}"/>
+        <Style TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+            <Setter Property="Margin" Value="0,20"/>
+        </Style>
+    </Page.Resources>
     
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="50">
@@ -20,6 +26,16 @@
                     <ComboBox  Width="120" x:Name="ThemeComboBox"/>
                 </StackPanel>
             </Grid>
+            <CheckBox>
+                <TextBlock Text="{DynamicResource StartWithWin}"/>
+            </CheckBox>
+            <CheckBox IsEnabled="False">
+                <TextBlock Text="{DynamicResource CheckUpdate}"/>
+            </CheckBox>
+            <CheckBox>
+                <TextBlock Text="{DynamicResource StartWithWin}"/>
+            </CheckBox>
+            
         </StackPanel>
     </ScrollViewer>
 </Page>

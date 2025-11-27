@@ -9,7 +9,7 @@ namespace Lingy.UI.Pages
     /// Interaction logic for KeyboardPage.xaml
     /// </summary>
     /// 
-    [MenuPage("KeyboardPage", "Settings")]
+    [MenuPage("KeyboardPage", "Keyboard")]
     public partial class KeyboardPage : Page, INotifyPropertyChanged
     {
         private double width = 40;

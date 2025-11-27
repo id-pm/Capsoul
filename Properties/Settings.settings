@@ -2,7 +2,7 @@
 <SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="Lingy.Properties" GeneratedClassName="Settings">
   <Profiles />
   <Settings>
-    <Setting Name="Zoom" Type="System.Double" Scope="User">
+    <Setting Name="ZoomSnippetPanel" Type="System.Double" Scope="User">
       <Value Profile="(Default)">1</Value>
     </Setting>
     <Setting Name="WidthPanel" Type="System.Double" Scope="User">
@@ -31,6 +31,12 @@
     </Setting>
     <Setting Name="TranslitDisplayMode" Type="System.UInt16" Scope="User">
       <Value Profile="(Default)">1</Value>
+    </Setting>
+    <Setting Name="ZoomTranslit" Type="System.Double" Scope="User">
+      <Value Profile="(Default)">1</Value>
+    </Setting>
+    <Setting Name="ToggleLang" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">False</Value>
     </Setting>
   </Settings>
 </SettingsFile>

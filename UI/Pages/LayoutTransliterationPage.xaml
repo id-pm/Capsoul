@@ -9,28 +9,39 @@
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
       Title="LayoutTransliterationPage">
-
+    <Page.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}"/>
+            <Setter Property="FontSize" Value="15"/>
+        </Style>
+    </Page.Resources>
     <Grid>
-        <TextBlock Style="{DynamicResource NamePage}" Text="{DynamicResource KeyboardPage}"/>
-        <StackPanel>
-            <CheckBox>
+        <TextBlock Style="{DynamicResource NamePage}" Text="{DynamicResource Transliteration}"/>
+        <StackPanel VerticalAlignment="Center" Margin="40">
+            <CheckBox IsChecked="{Binding ToggleLang, Source={x:Static root:AppState.Instance}, Mode=TwoWay}">
                 <TextBlock Text="{DynamicResource Change the language during transliteration}"/>
             </CheckBox>
-            <ComboBox Height="20" Width="200">position</ComboBox>
-            <ui:SliderWithTitle x:Name="WidthSlider" 
-                MinValue="100" MaxValue="1000" 
-                SliderValue="{Binding d123, Source={x:Static root:AppState.Instance}, Mode=TwoWay}"
-                Text="{DynamicResource Width}"
-                Width="200"/>
-            <StackPanel Orientation="Horizontal">
-                <TextBlock>Start position </TextBlock>
-                <RadioButton Content="RadioButton"/>
-                <RadioButton Content="RadioButton"/>
-                <RadioButton Content="RadioButton"/>
-            </StackPanel>
+            <ui:SliderWithTitle x:Name="SizeSlider" HorizontalAlignment="Left"
+                MinValue=".3" MaxValue="3" 
+                SliderValue="{Binding ZoomTranslit, Source={x:Static root:AppState.Instance}, Mode=TwoWay}"
+                Text="{DynamicResource Size}"
+                Width="200"
+                DragStarted="SizeSlider_DragStarted"
+                DragCompleted="SizeSlider_DragCompleted"/>
+            <!--<ScrollViewer Height="300" Margin="10,70" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" CanContentScroll="True">
+                <ListBox x:Name="LayoutsListBox" ItemsSource="{Binding Layouts}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <CheckBox Content="{Binding Name}" IsChecked="{Binding IsSelected, Mode=TwoWay}" />
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </ScrollViewer>-->
+            
+
         </StackPanel>
         <StackPanel VerticalAlignment="Top" HorizontalAlignment="Right" Margin="10" Orientation="Horizontal">
-            <TextBlock Margin="5" Text="{DynamicResource Display mode}"/>
+            <TextBlock Margin="5" Style="{DynamicResource bold}" Text="{DynamicResource Display mode}"/>
             <ComboBox Width="200" x:Name="DisplayModeComboBox" SelectionChanged="DisplayModeComboBox_SelectionChanged" Loaded="DisplayModeComboBox_Loaded">
                 <ComboBoxItem Content="{DynamicResource Near cursor}" Tag="{x:Static root:WindowPositionMode.NearCursor}"></ComboBoxItem>
                 <ComboBoxItem Content="{DynamicResource Follow cursor}" Tag="{x:Static root:WindowPositionMode.FollowCursor}"></ComboBoxItem>

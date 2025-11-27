@@ -12,12 +12,21 @@
     <sys:String x:Key="Theme">Theme</sys:String>
     <sys:String x:Key="EnterText">Enter text here...</sys:String>
     <sys:String x:Key="AddNewButton">Add new button</sys:String>
+    <sys:String x:Key="Transliteration">Transliteration</sys:String>
     <sys:String x:Key="Change the language during transliteration">Change the language during transliteration</sys:String>
-    
+
     <sys:String x:Key="Mode">Mode</sys:String>
     <sys:String x:Key="Display mode">Display mode</sys:String>
     <sys:String x:Key="Near cursor">Near cursor</sys:String>
     <sys:String x:Key="Follow cursor">Follow cursor</sys:String>
     <sys:String x:Key="Screen center">Screen center</sys:String>
 
+    <sys:String x:Key="StartWithWin">Start applications automatically on startup</sys:String>
+    <sys:String x:Key="CheckUpdate">Automatically check for updates</sys:String>
+
+    <sys:String x:Key="BindedButton">Button with a bind</sys:String>
+    <sys:String x:Key="SystemButton">System button</sys:String>
+    <sys:String x:Key="SelectedButton">Selected button</sys:String>
+    
+    
 </ResourceDictionary>

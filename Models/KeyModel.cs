@@ -11,6 +11,14 @@ namespace Lingy.Models
         public string Label { get; set; }      
         public Key Key { get; set; }           
         public double Width { get; set; } = 40;
+        public BindDictionary.TextPair Text { 
+            get
+            {
+                if (!_isAssigned) return null;
+                AppState.Bindings.TryGetValue((int)this.Key, out BindDictionary.TextPair value);
+                return value;
+            } 
+        }
         public bool IsPressed
         {
             get => _isPressed;

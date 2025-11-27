@@ -1,5 +1,6 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 
 namespace Lingy.UI.Controls
 {
@@ -41,6 +42,11 @@ namespace Lingy.UI.Controls
         public static readonly DependencyProperty TextProperty = 
             DependencyProperty.Register(nameof(Text), typeof(string), typeof(SliderWithTitle), 
                 new PropertyMetadata(""));
+
+        public event RoutedPropertyChangedEventHandler<double> ValueChanged;
+        public event DragStartedEventHandler DragStarted;
+        public event DragCompletedEventHandler DragCompleted;
+
         public SliderWithTitle()
         {
             InitializeComponent();
@@ -48,6 +54,13 @@ namespace Lingy.UI.Controls
             {
                 AppState.Instance.SaveSettings();
             };
+
+            Slider.ValueChanged += (s, e) => ValueChanged?.Invoke(this, e);
+            Slider.AddHandler(System.Windows.Controls.Primitives.Thumb.DragStartedEvent,
+                new DragStartedEventHandler((s, e) => DragStarted?.Invoke(this, e)));
+
+            Slider.AddHandler(System.Windows.Controls.Primitives.Thumb.DragCompletedEvent,
+                new DragCompletedEventHandler((s, e) => DragCompleted?.Invoke(this, e)));
         }
     }
 }

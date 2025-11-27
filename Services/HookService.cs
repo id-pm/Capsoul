@@ -152,6 +152,11 @@ namespace Lingy
                             int i = --count % translationOptions.Count;
                             if (translationOptions[i].Item2 != textInClipboard)
                                 ClipboardHelper.PasteText(translationOptions[i].Item2);
+                            if (AppState.Instance.ToggleLang)
+                            {
+                                var lang = translationOptions[i].Item1.Split(',')[0];
+                                KeyboardLayoutNormalizerService.SetLayoutByIso(lang);
+                            }
                         }
                         catch { }
                         translationOptions.Clear();

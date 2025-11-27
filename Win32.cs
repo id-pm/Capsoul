@@ -40,7 +40,8 @@ namespace Lingy
             public IntPtr dwExtraInfo; // Additional info
         }
 
-
+        public const int WM_INPUTLANGCHANGEREQUEST = 0x0050;
+        public const uint KLF_ACTIVATE = 0x00000001;
         public const int GWL_EXSTYLE = -20;
         public const int WS_EX_NOACTIVATE = 0x08000000;
         public const int WS_EX_TOOLWINDOW = 0x00000080;
@@ -155,6 +156,14 @@ namespace Lingy
 
         [DllImport("user32.dll")]
         public static extern IntPtr GetKeyboardLayout(uint idThread);
+        [DllImport("user32.dll")]
+        public static extern IntPtr ActivateKeyboardLayout(IntPtr hkl, uint Flags);
+        [DllImport("user32.dll", CharSet = CharSet.Auto)]
+        public static extern IntPtr LoadKeyboardLayout(string pwszKLID, uint Flags);
+        [DllImport("user32.dll")]
+        public static extern IntPtr GetForegroundWindow();
+        [DllImport("user32.dll")]
+        public static extern IntPtr SendMessage(IntPtr hWnd, int Msg, IntPtr wParam, IntPtr lParam);
 
         [DllImport("user32.dll")]
         public static extern IntPtr GetWindowLong(IntPtr hWnd, int nIndex);

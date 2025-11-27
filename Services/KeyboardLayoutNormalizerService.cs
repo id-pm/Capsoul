@@ -1,6 +1,8 @@
 ﻿using Lingy.Models;
+using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading;
@@ -121,8 +123,41 @@ namespace Lingy
 
 
 
+        public static bool SetLayoutByIso(string iso)
+        {
+            var entry = _layoutInfo.FirstOrDefault(x => x.Value.ISO.Equals(iso, StringComparison.OrdinalIgnoreCase));
 
+            if (entry.Key == IntPtr.Zero)
+                return false;
 
+            IntPtr hWnd = GetForegroundWindow();
+            if (hWnd == IntPtr.Zero)
+                return false;
+
+            SendMessage(hWnd, WM_INPUTLANGCHANGEREQUEST, IntPtr.Zero, entry.Key);
+            return true;
+        }
+        public static ObservableCollection<KeyboardLayoutItem> GetAvailableLayouts()
+        {
+            var list = new ObservableCollection<KeyboardLayoutItem>();
+            using (RegistryKey key = Registry.LocalMachine.OpenSubKey(@"SYSTEM\CurrentControlSet\Control\Keyboard Layouts"))
+            {
+                foreach (var klid in key.GetSubKeyNames())
+                {
+                    using (RegistryKey subkey = key.OpenSubKey(klid))
+                    {
+                        string layoutText = subkey.GetValue("Layout Text") as string;
+                        list.Add(new KeyboardLayoutItem
+                        {
+                            KLID = klid,
+                            Name = layoutText,
+                            IsSelected = false
+                        });
+                    }
+                }
+            }
+            return list;
+        }
 
         public static List<(string, string)> DetectLanguageGroups(string input)
         {

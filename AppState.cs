@@ -39,6 +39,11 @@ namespace Lingy
             get => S.AltMode;
             set { if (S.AltMode != value) { S.AltMode = value; S.Save(); OnPropertyChanged(nameof(AltMode)); } }
         }
+        public bool ToggleLang
+        {
+            get => S.ToggleLang;
+            set { if (S.ToggleLang != value) { S.ToggleLang = value; S.Save(); OnPropertyChanged(nameof(ToggleLang)); } }
+        }
         private bool _isMenuPinned = true;
         public bool IsMenuPinned
         {
@@ -52,10 +57,15 @@ namespace Lingy
                 return MinButtonSize + 10;
             } }
         public double BaseZoom { get; set; } = 1.2;
-        public double Zoom
+        public double ZoomSnippetPanel
         {
-            get => S.Zoom;
-            set { if (S.Zoom != value) { S.Zoom = value; OnPropertyChanged(nameof(Zoom)); } }
+            get => S.ZoomSnippetPanel;
+            set { if (S.ZoomSnippetPanel != value) { S.ZoomSnippetPanel = value; OnPropertyChanged(nameof(ZoomSnippetPanel)); } }
+        }
+        public double ZoomTranslit
+        {
+            get => S.ZoomTranslit;
+            set { if (S.ZoomTranslit != value) { S.ZoomTranslit = value; OnPropertyChanged(nameof(ZoomTranslit)); } }
         }
         public double ZoomMenu
         {
