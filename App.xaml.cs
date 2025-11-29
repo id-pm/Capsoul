@@ -23,10 +23,6 @@ namespace Lingy
 #else
             ShutdownMode = ShutdownMode.OnExplicitShutdown;
 #endif
-            //new TextSnippetWindow().ShowPopup();
-            //Current.MainWindow = new MainWindow();
-            //Current.MainWindow.Show();
-            //return;
 
             if (!StartSingleInstanceCheck()) return;
 
