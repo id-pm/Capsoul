@@ -37,52 +37,6 @@ namespace Lingy
             _layouts = new IntPtr[count];
             GetKeyboardLayoutList(count, _layouts);
             await Task.Run(BuildLayoutMaps);
-            
-            
-            //RemoveLayout(_layouts[3]);
-            
-            
-            //var missing = GetMissingLowerSymbols("ru","uk");
-            //foreach(var key in missing)
-            //{
-            //    var bind = AppState.Bindings.FirstOrDefault(x => x.KeyCode == key.VkCode);
-            //    if(bind != null)
-            //    {
-            //        if(string.IsNullOrEmpty(bind.Text))
-            //            bind.Text = key.Symbol.ToString();
-            //        else
-            //            bind.AltText = key.Symbol.ToString();
-            //    }
-            //    else
-            //    {
-            //        AppState.Bindings.Add(new KeyTextBinding((int)key.VkCode, key.Symbol.ToString()));
-            //    }
-            //}
-            //AppState.SaveBindingsCollection();
-            //return;
-
-            //var layoutPairs = new List<(string ISO1, string ISO2, double Similarity)>();
-
-            //var keys = _layoutInfo.Keys.ToArray();
-            //for (int i = 0; i < keys.Length; i++)
-            //{
-            //    for (int j = i + 1; j < keys.Length; j++)
-            //    {
-            //        var a = _layoutInfo[keys[i]].Letters;
-            //        var b = _layoutInfo[keys[j]].Letters;
-            //        double similarity = ComputeJaccard(a, b);
-            //        if (similarity > 0.8)
-            //            layoutPairs.Add((_layoutInfo[keys[i]].ISO, _layoutInfo[keys[j]].ISO, similarity));
-            //    }
-            //}
-        }
-
-
-        public class LayoutDifferenceEntry
-        {
-            public char Symbol { get; set; }
-            public uint VkCode { get; set; }
-            public bool Shifted { get; set; }
         }
 
         public static List<LayoutDifferenceEntry> GetMissingLowerSymbols(string isoBase, string isoCompare)
@@ -117,11 +71,6 @@ namespace Lingy
         {
             return char.IsLetterOrDigit(c) || char.IsPunctuation(c) || char.IsSymbol(c);
         }
-
-
-
-
-
 
         public static bool SetLayoutByIso(string iso)
         {

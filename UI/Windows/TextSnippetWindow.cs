@@ -1,5 +1,5 @@
-﻿using Lingy.UI.Controls;
-using System.Windows.Input;
+﻿using Lingy.Models;
+using Lingy.UI.Controls;
 
 namespace Lingy
 {
@@ -26,7 +26,11 @@ namespace Lingy
                 PositionMode = AppState.Instance.SnippetDisplayMode;
             }
         }
-
+        public override void Hide()
+        {
+            _panel.Unselect();
+            base.Hide();
+        }
         private void Button_OnClick(object sender, string e)
         {
             ClipboardHelper.PasteText(e);

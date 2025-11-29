@@ -7,8 +7,8 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using Lingy.Models;
-using Key = System.Windows.Input.Key;
 using static Lingy.Win32;
+using Key = Lingy.Models.Key;
 
 namespace Lingy.UI.Controls
 {
@@ -77,7 +77,7 @@ namespace Lingy.UI.Controls
         {
             SelectedButton = null;
         }
-        public void HandleArrowNavigation(System.Windows.Input.Key key)
+        public void HandleArrowNavigation(Key key)
         {
             if (_wrapPanel == null || _wrapPanel.Children.Count == 0)
                 return;

@@ -36,14 +36,14 @@
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
 
-                                    <!-- Іконка -->
+                                    <!-- Ico -->
                                     <ui:Ico Grid.Column="0"
                                     Value="{Binding Content.Icon, RelativeSource={RelativeSource TemplatedParent}}"
                                     IconSize="40"
                                     VerticalAlignment="Center"
                                     HorizontalAlignment="Left"/>
 
-                                    <!-- Текст -->
+                                    <!-- Text -->
                                     <TextBlock Grid.Column="1"
                                        x:Name="TextBlockLabel"
                                        Text="{Binding Content.Text, RelativeSource={RelativeSource TemplatedParent}}"

@@ -19,13 +19,13 @@ namespace Lingy
             Topmost = true;
             SizeToContent = SizeToContent.WidthAndHeight;
         }
-        public new void Show()
+        public new virtual void Show()
         {
             UpdateWindowPosition();
             base.Show();
         }
 
-        public new void Hide()
+        public new virtual void Hide()
         {
             base.Hide();
             CompositionTarget.Rendering -= OnRendering;

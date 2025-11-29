@@ -10,7 +10,6 @@ namespace Lingy
     {
         private static readonly Lazy<AppState> _instance = new Lazy<AppState>(() => new AppState());
         private static Properties.Settings S => Properties.Settings.Default;
-        //public static ObservableCollection<KeyTextBinding> Bindings { get; } = new();
         public static BindDictionary Bindings { get; } = new BindDictionary("bd.json");
         private AppState() 
         {

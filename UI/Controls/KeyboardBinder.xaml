@@ -4,8 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:Lingy.UI.Controls"
-             xmlns:root="clr-namespace:Lingy"
-             >
+             xmlns:root="clr-namespace:Lingy">
 
     <UserControl.Resources>
 
@@ -45,7 +44,6 @@
         <Style TargetType="ToolTip">
             <Setter Property="OverridesDefaultStyle" Value="True"/>
             <Setter Property="HasDropShadow" Value="True"/>
-            <Setter Property="Placement" Value="Mouse"/>
             <Setter Property="Background" Value="{DynamicResource BackgroundBrush}"/>
             <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}"/>
             <Setter Property="Padding" Value="10"/>

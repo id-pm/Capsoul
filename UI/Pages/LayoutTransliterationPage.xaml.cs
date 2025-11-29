@@ -22,7 +22,6 @@ namespace Lingy.UI.Pages
             Layouts = KeyboardLayoutNormalizerService.GetAvailableLayouts();
             DataContext = this;
             _popup.SetText("Lorem ipsum dolor sit amet, consectetur adipiscing elit,\nsed do eiusmod tempor incididunt ut labore et dolore magna aliqua.");
-            
         }
         private void SwitchSelected_Click(object sender, RoutedEventArgs e)
         {
@@ -31,7 +30,7 @@ namespace Lingy.UI.Pages
                 if (layout.IsSelected)
                 {
                     
-                    break; // Перемикаємо на першу обрану
+                    break;
                 }
             }
         }

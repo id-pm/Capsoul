@@ -7,11 +7,9 @@ namespace Lingy
 {
     public static class ClipboardHelper
     {
-        
 
         public static void PasteText(string text)
         {
-            // 1️⃣ Збереження старого вмісту
             string oldText = null;
             bool hadText = false;
 
@@ -90,16 +88,14 @@ namespace Lingy
                 CloseClipboard();
             }
 
-            // 🔹 3️⃣ Емуляція Ctrl+C
             keybd_event(VK_CONTROL, 0, 0, UIntPtr.Zero);
             keybd_event(VK_C, 0, 0, UIntPtr.Zero);
-            Thread.Sleep(80); // даємо час додатку помістити текст у буфер
+            Thread.Sleep(80);
             keybd_event(VK_C, 0, KEYEVENTF_KEYUP, UIntPtr.Zero);
             keybd_event(VK_CONTROL, 0, KEYEVENTF_KEYUP, UIntPtr.Zero);
 
-            // 🔹 4️⃣ Читаємо скопійований текст
             string result = null;
-            Thread.Sleep(60); // невелика затримка — буфер оновлюється не миттєво
+            Thread.Sleep(60);
 
             if (IsClipboardFormatAvailable(CF_UNICODETEXT))
             {
@@ -122,7 +118,6 @@ namespace Lingy
                 }
             }
 
-            // 🔹 5️⃣ Відновлюємо старий буфер користувача
             if (hadText && oldText != null)
                 SetClipboardTextPrivate(oldText);
             else

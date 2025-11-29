@@ -1,7 +1,10 @@
-﻿using System.Windows;
+﻿using System;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
 using System.Windows.Media;
+using System.Windows.Media.Animation;
+using System.Windows.Shapes;
 
 namespace Lingy
 {
@@ -58,7 +61,6 @@ namespace Lingy
         public void SetText(string text, string lang = null)
         {
             _textBlock.Inlines.Clear();
-
             if (!string.IsNullOrEmpty(lang))
                 _textBlock.Inlines.Add(new Run($"[{lang.ToUpper()}] ") { Foreground = Brushes.Gray });
 

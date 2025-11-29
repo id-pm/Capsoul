@@ -28,7 +28,6 @@ namespace Lingy.UI.Controls
             set
             {
                 _layoutMode = value;
-                //InitMainKeyboard();
             }
         }
         private KeyboardLayoutMode _layoutMode = KeyboardLayoutMode.Compact;
@@ -74,7 +73,6 @@ namespace Lingy.UI.Controls
                 if (window != null)
                 {
                     window.PreviewKeyDown += Window_KeyDown;
-                    //window.PreviewKeyUp += Window_KeyUp;
                 }
             };
         }
@@ -383,18 +381,6 @@ namespace Lingy.UI.Controls
         {
             SelectedKey = ((Button)sender).DataContext as KeyModel;
         }
-
-        private void Button_MouseEnter(object sender, MouseEventArgs e)
-        {
-           Button button = (Button)sender;
-            button.ToolTip = "asda";
-        }
-        //private ObservableCollection<KeyModel> CreateRow(params KeyModel[] keys)
-        //{
-        //    var row = new ObservableCollection<KeyModel>();
-        //    foreach (var k in keys)
-        //        row.Add();
-        //    return row;
-        //}
+        
     }
 }
