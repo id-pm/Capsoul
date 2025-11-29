@@ -24,7 +24,6 @@
             <Setter Property="Background" Value="{DynamicResource BackgroundButtonBrush}"/>
         </Style>
 
-        <!-- Стиль для ColumnDefinition: дозволяє перемикати Width між Auto / 0 через Tag батьківського Grid -->
         <Style x:Key="ToggleColumnStyle1" TargetType="ColumnDefinition">
             <Setter Property="Width" Value="Auto"/>
             <Style.Triggers>
@@ -35,7 +34,6 @@
             </Style.Triggers>
         </Style>
 
-        <!-- Стиль другого виду (інверсний) — коли треба змінити Auto <-> 0 у зворотній логіці -->
         <Style x:Key="ToggleColumnStyle2" TargetType="ColumnDefinition">
             <Setter Property="Width" Value="0"/>
             <Style.Triggers>
@@ -56,7 +54,7 @@
             <Setter Property="Margin" Value="10,6"/>
             
         </Style>
-        <!-- Стиль другого виду (інверсний) — коли треба змінити Auto <-> 0 у зворотній логіці -->
+
         <Style x:Key="ToggleColumnStyle3" TargetType="ColumnDefinition">
             <Setter Property="Width" Value="0"/>
             <Style.Triggers>
@@ -112,15 +110,12 @@
             </Grid>
         </ScrollViewer>
         
-
-        <!-- Панель внизу: Alt mode чекбокс -->
         <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="10" >
             <CheckBox x:Name="ShowPanelCheckBox" IsChecked="{Binding AltMode, Source={x:Static s:AppState.Instance}, Mode=TwoWay}">
                 <TextBlock Style="{StaticResource L}" Text="Alt mode"/>
             </CheckBox>
         </StackPanel>
 
-        <!-- Основний центрований Grid з трьома рядами (верх / середина / низ) -->
         <Grid VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="10" >
             <Grid.RowDefinitions>
                 <RowDefinition/>
@@ -178,7 +173,6 @@
                         <Button  Content="Edit" Style="{StaticResource EditButton}" Click="EditText_Click" />
                     </StackPanel>
 
-                    <!-- Використовуємо DataTemplate для кнопок збереження/відміни -->
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Grid.Column="1">
                         <Button Content="Save" Style="{StaticResource EditButton}" Click="AddBindButton_Click" />
                         <Button Content="Cancel" Style="{StaticResource EditButton}" Click="EditTextCancel_Click"/>
