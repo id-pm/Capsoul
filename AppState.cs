@@ -1,4 +1,5 @@
 ﻿using Lingy.Models;
+using Microsoft.Win32;
 using System;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
@@ -37,6 +38,32 @@ namespace Lingy
         {
             get => S.AltMode;
             set { if (S.AltMode != value) { S.AltMode = value; S.Save(); OnPropertyChanged(nameof(AltMode)); } }
+        }
+        public bool AutoStart
+        {
+            get => S.AutoStart;
+            set { if (S.AutoStart != value) 
+                { 
+                    S.AutoStart = value; 
+                    S.Save(); 
+                    OnPropertyChanged(nameof(AutoStart));
+                    string AppName = "Lingy";
+                    using RegistryKey key = Registry.CurrentUser.OpenSubKey(
+                           @"Software\Microsoft\Windows\CurrentVersion\Run",
+                           writable: true);
+                    if (S.AutoStart)
+                    {
+                        string AutoStartArgument = "--silent";
+                        string exePath = Environment.ProcessPath!;
+
+                        key.SetValue(AppName, $"\"{exePath}\" {AutoStartArgument}");
+                    }
+                    else
+                    {
+                        key.DeleteValue(AppName, false);
+                    }
+                } 
+            }
         }
         public bool ToggleLang
         {

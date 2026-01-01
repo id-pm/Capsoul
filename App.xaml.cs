@@ -33,14 +33,12 @@ namespace Lingy
             ServiceManager.Register(new HookService());
             await ServiceManager.StartAllAsync();
 
+            Current.MainWindow = new MainWindow();
+            Loc.SetLanguage(AppState.Instance.Lang);
+            ThemeManager.ApplyTheme(AppState.Instance.Theme);
+
             if (!e.Args.Contains("--silent"))
-            {
-                Current.MainWindow = new MainWindow();
-                Loc.SetLanguage(AppState.Instance.Lang);
-                ThemeManager.ApplyTheme(AppState.Instance.Theme);
                 Current.MainWindow.Show();
-                return;
-            }
         }
 
         private bool StartSingleInstanceCheck()

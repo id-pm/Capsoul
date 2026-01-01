@@ -4,6 +4,7 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:Lingy.UI.Pages"
+      xmlns:s="clr-namespace:Lingy"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
       Title="SettingsPage">
@@ -26,7 +27,7 @@
                     <ComboBox  Width="120" x:Name="ThemeComboBox"/>
                 </StackPanel>
             </Grid>
-            <CheckBox>
+            <CheckBox x:Name="AutoStartCheckBox" IsChecked="{Binding AutoStart, Source={x:Static s:AppState.Instance}, Mode=TwoWay}">
                 <TextBlock Text="{DynamicResource StartWithWin}"/>
             </CheckBox>
             <CheckBox IsEnabled="False">

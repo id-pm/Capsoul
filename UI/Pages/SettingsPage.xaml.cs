@@ -1,6 +1,10 @@
 ﻿using Lingy.Models;
+using Microsoft.Win32;
+using System.Diagnostics;
+using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 
 namespace Lingy.UI.Pages
 {
