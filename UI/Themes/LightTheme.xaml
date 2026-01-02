@@ -6,6 +6,10 @@
     <Color x:Key="BackgroundColor">#FFFFFF</Color>
     <Color x:Key="BorderColor">#CCCCCC</Color>
 
+    <SolidColorBrush x:Key="BindedButtonColor" Color="Orange"/>
+    <SolidColorBrush x:Key="SystemButtonColor" Color="OrangeRed"/>
+    <SolidColorBrush x:Key="SelectedButtonColor" Color="DodgerBlue"/>
+
     <SolidColorBrush x:Key="BackgroundMenuBrush" Color="#F9F9F9"/>
     <SolidColorBrush x:Key="BackgroundButtonBrush" Color="#F0F0F0"/>
 

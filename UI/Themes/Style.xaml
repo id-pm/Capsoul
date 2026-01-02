@@ -409,7 +409,7 @@
         <Setter Property="FontSize" Value="15"/>
     </Style>
 
-    <Style TargetType="TextBlock" x:Key="NamePage">
+    <Style TargetType="TextBlock" x:Key="TitlePage">
         <Setter Property="Margin" Value="50,7,0,0"/>
         <Setter Property="FontSize" Value="25"/>
         <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}"/>

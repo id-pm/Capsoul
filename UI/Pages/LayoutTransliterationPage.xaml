@@ -16,7 +16,6 @@
         </Style>
     </Page.Resources>
     <Grid>
-        <TextBlock Style="{DynamicResource NamePage}" Text="{DynamicResource Transliteration}"/>
         <StackPanel VerticalAlignment="Center" Margin="40">
             <CheckBox IsChecked="{Binding ToggleLang, Source={x:Static root:AppState.Instance}, Mode=TwoWay}">
                 <TextBlock Text="{DynamicResource Change the language during transliteration}"/>

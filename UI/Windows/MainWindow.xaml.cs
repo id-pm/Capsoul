@@ -1,4 +1,6 @@
-﻿using System;
+﻿using Lingy.Models;
+using System;
+using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -24,6 +26,8 @@ namespace Lingy
 
             if (shouldOverlay != _isOverlayMode)
             {
+                int marginTop = shouldOverlay ? 40 : 0; 
+                MainFrame.Margin = new Thickness(0, marginTop, 0, 0);
                 _isOverlayMode = shouldOverlay;
                 UpdateMenuMode();
             }
@@ -32,6 +36,13 @@ namespace Lingy
         {
             MenuControl.IsMenuPinned(!_isOverlayMode);
             Grid.SetColumnSpan(MenuControl, _isOverlayMode ? 2 : 1);
+        }
+
+        public void OpenPage(Page page)
+        {
+            MainFrame.Navigate(page);
+            var attr = page.GetType().GetCustomAttribute<MenuPageAttribute>();
+            TitlePage.SetResourceReference(TextBlock.TextProperty, attr.Title);
         }
     }
 }

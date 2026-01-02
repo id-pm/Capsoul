@@ -4,6 +4,7 @@ using System.IO;
 using System.IO.Pipes;
 using System.Linq;
 using System.Threading;
+using System.Threading.Tasks;
 using System.Windows;
 
 namespace Lingy
@@ -16,6 +17,10 @@ namespace Lingy
         private const string MutexName = @"Global\LingySingleton";
         private const string PipeName = "LingyPipe";
         private static Mutex _mutex;
+
+        private CancellationTokenSource _pipeCts = null!;
+        private Task _pipeTask = null!;
+
         protected override async void OnStartup(StartupEventArgs e)
         {
 #if DEBUG
@@ -28,7 +33,9 @@ namespace Lingy
 
             base.OnStartup(e);
 
-            StartPipeServer();
+            _pipeCts = new CancellationTokenSource();
+            _pipeTask = RunPipeServerAsync(_pipeCts.Token);
+
             ServiceManager.Register(new KeyboardLayoutNormalizerService());
             ServiceManager.Register(new HookService());
             await ServiceManager.StartAllAsync();
@@ -68,57 +75,73 @@ namespace Lingy
             }
             return isNewInstance;
         }
-        private void StartPipeServer()
+
+        private async Task RunPipeServerAsync(CancellationToken token)
         {
-            var thread = new Thread(() =>
+            while (!token.IsCancellationRequested)
             {
-                while (true)
+                try
                 {
-                    try
+                    using var server = new NamedPipeServerStream(
+                        PipeName,
+                        PipeDirection.In,
+                        1,
+                        PipeTransmissionMode.Message,
+                        PipeOptions.Asynchronous
+                    );
+
+                    await server.WaitForConnectionAsync(token);
+                    using var reader = new StreamReader(server);
+                    var command = await reader.ReadLineAsync();
+
+                    if (command == "activate")
                     {
-                        using (var server = new NamedPipeServerStream(PipeName, PipeDirection.In))
-                        {
-                            server.WaitForConnection();
-                            using var reader = new StreamReader(server);
-                            var command = reader.ReadLine();
-                            if (command == "activate")
-                            {
-                                Current.Dispatcher.Invoke(() =>
-                                {
-                                    if (Current.MainWindow != null)
-                                    {
-                                        var wnd = Current.MainWindow;
-                                        if (wnd.WindowState == WindowState.Minimized)
-                                            wnd.WindowState = WindowState.Normal;
-                                        if (!wnd.IsVisible)
-                                            wnd.Show();
-                                        wnd.Activate();
-                                        wnd.Topmost = true;
-                                        wnd.Topmost = false;
-                                    }
-                                    else
-                                    {
-                                        Current.MainWindow = new MainWindow();
-                                        Current.MainWindow.Show();
-                                    }
-                                });
-                            }
-                        }
-                    }
-                    catch
-                    {
-                        Thread.Sleep(200);
+                        await Dispatcher.InvokeAsync(HandleActivate);
                     }
                 }
-            });
-
-            thread.IsBackground = true;
-            thread.Start();
+                catch (OperationCanceledException)
+                {
+                    break;
+                }
+                catch
+                {
+                    await Task.Delay(200, token);
+                }
+            }
         }
+        private void HandleActivate()
+        {
+            if (Current.MainWindow != null)
+            {
+                var wnd = Current.MainWindow;
+                if (wnd.WindowState == WindowState.Minimized)
+                    wnd.WindowState = WindowState.Normal;
+                if (!wnd.IsVisible)
+                    wnd.Show();
+                wnd.Activate();
+                wnd.Topmost = true;
+                wnd.Topmost = false;
+            }
+            else
+            {
+                Current.MainWindow = new MainWindow();
+                Current.MainWindow.Show();
+            }
+        }
+
         protected override async void OnExit(ExitEventArgs e)
         {
+            _pipeCts?.Cancel();
+
+            try
+            {
+                await _pipeTask;
+            }
+            catch { }
+
             await ServiceManager.StopAllAsync();
             AppState.Instance.SaveSettings();
+
             base.OnExit(e);
         }
     }

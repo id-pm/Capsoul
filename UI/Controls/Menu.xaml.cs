@@ -42,7 +42,7 @@ namespace Lingy.UI.Controls
             if (sender is Button btn && btn.Content is MenuButton mb)
             {
                 var page = (Page)Activator.CreateInstance(mb.PageType);
-                ((MainWindow)Application.Current.MainWindow).MainFrame.Navigate(page);
+                ((MainWindow)Application.Current.MainWindow).OpenPage(page);
                 if (_activeButton != null)
                     _activeButton.Tag = null;
                 _activeButton = btn;

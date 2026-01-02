@@ -9,9 +9,17 @@ namespace Lingy
 {
     public class AppState : INotifyPropertyChanged
     {
+        #region INotifyPropChanged
+        public event PropertyChangedEventHandler PropertyChanged;
+        protected void OnPropertyChanged(string name) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+        #endregion
+
+        #region Singleton
         private static readonly Lazy<AppState> _instance = new Lazy<AppState>(() => new AppState());
+        public static AppState Instance => _instance.Value;
+        #endregion
+
         private static Properties.Settings S => Properties.Settings.Default;
-        public static BindDictionary Bindings { get; } = new BindDictionary("bd.json");
         private AppState() 
         {
             if (S.Buttons == null)
@@ -29,23 +37,50 @@ namespace Lingy
             }
             Buttons.CollectionChanged += OnCollectionChanged;
         }
+        public void SaveSettings()
+        {
+            S.Save();
+        }
+        #region Menu
         public bool IsMenuOpened
         {
             get => S.IsMenuOpened;
             set { if (S.IsMenuOpened != value) { S.IsMenuOpened = value; OnPropertyChanged(nameof(IsMenuOpened)); } }
         }
-        public bool AltMode
+
+        private bool _isMenuPinned = true;
+        public bool IsMenuPinned
         {
-            get => S.AltMode;
-            set { if (S.AltMode != value) { S.AltMode = value; S.Save(); OnPropertyChanged(nameof(AltMode)); } }
+            get => _isMenuPinned;
+            set { if (_isMenuPinned != value) { _isMenuPinned = value; OnPropertyChanged(nameof(IsMenuPinned)); } }
+        }
+        public double ZoomMenu
+        {
+            get => S.ZoomMenu;
+            set { if (S.ZoomMenu != value) { S.ZoomMenu = value; OnPropertyChanged(nameof(ZoomMenu)); } }
+        }
+        #endregion
+
+        #region SettingsPage
+        public string Theme
+        {
+            get => S.Theme;
+            set { if (S.Theme != value) { S.Theme = value; OnPropertyChanged(nameof(Theme)); } }
+        }
+        public string Lang
+        {
+            get => S.Lang;
+            set { if (S.Lang != value) { S.Lang = value; OnPropertyChanged(nameof(Lang)); } }
         }
         public bool AutoStart
         {
             get => S.AutoStart;
-            set { if (S.AutoStart != value) 
-                { 
-                    S.AutoStart = value; 
-                    S.Save(); 
+            set
+            {
+                if (S.AutoStart != value)
+                {
+                    S.AutoStart = value;
+                    S.Save();
                     OnPropertyChanged(nameof(AutoStart));
                     string AppName = "Lingy";
                     using RegistryKey key = Registry.CurrentUser.OpenSubKey(
@@ -62,71 +97,13 @@ namespace Lingy
                     {
                         key.DeleteValue(AppName, false);
                     }
-                } 
+                }
             }
         }
-        public bool ToggleLang
-        {
-            get => S.ToggleLang;
-            set { if (S.ToggleLang != value) { S.ToggleLang = value; S.Save(); OnPropertyChanged(nameof(ToggleLang)); } }
-        }
-        private bool _isMenuPinned = true;
-        public bool IsMenuPinned
-        {
-            get => _isMenuPinned;
-            set { if (_isMenuPinned != value) { _isMenuPinned = value; OnPropertyChanged(nameof(IsMenuPinned)); } }
-        }
-        public static AppState Instance => _instance.Value;
-        public double MinButtonSize { get; set; } = 60;
-        public double MinButtonSizeWithBorder { get 
-            {
-                return MinButtonSize + 10;
-            } }
-        public double BaseZoom { get; set; } = 1.2;
-        public double ZoomSnippetPanel
-        {
-            get => S.ZoomSnippetPanel;
-            set { if (S.ZoomSnippetPanel != value) { S.ZoomSnippetPanel = value; OnPropertyChanged(nameof(ZoomSnippetPanel)); } }
-        }
-        public double ZoomTranslit
-        {
-            get => S.ZoomTranslit;
-            set { if (S.ZoomTranslit != value) { S.ZoomTranslit = value; OnPropertyChanged(nameof(ZoomTranslit)); } }
-        }
-        public double ZoomMenu
-        {
-            get => S.ZoomMenu;
-            set { if (S.ZoomMenu != value) { S.ZoomMenu = value; OnPropertyChanged(nameof(ZoomMenu)); } }
-        }
-        public double WidthPanel
-        {
-            get => S.WidthPanel;
-            set { if (S.WidthPanel != value) { S.WidthPanel = value; OnPropertyChanged(nameof(WidthPanel)); } }
-        }
-        public WindowPositionMode SnippetDisplayMode
-        {
-            get => (WindowPositionMode)S.SnippetDisplayMode;
-            set { if(S.SnippetDisplayMode != (ushort)value) {  S.SnippetDisplayMode = (ushort)value; OnPropertyChanged(nameof(SnippetDisplayMode)); } }
-        }
-        public WindowPositionMode TranslitDisplayMode
-        {
-            get => (WindowPositionMode)S.TranslitDisplayMode;
-            set { if(S.TranslitDisplayMode != (ushort)value) {  S.TranslitDisplayMode = (ushort)value; OnPropertyChanged(nameof(TranslitDisplayMode)); } }
-        }
-        public string Theme
-        {
-            get => S.Theme;
-            set { if (S.Theme != value) { S.Theme = value; OnPropertyChanged(nameof(Theme)); } }
-        }
-        public string Lang
-        {
-            get => S.Lang;
-            set { if (S.Lang != value) { S.Lang = value; OnPropertyChanged(nameof(Lang)); } }
-        }
-        public static ObservableCollection<SnippetButton> Buttons { get; set; } = [];
+        #endregion
 
-        public event PropertyChangedEventHandler PropertyChanged;
-        protected void OnPropertyChanged(string name) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+        #region SnippetPanel
+        public static ObservableCollection<SnippetButton> Buttons { get; set; } = [];
         private void OnCollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
         {
             switch (e.Action)
@@ -158,16 +135,53 @@ namespace Lingy
 
                 case NotifyCollectionChangedAction.Reset:
                     S.Buttons.Clear();
-                    foreach (var item in S.Buttons)
-                        S.Buttons.Add(item);
                     break;
             }
             SaveSettings();
         }
-        public void SaveSettings()
+        public double ZoomSnippetPanel
         {
-            S.Save();
+            get => S.ZoomSnippetPanel;
+            set { if (S.ZoomSnippetPanel != value) { S.ZoomSnippetPanel = value; OnPropertyChanged(nameof(ZoomSnippetPanel)); } }
         }
+        public WindowPositionMode SnippetDisplayMode
+        {
+            get => (WindowPositionMode)S.SnippetDisplayMode;
+            set { if (S.SnippetDisplayMode != (ushort)value) { S.SnippetDisplayMode = (ushort)value; OnPropertyChanged(nameof(SnippetDisplayMode)); } }
+        }
+        public double WidthPanel
+        {
+            get => S.WidthPanel;
+            set { if (S.WidthPanel != value) { S.WidthPanel = value; OnPropertyChanged(nameof(WidthPanel)); } }
+        }
+        #endregion
+
+        #region Translit
+        public WindowPositionMode TranslitDisplayMode
+        {
+            get => (WindowPositionMode)S.TranslitDisplayMode;
+            set { if (S.TranslitDisplayMode != (ushort)value) { S.TranslitDisplayMode = (ushort)value; OnPropertyChanged(nameof(TranslitDisplayMode)); } }
+        }
+        public double ZoomTranslit
+        {
+            get => S.ZoomTranslit;
+            set { if (S.ZoomTranslit != value) { S.ZoomTranslit = value; OnPropertyChanged(nameof(ZoomTranslit)); } }
+        }
+        public bool ToggleLang
+        {
+            get => S.ToggleLang;
+            set { if (S.ToggleLang != value) { S.ToggleLang = value; S.Save(); OnPropertyChanged(nameof(ToggleLang)); } }
+        }
+        #endregion
+
+        #region Keyboard
+        public bool AltMode
+        {
+            get => S.AltMode;
+            set { if (S.AltMode != value) { S.AltMode = value; S.Save(); OnPropertyChanged(nameof(AltMode)); } }
+        }
+        public static BindDictionary Bindings { get; } = new BindDictionary("bd.json");
+        #endregion
     }
-    
+
 }

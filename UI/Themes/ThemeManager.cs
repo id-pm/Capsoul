@@ -9,7 +9,6 @@ namespace Lingy
         const string Path = "/UI/Themes/";
         public static void ApplyTheme(string theme)
         {
-            AppState.Instance.Theme = theme;
             string uri = theme switch
             {
                 "Light" => $"{Path}LightTheme.xaml",
@@ -32,6 +31,8 @@ namespace Lingy
                 Application.Current.Resources.MergedDictionaries.Add(dict);
             }
 
+            AppState.Instance.Theme = theme;
+            AppState.Instance.SaveSettings();
         }
     }
 }

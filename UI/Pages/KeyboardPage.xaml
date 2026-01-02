@@ -86,8 +86,7 @@
     </Page.Resources>
 
     <Grid KeyboardNavigation.TabNavigation="None">
-        <TextBlock Style="{DynamicResource NamePage}" Text="{DynamicResource KeyboardPage}"/>
-        
+
         <ScrollViewer VerticalAlignment="Top" HorizontalAlignment="Center" Height="320" Margin="10,70" VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Auto">
             <Grid>
                 <Grid.ColumnDefinitions>
