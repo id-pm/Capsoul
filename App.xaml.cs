@@ -38,6 +38,8 @@ namespace Lingy
 
             ServiceManager.Register(new KeyboardLayoutNormalizerService());
             ServiceManager.Register(new HookService());
+            ServiceManager.Register(new FullscreenMonitorService());
+
             await ServiceManager.StartAllAsync();
 
             Current.MainWindow = new MainWindow();

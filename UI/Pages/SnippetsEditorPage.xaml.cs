@@ -11,7 +11,7 @@ namespace Lingy.UI.Pages
     /// Interaction logic for SnippetsEditorPage.xaml
     /// </summary>
     /// 
-    [MenuPage("SnippetPanelEditor", "SnippetPanel")]
+    [MenuPage("SnippetPanelEditor", "SnippetPanel", nameof(AppState.Instance.SnippetPanelState))]
     public partial class SnippetsEditorPage : Page
     {
         public SnippetsEditorPage()

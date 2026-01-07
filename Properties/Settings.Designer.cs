@@ -177,5 +177,53 @@ namespace Lingy.Properties {
                 this["AutoStart"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool KeyboardBindState {
+            get {
+                return ((bool)(this["KeyboardBindState"]));
+            }
+            set {
+                this["KeyboardBindState"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool GameMode {
+            get {
+                return ((bool)(this["GameMode"]));
+            }
+            set {
+                this["GameMode"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool SnippetPanelState {
+            get {
+                return ((bool)(this["SnippetPanelState"]));
+            }
+            set {
+                this["SnippetPanelState"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool TranslitState {
+            get {
+                return ((bool)(this["TranslitState"]));
+            }
+            set {
+                this["TranslitState"] = value;
+            }
+        }
     }
 }

@@ -10,7 +10,7 @@ namespace Lingy.UI.Pages
     /// <summary>
     /// Interaction logic for LayoutTransliterationPage.xaml
     /// </summary>
-    [MenuPage("Transliteration", "TranslateIcon")]
+    [MenuPage("Transliteration", "TranslateIcon", nameof(AppState.Instance.TranslitState))]
     public partial class LayoutTransliterationPage : Page
     {
         PopupWindow _popup = new(true);

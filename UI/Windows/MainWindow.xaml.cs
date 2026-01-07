@@ -1,8 +1,8 @@
 ﻿using Lingy.Models;
-using System;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
 
 namespace Lingy
 {
@@ -43,6 +43,25 @@ namespace Lingy
             MainFrame.Navigate(page);
             var attr = page.GetType().GetCustomAttribute<MenuPageAttribute>();
             TitlePage.SetResourceReference(TextBlock.TextProperty, attr.Title);
+            if(attr.StateProperty == null)
+            {
+                ServiceStateCheckBox.Visibility = Visibility.Collapsed;
+            }
+            else
+            {
+                ServiceStateCheckBox.Visibility = Visibility.Visible;
+
+                var binding = new Binding
+                {
+                    Source = AppState.Instance,
+                    Path = new PropertyPath(attr.StateProperty),
+                    Mode = BindingMode.TwoWay,
+                    UpdateSourceTrigger = UpdateSourceTrigger.PropertyChanged
+                };
+
+                ServiceStateCheckBox.SetBinding(CheckBox.IsCheckedProperty, binding);
+
+            }
         }
     }
 }

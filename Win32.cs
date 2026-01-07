@@ -45,7 +45,7 @@ namespace Lingy
         public const int GWL_EXSTYLE = -20;
         public const int WS_EX_NOACTIVATE = 0x08000000;
         public const int WS_EX_TOOLWINDOW = 0x00000080;
-        public const uint MONITOR_DEFAULTTONEAREST = 2;
+        public const int MONITOR_DEFAULTTONEAREST = 2;
         public const int MDT_EFFECTIVE_DPI = 0;
         public const byte VK_CONTROL = 0x11;
         public const byte VK_V = 0x56;
@@ -61,6 +61,12 @@ namespace Lingy
         public const int LLKHF_INJECTED = 0x10;      // Event injected
         public const int LLKHF_ALTDOWN = 0x20;      // Logical Alt is down
         public const int LLKHF_UP = 0x80;      // Key-up event
+        public const int GWL_STYLE = -16;
+        public const int WS_CAPTION = 0x00C00000;
+        public const int WS_THICKFRAME = 0x00040000;
+        public const int EVENT_SYSTEM_FOREGROUND = 0x0003;
+        public const int WINEVENT_OUTOFCONTEXT = 0;
+
         public delegate IntPtr LowLevelKeyboardProc(int nCode, IntPtr wParam, IntPtr lParam);
         public static IntPtr SetHook(LowLevelKeyboardProc proc)
         {
@@ -77,6 +83,27 @@ namespace Lingy
             keybd_event((int)Key.CapsLock, 0x45, KEYEVENTF_KEYUP, UIntPtr.Zero);
         }
 
+        public delegate void WinEventDelegate(
+            IntPtr hWinEventHook,
+            int eventType,
+            IntPtr hwnd,
+            int idObject,
+            int idChild,
+            uint dwEventThread,
+            uint dwmsEventTime);
+
+        [DllImport("user32.dll")]
+        public static extern IntPtr SetWinEventHook(
+            int eventMin,
+            int eventMax,
+            IntPtr hmodWinEventProc,
+            WinEventDelegate lpfnWinEventProc,
+            int idProcess,
+            int idThread,
+            int dwFlags);
+
+        [DllImport("user32.dll")]
+        public static extern bool UnhookWinEvent(IntPtr hWinEventHook);
 
         [DllImport("user32.dll")]
         public static extern int ToUnicodeEx(
@@ -93,6 +120,12 @@ namespace Lingy
         [DllImport("user32.dll", CharSet = CharSet.Auto, SetLastError = true)]
         public static extern IntPtr SetWindowsHookEx(int idHook, LowLevelKeyboardProc lpfn,
             IntPtr hMod, uint dwThreadId);
+
+        [DllImport("user32.dll")]
+        public static extern bool GetWindowRect(IntPtr hWnd, out RECT lpRect);
+
+        [DllImport("user32.dll")]
+        public static extern IntPtr MonitorFromWindow(IntPtr hwnd, int flags);
 
         [DllImport("user32.dll", CharSet = CharSet.Auto, SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]

@@ -41,6 +41,15 @@ namespace Lingy
         {
             S.Save();
         }
+        public double MinButtonSize { get; set; } = 60;
+        public double MinButtonSizeWithBorder
+        {
+            get
+            {
+                return MinButtonSize + 10;
+            }
+        }
+        public double BaseZoom { get; set; } = 1.2;
         #region Menu
         public bool IsMenuOpened
         {
@@ -100,6 +109,23 @@ namespace Lingy
                 }
             }
         }
+        private bool _isGameMode;
+        public bool IsGameMode 
+        { 
+            get => _isGameMode;
+            set {
+                if (_isGameMode != value)
+                { 
+                    _isGameMode = value;
+                    OnPropertyChanged(nameof(IsGameMode)); 
+                }
+            }
+        }
+        //public bool IsGameMode
+        //{
+        //    get => S.GameMode;
+        //    set { if (S.GameMode != value) { S.GameMode = value; S.Save(); OnPropertyChanged(nameof(IsGameMode)); } }
+        //}
         #endregion
 
         #region SnippetPanel
@@ -154,6 +180,11 @@ namespace Lingy
             get => S.WidthPanel;
             set { if (S.WidthPanel != value) { S.WidthPanel = value; OnPropertyChanged(nameof(WidthPanel)); } }
         }
+        public bool SnippetPanelState
+        {
+            get => S.SnippetPanelState;
+            set { if (S.SnippetPanelState != value) { S.SnippetPanelState = value; S.Save(); OnPropertyChanged(nameof(SnippetPanelState)); } }
+        }
         #endregion
 
         #region Translit
@@ -172,9 +203,19 @@ namespace Lingy
             get => S.ToggleLang;
             set { if (S.ToggleLang != value) { S.ToggleLang = value; S.Save(); OnPropertyChanged(nameof(ToggleLang)); } }
         }
+        public bool TranslitState
+        {
+            get => S.TranslitState;
+            set { if (S.TranslitState != value) { S.TranslitState = value; S.Save(); OnPropertyChanged(nameof(TranslitState)); } }
+        }
         #endregion
 
         #region Keyboard
+        public bool KeyboardBindState
+        {
+            get => S.KeyboardBindState;
+            set { if (S.KeyboardBindState != value) { S.KeyboardBindState = value; S.Save(); OnPropertyChanged(nameof(KeyboardBindState)); } }
+        }
         public bool AltMode
         {
             get => S.AltMode;

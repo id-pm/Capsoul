@@ -14,9 +14,9 @@
             <Setter Property="Margin" Value="0,20"/>
         </Style>
     </Page.Resources>
-    
-    <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel Margin="50">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="50">
+        <StackPanel>
             <Grid>
                 <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top">
                     <TextBlock Text="{DynamicResource Lang}"/>
