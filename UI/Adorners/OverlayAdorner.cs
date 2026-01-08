@@ -28,7 +28,7 @@ namespace Lingy.UI.Adorners
         private readonly TextBlock _textBlock;
 
         private bool _isActive;
-        private bool _anim = true;
+        private bool _isAnimated = true;
         private Point? _lastPanelPosition;
 
         public event Action NextRequested;
@@ -44,8 +44,8 @@ namespace Lingy.UI.Adorners
 
             _overlayBrush = new SolidColorBrush(Color.FromArgb(200, 0, 0, 0));
 
-            NextRequested += Anim;
-            PrevRequested += Anim;
+            NextRequested += UpdateAnimationState;
+            PrevRequested += UpdateAnimationState;
 
             _root.SizeChanged += (s, e) =>
             {
@@ -59,9 +59,9 @@ namespace Lingy.UI.Adorners
             _visuals.Add(_panel);
         }
 
-        private void Anim()
+        private void UpdateAnimationState()
         {
-            _anim = true;
+            _isAnimated = true;
         }
 
         private void AttachTargetHandlers(FrameworkElement target)
@@ -301,7 +301,7 @@ namespace Lingy.UI.Adorners
             _panel.Arrange(new Rect(newPos, panelSize));
 
             // Анімація
-            if(_anim)
+            if(_isAnimated)
                 AnimatePanelMovement(newPos);
 
             _lastPanelPosition = newPos;
@@ -390,7 +390,7 @@ namespace Lingy.UI.Adorners
 
             transform.BeginAnimation(TranslateTransform.XProperty, animX);
             transform.BeginAnimation(TranslateTransform.YProperty, animY);
-            _anim = false;
+            _isAnimated = false;
         }
         protected override int VisualChildrenCount => _visuals.Count;
         protected override Visual GetVisualChild(int index) => _visuals[index];
