@@ -122,7 +122,7 @@ namespace Lingy.UI.Adorners
             if (_target != null)
                 DetachTargetHandlers(_target);
 
-            _target = step.Target;
+            _target = step.Targets[0];
             _textBlock.Text = step.Text;
 
             if (_target != null)

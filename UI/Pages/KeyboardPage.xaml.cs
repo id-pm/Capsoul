@@ -116,16 +116,8 @@ namespace Lingy.UI.Pages
         {
             return new List<TutorialStep>
             {
-                new() 
-                {
-                    Target = ShowPanelCheckBox,
-                    Text = "nu tipa checkbox"
-                },
-                new()
-                {
-                    Target = MainBindTextBox,
-                    Text = "takaya huynya"
-                }
+                new("nu tipa checkbox", ShowPanelCheckBox),
+                new("takaya huynya", MainBindTextBox)
             };
         }
     }
