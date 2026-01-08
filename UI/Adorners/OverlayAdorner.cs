@@ -28,6 +28,7 @@ namespace Lingy.UI.Adorners
         private readonly TextBlock _textBlock;
 
         private bool _isActive;
+        private bool _anim = true;
         private Point? _lastPanelPosition;
 
         public event Action NextRequested;
@@ -43,6 +44,9 @@ namespace Lingy.UI.Adorners
 
             _overlayBrush = new SolidColorBrush(Color.FromArgb(200, 0, 0, 0));
 
+            NextRequested += Anim;
+            PrevRequested += Anim;
+
             _root.SizeChanged += (s, e) =>
             {
                 InvalidateVisual();
@@ -55,6 +59,10 @@ namespace Lingy.UI.Adorners
             _visuals.Add(_panel);
         }
 
+        private void Anim()
+        {
+            _anim = true;
+        }
 
         private void AttachTargetHandlers(FrameworkElement target)
         {
@@ -179,13 +187,13 @@ namespace Lingy.UI.Adorners
                 Margin = new Thickness(0, 0, 0, 8)
             };
 
-            var prev = new Button { Content = "Prev", Width = 70, Margin = new Thickness(4) };
-            var next = new Button { Content = "Next", Width = 70, Margin = new Thickness(4) };
-            var close = new Button { Content = "Close", Width = 70, Margin = new Thickness(4) };
+            var prev = new Button { Content = "<", Width = 70, Margin = new Thickness(4) };
+            var close = new Button { Content = "X", Width = 70, Margin = new Thickness(4) };
+            var next = new Button { Content = ">", Width = 70, Margin = new Thickness(4) };
             
             prev.Click += (s, e) => PrevRequested?.Invoke();
-            next.Click += (s, e) => NextRequested?.Invoke();
             close.Click += (s, e) => CloseRequested?.Invoke();
+            next.Click += (s, e) => NextRequested?.Invoke();
             
             close.Click += Close_Click;
 
@@ -196,8 +204,8 @@ namespace Lingy.UI.Adorners
             };
 
             buttons.Children.Add(prev);
-            buttons.Children.Add(next);
             buttons.Children.Add(close);
+            buttons.Children.Add(next);
 
             var stack = new StackPanel();
             stack.Children.Add(text);
@@ -293,7 +301,8 @@ namespace Lingy.UI.Adorners
             _panel.Arrange(new Rect(newPos, panelSize));
 
             // Анімація
-            AnimatePanelMovement(newPos);
+            if(_anim)
+                AnimatePanelMovement(newPos);
 
             _lastPanelPosition = newPos;
 
@@ -381,6 +390,7 @@ namespace Lingy.UI.Adorners
 
             transform.BeginAnimation(TranslateTransform.XProperty, animX);
             transform.BeginAnimation(TranslateTransform.YProperty, animY);
+            _anim = false;
         }
         protected override int VisualChildrenCount => _visuals.Count;
         protected override Visual GetVisualChild(int index) => _visuals[index];
