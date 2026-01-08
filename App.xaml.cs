@@ -1,11 +1,12 @@
-﻿using Lingy.Models;
-using System;
+﻿using System;
 using System.IO;
 using System.IO.Pipes;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Documents;
+using Lingy.UI.Adorners;
 
 namespace Lingy
 {
@@ -20,6 +21,8 @@ namespace Lingy
 
         private CancellationTokenSource _pipeCts = null!;
         private Task _pipeTask = null!;
+
+        public static OverlayAdorner _overlay;
 
         protected override async void OnStartup(StartupEventArgs e)
         {

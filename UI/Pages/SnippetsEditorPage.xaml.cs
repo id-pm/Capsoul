@@ -1,5 +1,6 @@
 ﻿using Lingy.Models;
 using Lingy.UI.Controls;
+using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -12,7 +13,7 @@ namespace Lingy.UI.Pages
     /// </summary>
     /// 
     [MenuPage("SnippetPanelEditor", "SnippetPanel", nameof(AppState.Instance.SnippetPanelState))]
-    public partial class SnippetsEditorPage : Page
+    public partial class SnippetsEditorPage : Page, ITutorialProvider
     {
         public SnippetsEditorPage()
         {
@@ -54,6 +55,11 @@ namespace Lingy.UI.Pages
         {
             var dm = AppState.Instance.SnippetDisplayMode;
             DisplayModeComboBox.SelectedItem = DisplayModeComboBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (WindowPositionMode)i.Tag == dm);
+        }
+
+        public IReadOnlyList<TutorialStep> BuildTutorial()
+        {
+            throw new System.NotImplementedException();
         }
     }
 }

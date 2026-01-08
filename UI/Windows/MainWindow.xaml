@@ -7,7 +7,7 @@
         xmlns:ui="clr-namespace:Lingy.UI.Controls" 
         xmlns:m="clr-namespace:Lingy.Models" 
         mc:Ignorable="d" 
-        Title="Lingy" Height="510" Width="800" MinHeight="510" MinWidth="530">
+        Title="Lingy" Height="510" Width="800" MinHeight="510" MinWidth="530" Loaded="Window_Loaded">
     <Window.Resources>
         <Style x:Key="HelpButton" TargetType="Button">
             <Setter Property="Cursor" Value="Hand"/>
@@ -41,7 +41,7 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <TextBlock x:Name="TitlePage" Style="{DynamicResource TitlePage}" Grid.Column="0" VerticalAlignment="Center"/>
-                <Button Style="{StaticResource HelpButton}" Grid.Column="1" VerticalAlignment="Top" Height="23" Margin="5,14,8,0"/>
+                <Button Style="{StaticResource HelpButton}" Grid.Column="1" VerticalAlignment="Top" Height="23" Margin="5,14,8,0" Click="Button_Click" />
                 <CheckBox x:Name="ServiceStateCheckBox" Grid.Column="2" VerticalAlignment="Center" Margin="0,12,0,0" Visibility="Collapsed"/>
             </Grid>
             <Frame x:Name="MainFrame" NavigationUIVisibility="Hidden" Grid.Column="1"/>

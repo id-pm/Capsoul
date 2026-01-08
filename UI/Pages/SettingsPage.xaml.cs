@@ -1,5 +1,6 @@
 ﻿using Lingy.Models;
 using Microsoft.Win32;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Reflection;
 using System.Windows;
@@ -13,7 +14,7 @@ namespace Lingy.UI.Pages
     /// </summary>
 
     [MenuPage("Settings", Panel = 1)]
-    public partial class SettingsPage : Page
+    public partial class SettingsPage : Page, ITutorialProvider
     {
         public SettingsPage()
         {
@@ -26,6 +27,11 @@ namespace Lingy.UI.Pages
             LangComboBox.Items.Add("uk");
             LangComboBox.SelectedIndex = LangComboBox.Items.IndexOf(AppState.Instance.Lang);
             LangComboBox.SelectionChanged += LangComboBox_SelectionChanged;
+        }
+
+        public IReadOnlyList<TutorialStep> BuildTutorial()
+        {
+            throw new System.NotImplementedException();
         }
 
         private void LangComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)

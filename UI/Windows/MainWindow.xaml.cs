@@ -1,8 +1,11 @@
 ﻿using Lingy.Models;
+using Lingy.UI.Adorners;
+using Lingy.UI.Controls;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
+using System.Windows.Documents;
 
 namespace Lingy
 {
@@ -13,13 +16,36 @@ namespace Lingy
     {
         private bool _isOverlayMode = false;
         private const double OverlayThreshold = 700;
+        private TutorialController _tutorial;
         public MainWindow()
         {
             InitializeComponent();
-            MainFrame.Navigate(new UI.Pages.KeyboardPage());
+            //MainFrame.Navigate(new UI.Pages.KeyboardPage());
             SizeChanged += MainWindow_SizeChanged;
         }
+        private void StartTutorial()
+        {
+            _tutorial.Start();
+            //var layer = AdornerLayer.GetAdornerLayer(this.Content as UIElement);
 
+            //var tutorial = new OverlayAdorner(this.Content as FrameworkElement);
+
+            //layer.Add(tutorial);
+
+            //tutorial.Start(new List<TutorialStep>
+            //{
+            //    new TutorialStep
+            //    {
+            //        Target = MenuControl,
+            //        Text = "Це основна кнопка запуску"
+            //    },
+            //    new TutorialStep
+            //    {
+            //        Target = MainGrid,
+            //        Text = "Тут вводяться дані"
+            //    }
+            //});
+        }
         private void MainWindow_SizeChanged(object sender, SizeChangedEventArgs e)
         {
             bool shouldOverlay = e.NewSize.Width < OverlayThreshold;
@@ -43,7 +69,13 @@ namespace Lingy
             MainFrame.Navigate(page);
             var attr = page.GetType().GetCustomAttribute<MenuPageAttribute>();
             TitlePage.SetResourceReference(TextBlock.TextProperty, attr.Title);
-            if(attr.StateProperty == null)
+            if (page is ITutorialProvider provider)
+            {
+                var steps = provider.BuildTutorial();
+                _tutorial.LoadSteps(steps);
+            }
+
+            if (attr.StateProperty == null)
             {
                 ServiceStateCheckBox.Visibility = Visibility.Collapsed;
             }
@@ -62,6 +94,16 @@ namespace Lingy
                 ServiceStateCheckBox.SetBinding(CheckBox.IsCheckedProperty, binding);
 
             }
+        }
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            StartTutorial();
+
+        }
+
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            _tutorial = new TutorialController(Content as FrameworkElement);
         }
     }
 }

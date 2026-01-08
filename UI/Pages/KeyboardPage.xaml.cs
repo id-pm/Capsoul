@@ -1,4 +1,5 @@
 ﻿using Lingy.Models;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -10,7 +11,7 @@ namespace Lingy.UI.Pages
     /// </summary>
     /// 
     [MenuPage("KeyboardPage", "Keyboard", nameof(AppState.Instance.KeyboardBindState))]
-    public partial class KeyboardPage : Page, INotifyPropertyChanged
+    public partial class KeyboardPage : Page, INotifyPropertyChanged, ITutorialProvider
     {
         private double width = 40;
         private KeyTextBinding bind;
@@ -109,6 +110,23 @@ namespace Lingy.UI.Pages
             }
             EditPanel.Tag = false;
             Keyboard.IsClicked = true;
+        }
+
+        public IReadOnlyList<TutorialStep> BuildTutorial()
+        {
+            return new List<TutorialStep>
+            {
+                new() 
+                {
+                    Target = ShowPanelCheckBox,
+                    Text = "nu tipa checkbox"
+                },
+                new()
+                {
+                    Target = MainBindTextBox,
+                    Text = "takaya huynya"
+                }
+            };
         }
     }
 }

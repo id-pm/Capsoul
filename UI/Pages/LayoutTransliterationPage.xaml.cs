@@ -1,4 +1,5 @@
 ﻿using Lingy.Models;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
@@ -11,7 +12,7 @@ namespace Lingy.UI.Pages
     /// Interaction logic for LayoutTransliterationPage.xaml
     /// </summary>
     [MenuPage("Transliteration", "TranslateIcon", nameof(AppState.Instance.TranslitState))]
-    public partial class LayoutTransliterationPage : Page
+    public partial class LayoutTransliterationPage : Page, ITutorialProvider
     {
         PopupWindow _popup = new(true);
         public ObservableCollection<KeyboardLayoutItem> Layouts { get; set; }
@@ -53,6 +54,11 @@ namespace Lingy.UI.Pages
         private void SizeSlider_DragCompleted(object sender, System.Windows.Controls.Primitives.DragCompletedEventArgs e)
         {
             _popup.Hide();
+        }
+
+        public IReadOnlyList<TutorialStep> BuildTutorial()
+        {
+            throw new System.NotImplementedException();
         }
     }
 }
