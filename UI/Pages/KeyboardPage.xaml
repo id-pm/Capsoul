@@ -85,9 +85,18 @@
         </Style>
     </Page.Resources>
 
-    <Grid KeyboardNavigation.TabNavigation="None">
+    <Grid 
+        KeyboardNavigation.TabNavigation="None"
+        KeyboardNavigation.ControlTabNavigation="None"
+        KeyboardNavigation.DirectionalNavigation="None"
+        Focusable="False">
 
-        <ScrollViewer VerticalAlignment="Top" HorizontalAlignment="Center" Height="320" Margin="10,70" VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Auto">
+        <ScrollViewer VerticalAlignment="Top" 
+                      HorizontalAlignment="Center" 
+                      Height="320" 
+                      Margin="10,70" 
+                      VerticalScrollBarVisibility="Disabled" 
+                      HorizontalScrollBarVisibility="Auto">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="auto"/>

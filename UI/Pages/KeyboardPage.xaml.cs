@@ -116,7 +116,7 @@ namespace Lingy.UI.Pages
         {
             return new List<TutorialStep>
             {
-                new("nu tipa checkbox",[ShowPanelCheckBox, MainBindTextBox]),
+                new("nu tipa checkbox ywe oirhfos lkdjflskdjf oihfdsjf; dskoigfre kjrepoi rjegei lkjreghre pojeroirirfj hroiejgforej dogfjrojg roighdo oirhr hoiprfjgru",[ShowPanelCheckBox, MainBindTextBox]),
                 new("takaya huynya", MainBindTextBox)
             };
         }
