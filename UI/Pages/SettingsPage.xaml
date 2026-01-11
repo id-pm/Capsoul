@@ -15,7 +15,7 @@
         </Style>
     </Page.Resources>
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="50">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" MinWidth="300" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="50">
         <StackPanel>
             <Grid>
                 <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top">

@@ -23,6 +23,9 @@ namespace Lingy.UI.Pages
             Layouts = KeyboardLayoutNormalizerService.GetAvailableLayouts();
             DataContext = this;
             _popup.SetText("Lorem ipsum dolor sit amet, consectetur adipiscing elit,\nsed do eiusmod tempor incididunt ut labore et dolore magna aliqua.");
+            var content = _popup.Content as UIElement;
+            _popup.Content = null;
+            Demo.Children.Add(content);
         }
         private void SwitchSelected_Click(object sender, RoutedEventArgs e)
         {
@@ -58,7 +61,8 @@ namespace Lingy.UI.Pages
 
         public IReadOnlyList<TutorialStep> BuildTutorial()
         {
-            throw new System.NotImplementedException();
+            return new List<TutorialStep>();
+            //throw new System.NotImplementedException();
         }
     }
 }

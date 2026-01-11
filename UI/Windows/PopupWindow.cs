@@ -75,6 +75,7 @@ namespace Lingy
 
             Width = w + 5;
             Height = h + 5;
+            UpdateWindowPosition();
         }
     }
 }

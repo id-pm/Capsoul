@@ -6,20 +6,35 @@
              xmlns:local="clr-namespace:Lingy.UI.Controls"
              xmlns:l="clr-namespace:Lingy"
              mc:Ignorable="d">
-    <StackPanel>
-        <TextBlock HorizontalAlignment="Center" FontSize="15" Foreground="{DynamicResource ForegroundBrush}">
+    <Grid x:Name="RootGrid">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock x:Name="TitleTextBlock"
+                   FontSize="15"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   Foreground="{DynamicResource ForegroundBrush}">
             <TextBlock.Text>
                 <MultiBinding StringFormat="{}{0}: {1:F2}">
-                    <Binding Path="Text"
-                             RelativeSource="{RelativeSource AncestorType=UserControl}"/>
+                    <Binding Path="Text" RelativeSource="{RelativeSource AncestorType=UserControl}"/>
                     <Binding ElementName="Slider" Path="Value"/>
                 </MultiBinding>
             </TextBlock.Text>
         </TextBlock>
-        <Slider x:Name="Slider" 
-                Minimum="{Binding MinValue, RelativeSource={RelativeSource AncestorType=UserControl}, Mode=TwoWay}" 
+
+        <Slider x:Name="Slider"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                Margin="10"
+                Minimum="{Binding MinValue, RelativeSource={RelativeSource AncestorType=UserControl}, Mode=TwoWay}"
                 Maximum="{Binding MaxValue, RelativeSource={RelativeSource AncestorType=UserControl}, Mode=TwoWay}"
-                Value="{Binding SliderValue, RelativeSource={RelativeSource AncestorType=UserControl}, Mode=TwoWay}" 
-                Margin="10,0"/>
-    </StackPanel>
+                Value="{Binding SliderValue, RelativeSource={RelativeSource AncestorType=UserControl}, Mode=TwoWay}"/>
+    </Grid>
 </UserControl>

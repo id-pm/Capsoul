@@ -31,7 +31,7 @@ namespace Lingy.UI.Pages
 
         public IReadOnlyList<TutorialStep> BuildTutorial()
         {
-            throw new System.NotImplementedException();
+            return [];
         }
 
         private void LangComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)

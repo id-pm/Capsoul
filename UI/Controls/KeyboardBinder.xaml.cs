@@ -1,4 +1,5 @@
 ﻿using Lingy.Models;
+using Lingy.Models.Keyboard;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
@@ -8,11 +9,14 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using Key = Lingy.Models.Key;
+using KeyModel = Lingy.Models.KeyModel;
 
 namespace Lingy.UI.Controls
 {
     public partial class KeyboardBinder : UserControl, INotifyPropertyChanged
     {
+        public ObservableCollection<KeyboardSection> Sections { get; } = new();
+
         public ObservableCollection<ObservableCollection<KeyModel>> MainKeyboardRows { get; } = [];
         public ObservableCollection<ObservableCollection<KeyModel>> NavigationKeyboardRows { get; } = [];
         public ObservableCollection<ObservableCollection<KeyModel>> NumPadKeyboardRows { get; } = [];
@@ -61,7 +65,9 @@ namespace Lingy.UI.Controls
         public KeyboardBinder()
         {
             InitializeComponent();
+            var d = KeyboardLayoutLoader.Load(@"C:\Users\nekit\OneDrive\Desktop\keyboard.txt");
             DataContext = this;
+            InitKeyboard(d, "Default");
             bool isNumLockOn = Keyboard.IsKeyToggled(System.Windows.Input.Key.NumLock);
             InitMainKeyboard();
             InitNavigationKeyboard();
@@ -75,6 +81,54 @@ namespace Lingy.UI.Controls
                     window.PreviewKeyDown += Window_KeyDown;
                 }
             };
+        }
+        private void InitKeyboard(KeyboardLayout layout, string currentState)
+        {
+            Sections.Clear();
+            foreach (var section in layout.Sections)
+            {
+                Sections.Add(section);
+            }
+            //foreach (var section in layout.Sections)
+            //{
+            //    var keyboardSection = new KeyboardSection
+            //    {
+            //        Id = section.Id
+            //    };
+
+            //    foreach (var row in section.Rows)
+            //    {
+            //        var rowCollection = new ObservableCollection<Models.Keyboard.KeyModel>(
+            //            row.Keys.Select(k =>
+            //            {
+            //                var keyModel = new Models.Keyboard.KeyModel
+            //                {
+            //                    Width = k.Width,
+            //                    IsTall = k.IsTall,
+            //                    IsSystem = k.IsSystem,
+            //                    States = k.States.Any()
+            //                        ? k.States
+            //                        : new List<KeyState>
+            //                        {
+            //                    new KeyState
+            //                    {
+            //                        State = "Default",
+            //                        Label = k.Label,
+            //                        VirtualKey = (int)k.Key
+            //                    }
+            //                        }
+            //                };
+
+            //                keyModel.ApplyState(currentState);
+            //                return keyModel;
+            //            })
+            //        );
+
+            //        keyboardSection.Rows.Add(rowCollection);
+            //    }
+
+            //    Sections.Add(keyboardSection);
+            //}
         }
 
         private void InitMainKeyboard()

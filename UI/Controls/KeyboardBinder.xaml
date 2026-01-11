@@ -107,7 +107,7 @@
             </ItemsControl>
         </DataTemplate>
     </UserControl.Resources>
-    <Grid>
+    <!--<Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto"/>
             <ColumnDefinition Width="15"/>
@@ -150,5 +150,48 @@
               ItemsPanel="{StaticResource KeyboardMainPanel}"
               ItemTemplate="{StaticResource KeyboardRowTemplate}"/>
 
-    </Grid>
+    </Grid>-->
+    <ItemsControl ItemsSource="{Binding Sections}">
+        <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+                <StackPanel Orientation="Horizontal"/>
+            </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+
+        <ItemsControl.ItemTemplate>
+            <DataTemplate>
+                <!-- ОДНА СЕКЦИЯ -->
+                <ItemsControl ItemsSource="{Binding Rows}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Vertical"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <!-- ОДНА СТРОКА -->
+                            <ItemsControl ItemsSource="{Binding Keys}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal"/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button
+                                        Content="{Binding Label}"
+                                        Width="{Binding Width}"
+                                        Style="{StaticResource Keyboard key}"
+                                        Click="Button_Click"/>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </DataTemplate>
+        </ItemsControl.ItemTemplate>
+    </ItemsControl>
 </UserControl>

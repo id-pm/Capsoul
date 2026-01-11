@@ -59,7 +59,7 @@ namespace Lingy.UI.Pages
 
         public IReadOnlyList<TutorialStep> BuildTutorial()
         {
-            throw new System.NotImplementedException();
+            return new List<TutorialStep>();
         }
     }
 }
