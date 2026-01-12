@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Windows;
 
 namespace Lingy.Models.Keyboard
@@ -21,9 +22,31 @@ namespace Lingy.Models.Keyboard
                 Margin = new Thickness(value + 2, 2, 2, 2);
             }
         }
-        public bool IsSystem { get; init; }
-        public bool IsAssigned { get; set; }
-        public bool IsPressed { get; set; }
+        public bool IsPressed
+        {
+            get => _isPressed;
+            set
+            {
+                if (_isPressed != value)
+                {
+                    _isPressed = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+        public bool IsSystem { get; set; }
+        public bool IsAssigned
+        {
+            get => _isAssigned;
+            set
+            {
+                if (_isAssigned != value)
+                {
+                    _isAssigned = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
         public bool IsEmpty => string.IsNullOrEmpty(Id);
         public bool IsTall { get; init; }
 
@@ -38,13 +61,16 @@ namespace Lingy.Models.Keyboard
             {
                 if (_currentState == value) return;
                 _currentState = value;
-                OnPropertyChanged(nameof(CurrentState));
-                OnPropertyChanged(nameof(Label));
-                OnPropertyChanged(nameof(Key));
+                OnPropertyChanged();
+                OnPropertyChanged();
+                OnPropertyChanged();
             }
         }
 
         private List<KeyState> _states;
+        private bool _isPressed;
+        private bool _isAssigned;
+
         public List<KeyState> States
         {
             get => _states;
@@ -69,9 +95,9 @@ namespace Lingy.Models.Keyboard
         }
 
         public event PropertyChangedEventHandler PropertyChanged;
-        private void OnPropertyChanged(string propertyName)
+        private void OnPropertyChanged([CallerMemberName] string name = null)
         {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
         }
     }
 

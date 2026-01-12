@@ -21,8 +21,7 @@ namespace Lingy.UI.Controls
         public bool IsClicked { get; set; } = true;
         protected void OnPropertyChanged([CallerMemberName] string name = null)
             => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
-
-        Key[] _duplicates = { Key.Enter, Key.Home, Key.Up, Key.PageUp, Key.Left, Key.Right, Key.End, Key.Down, Key.PageDown, Key.Insert, Key.Delete };
+        
         public KeyboardLayoutMode LayoutMode
         {
             get => _layoutMode;
@@ -112,20 +111,9 @@ namespace Lingy.UI.Controls
         {
             foreach (var keyConfig in _dictionaryKeys[key])
             {
-                keyConfig.IsPressed = value;
+                if(keyConfig.Key == key)
+                    keyConfig.IsPressed = value;
             }
-        }
-
-        private void BuildDuplicateMap()
-        {
-            //_duplicateMap = _duplicates.ToDictionary(
-            //    k => k,
-            //    k => MainKeyboardRows.SelectMany(r => r)
-            //             .Concat(NavigationKeyboardRows.SelectMany(r => r))
-            //             .Concat(NumPadKeyboardRows.SelectMany(r => r))
-            //             .Where(x => x.Key == k)
-            //             .ToList()
-            //);
         }
 
         private void Button_Click(object sender, RoutedEventArgs e)
