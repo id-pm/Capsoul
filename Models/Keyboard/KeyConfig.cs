@@ -84,7 +84,7 @@ namespace Lingy.Models.Keyboard
             }
         }
 
-
+        public KeyTextBinding Text { get; set; }
         public void ApplyState(KeyboardState state)
         {
             var newState = States.FirstOrDefault(s => s.State == state.ToString());

@@ -8,7 +8,6 @@ using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using static System.Runtime.CompilerServices.RuntimeHelpers;
 using Key = Lingy.Models.Key;
 
 
@@ -93,6 +92,17 @@ namespace Lingy.UI.Controls
                     foreach (var key in list)
                     {
                         key.IsSystem = true;
+                    }
+                }
+            }
+            foreach(KeyTextBinding bind in AppState.Bindings)
+            {
+                if(_dictionaryKeys.TryGetValue((Key)bind.KeyCode, out var list))
+                {
+                    foreach (var key in list)
+                    {
+                        key.IsAssigned = true;
+                        key.Text = bind;
                     }
                 }
             }
