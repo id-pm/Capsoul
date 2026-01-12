@@ -8,6 +8,7 @@ using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using static System.Runtime.CompilerServices.RuntimeHelpers;
 using Key = Lingy.Models.Key;
 
 
@@ -85,12 +86,23 @@ namespace Lingy.UI.Controls
                 Sections.Add(section);
             }
             _dictionaryKeys = layout.KeysByVirtualKey;
+            foreach(var systemKey in AppState.Instance.SystemKeys)
+            {
+                if(_dictionaryKeys.TryGetValue(systemKey, out var list))
+                {
+                    foreach (var key in list)
+                    {
+                        key.IsSystem = true;
+                    }
+                }
+            }
         }
 
         private void Window_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.Key == System.Windows.Input.Key.System || !IsClicked) return;
             Key keyCode = (Key)KeyInterop.VirtualKeyFromKey(e.Key);
+            if (AppState.Instance.SystemKeys.Contains(keyCode)) return;
             if (keyCode == Key.NumLock) IsNumLockOn = Keyboard.IsKeyToggled(System.Windows.Input.Key.NumLock);
             if(_dictionaryKeys.TryGetValue(keyCode, out var list))
                 SelectedKey = list.FirstOrDefault();
@@ -118,7 +130,9 @@ namespace Lingy.UI.Controls
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-            SelectedKey = ((Button)sender).DataContext as KeyConfig;
+            KeyConfig config = ((Button)sender).DataContext as KeyConfig;
+            if(AppState.Instance.SystemKeys.Contains(config.Key)) return;
+            SelectedKey = config;
         }
         
     }

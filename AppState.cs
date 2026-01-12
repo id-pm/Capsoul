@@ -211,6 +211,7 @@ namespace Lingy
         #endregion
 
         #region Keyboard
+        public ReadOnlyCollection<Key> SystemKeys = new([Key.Tab, Key.CapsLock, Key.LShift, Key.Alt, Key.LAlt, Key.RAlt, Key.Space]);
         public bool KeyboardBindState
         {
             get => S.KeyboardBindState;
