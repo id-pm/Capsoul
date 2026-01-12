@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Windows;
@@ -23,6 +22,9 @@ namespace Lingy.Models.Keyboard
             }
         }
         public bool IsSystem { get; init; }
+        public bool IsAssigned { get; set; }
+        public bool IsPressed { get; set; }
+        public bool IsEmpty => string.IsNullOrEmpty(Id);
         public bool IsTall { get; init; }
 
         public string Label => CurrentState?.Label ?? Id;
@@ -56,7 +58,6 @@ namespace Lingy.Models.Keyboard
             }
         }
 
-        public event PropertyChangedEventHandler PropertyChanged;
 
         public void ApplyState(KeyboardState state)
         {
@@ -67,6 +68,7 @@ namespace Lingy.Models.Keyboard
             }
         }
 
+        public event PropertyChangedEventHandler PropertyChanged;
         private void OnPropertyChanged(string propertyName)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));

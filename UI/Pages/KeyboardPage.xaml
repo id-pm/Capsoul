@@ -93,7 +93,6 @@
 
         <ScrollViewer VerticalAlignment="Top" 
                       HorizontalAlignment="Center" 
-                      Height="320" 
                       Margin="10,70" 
                       VerticalScrollBarVisibility="Disabled" 
                       HorizontalScrollBarVisibility="Auto">
@@ -104,6 +103,7 @@
                 <Grid.RowDefinitions>
                     <RowDefinition Height="auto"/>
                     <RowDefinition Height="*"/>
+                    <RowDefinition Height="2"/>
                 </Grid.RowDefinitions>
                 <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Left"  Margin="10">
                     <Ellipse Fill="{DynamicResource BindedButtonColor}"/>
@@ -113,7 +113,7 @@
                     <Ellipse Fill="{DynamicResource SelectedButtonColor}"/>
                     <TextBlock Text="{DynamicResource SelectedButton}"/>
                 </StackPanel>
-                <z:KeyboardBinder x:Name="Keyboard" Grid.Row="1" />
+                <z:KeyboardBinder x:Name="Keyboard" Grid.Row="1"/>
             </Grid>
         </ScrollViewer>
         

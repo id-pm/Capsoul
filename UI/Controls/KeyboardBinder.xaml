@@ -24,9 +24,15 @@
                         </Setter.Value>
                     </Setter>
                 </DataTrigger>
+                <DataTrigger Binding="{Binding IsEmpty}" Value="True">
+                    <Setter Property="Opacity" Value="0"/>
+                    <Setter Property="IsHitTestVisible" Value="False"/>
+                    <Setter Property="Focusable" Value="False"/>
+                    <Setter Property="ToolTip" Value="{x:Null}"/>
+                </DataTrigger>
             </Style.Triggers>
         </Style>
-        
+
         <ItemsPanelTemplate x:Key="KeyboardRowPanel">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"/>
         </ItemsPanelTemplate>
@@ -34,13 +40,13 @@
         <ItemsPanelTemplate x:Key="KeyboardMainPanel">
             <StackPanel Orientation="Vertical" HorizontalAlignment="Left"/>
         </ItemsPanelTemplate>
-        
+
         <DropShadowEffect x:Key="DropShadow"
               BlurRadius="20"
               ShadowDepth="2"
               Color="#000000"
               Opacity="0.35"/>
-        
+
         <Style TargetType="ToolTip">
             <Setter Property="OverridesDefaultStyle" Value="True"/>
             <Setter Property="HasDropShadow" Value="True"/>
@@ -68,7 +74,7 @@
                                                 <DataTrigger 
                                                     Binding="{Binding Source={x:Static root:AppState.Instance}, Path=AltMode}" 
                                                     Value="False">
-                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
                                                 </DataTrigger>
                                                 <Trigger Property="Text" Value="">
                                                     <Setter Property="Height" Value="0"/>
@@ -83,8 +89,6 @@
                 </Setter.Value>
             </Setter>
         </Style>
-
-        
 
         <DataTemplate x:Key="KeyboardRowTemplate">
             <ItemsControl ItemsSource="{Binding}"
@@ -107,60 +111,15 @@
             </ItemsControl>
         </DataTemplate>
     </UserControl.Resources>
-    <!--<Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="Auto"/>
-            <ColumnDefinition Width="15"/>
-            <ColumnDefinition Width="Auto"/>
-            <ColumnDefinition Width="15"/>
-            <ColumnDefinition Width="Auto"/>
-        </Grid.ColumnDefinitions>
-        <ItemsControl ItemsSource="{Binding MainKeyboardRows}" Grid.Column="0" 
-              ItemsPanel="{StaticResource KeyboardMainPanel}"
-              ItemTemplate="{StaticResource KeyboardRowTemplate}"/>
-
-        <ItemsControl ItemsSource="{Binding NavigationKeyboardRows}" Grid.Column="2"
-              ItemsPanel="{StaticResource KeyboardMainPanel}"
-              ItemTemplate="{StaticResource KeyboardRowTemplate}"/>
-        
-        <StackPanel Grid.Column="4" Orientation="Horizontal"  VerticalAlignment="Top" Margin="10">
-            <TextBlock Text="Num Lock">
-                <TextBlock.Style>
-                    <Style TargetType="TextBlock">
-                        <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}"/>
-                        <Setter Property="FontSize" Value="15"/>
-                    </Style>
-                </TextBlock.Style>
-            </TextBlock>
-            <Ellipse  Width="10" Height="10" HorizontalAlignment="Left" Margin="10,6">
-                <Ellipse.Style>
-                    <Style TargetType="Ellipse">
-                        <Setter Property="Fill" Value="{DynamicResource IndicatorOff}"/>
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding IsNumLockOn}" Value="True">
-                                <Setter Property="Fill" Value="{DynamicResource IndicatorOn}"/>
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </Ellipse.Style>
-            </Ellipse>
-        </StackPanel>
-
-        <ItemsControl ItemsSource="{Binding NumPadKeyboardRows}" Grid.Column="4"
-              ItemsPanel="{StaticResource KeyboardMainPanel}"
-              ItemTemplate="{StaticResource KeyboardRowTemplate}"/>
-
-    </Grid>-->
+    
     <ItemsControl ItemsSource="{Binding Sections}">
         <ItemsControl.ItemsPanel>
             <ItemsPanelTemplate>
                 <StackPanel Orientation="Horizontal"/>
             </ItemsPanelTemplate>
         </ItemsControl.ItemsPanel>
-
         <ItemsControl.ItemTemplate>
             <DataTemplate>
-                <!-- ОДНА СЕКЦИЯ -->
                 <ItemsControl ItemsSource="{Binding Rows}">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
@@ -170,7 +129,6 @@
 
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <!-- ОДНА СТРОКА -->
                             <ItemsControl ItemsSource="{Binding Keys}">
                                 <ItemsControl.ItemsPanel>
                                     <ItemsPanelTemplate>
@@ -191,6 +149,11 @@
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
+                <DataTemplate.Resources>
+                    <Style TargetType="ItemsControl">
+                        <Setter Property="Margin" Value="0,0,5,0"/>
+                    </Style>
+                </DataTemplate.Resources>
             </DataTemplate>
         </ItemsControl.ItemTemplate>
     </ItemsControl>
