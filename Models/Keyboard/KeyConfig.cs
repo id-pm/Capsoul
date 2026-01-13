@@ -9,6 +9,7 @@ namespace Lingy.Models.Keyboard
     public sealed class KeyConfig : INotifyPropertyChanged
     {
         public string Id { get; set; }
+        public string Group { get; init; }
         public double Width { get; init; } = 40;
         public Thickness Margin { get; set; } = new Thickness(2);
         public double GapBefore
@@ -61,9 +62,7 @@ namespace Lingy.Models.Keyboard
             {
                 if (_currentState == value) return;
                 _currentState = value;
-                OnPropertyChanged();
-                OnPropertyChanged();
-                OnPropertyChanged();
+                OnPropertyChanged(nameof(Label));
             }
         }
 
@@ -84,10 +83,19 @@ namespace Lingy.Models.Keyboard
             }
         }
 
-        public KeyTextBinding Text { get; set; }
-        public void ApplyState(KeyboardState state)
+        public BindDictionary.TextPair Text
         {
-            var newState = States.FirstOrDefault(s => s.State == state.ToString());
+            get
+            {
+                if (!_isAssigned) return null;
+                AppState.Bindings.TryGetValue((int)this.Key, out BindDictionary.TextPair value);
+                return value;
+            }
+        }
+        public void ApplyState(string state)
+        {
+            IsPressed = false;
+            var newState = States.FirstOrDefault(s => s.State == state);
             if (newState != null)
             {
                 CurrentState = newState;

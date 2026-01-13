@@ -17,6 +17,7 @@ namespace Lingy.UI.Controls
     {
         public ObservableCollection<KeyboardSection> Sections { get; } = [];
         private Dictionary<Key, List<KeyConfig>> _dictionaryKeys = [];
+        private Dictionary<string,List<KeyConfig>> _dictionaryKeysByState = [];
         public event PropertyChangedEventHandler PropertyChanged;
         public bool IsClicked { get; set; } = true;
         protected void OnPropertyChanged([CallerMemberName] string name = null)
@@ -38,6 +39,8 @@ namespace Lingy.UI.Controls
             set
             {
                 _isNumLockOn = value;
+                foreach (var key in _dictionaryKeysByState["NumLock"])
+                    key.ApplyState(_isNumLockOn ? "On" : "Off");
                 OnPropertyChanged(nameof(IsNumLockOn));
             }
         }
@@ -64,10 +67,7 @@ namespace Lingy.UI.Controls
             DataContext = this;
             InitKeyboard(layout, "Default");
             //bool isNumLockOn = Keyboard.IsKeyToggled(System.Windows.Input.Key.NumLock);
-            //InitMainKeyboard();
-            //InitNavigationKeyboard();
-            //BuildDuplicateMap();
-            //IsNumLockOn = Keyboard.IsKeyToggled(System.Windows.Input.Key.NumLock);
+            IsNumLockOn = Keyboard.IsKeyToggled(System.Windows.Input.Key.NumLock);
             Loaded += (s, e) =>
             {
                 Window window = Window.GetWindow(this);
@@ -83,6 +83,19 @@ namespace Lingy.UI.Controls
             foreach (var section in layout.Sections)
             {
                 Sections.Add(section);
+                foreach (var row in section.Rows)
+                    foreach (var key in row.Keys)
+                    {
+                        if (string.IsNullOrEmpty(key.Group)) continue;
+                        if (!_dictionaryKeysByState.TryGetValue(key.Group, out var list))
+                        {
+                            list = [];
+                            _dictionaryKeysByState[key.Group] = list;
+                        }
+
+                        if (!list.Contains(key))
+                            list.Add(key);
+                    }
             }
             _dictionaryKeys = layout.KeysByVirtualKey;
             foreach(var systemKey in AppState.Instance.SystemKeys)
@@ -102,7 +115,6 @@ namespace Lingy.UI.Controls
                     foreach (var key in list)
                     {
                         key.IsAssigned = true;
-                        key.Text = bind;
                     }
                 }
             }
@@ -116,18 +128,6 @@ namespace Lingy.UI.Controls
             if (keyCode == Key.NumLock) IsNumLockOn = Keyboard.IsKeyToggled(System.Windows.Input.Key.NumLock);
             if(_dictionaryKeys.TryGetValue(keyCode, out var list))
                 SelectedKey = list.FirstOrDefault();
-            //if(keys.Count() == 0)
-            //{
-            //    SelectedKey = new KeyModel() { Key = (Key)keyCode, Label = e.Key.ToString() };
-            //}
-            //foreach (var keyModel in keys)
-            //{
-            //    if (keyModel != null && keyModel.IsSystem == false)
-            //    {
-            //        SelectedKey = keyModel;
-            //    }
-
-            //}
         }
         private void FindKeysAndSetPressed(Key key, bool value)
         {

@@ -18,8 +18,8 @@
                         <Setter.Value>
                             <ToolTip>
                                 <StackPanel>
-                                    <TextBlock Text="{Binding Text.Text}"/>
-                                    <TextBlock Text="{Binding Text.AltText}"/>
+                                    <TextBlock Text="{Binding Text.Main}"/>
+                                    <TextBlock Text="{Binding Text.Alt}"/>
                                 </StackPanel>
                             </ToolTip>
                         </Setter.Value>
