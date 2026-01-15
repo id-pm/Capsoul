@@ -22,7 +22,7 @@ namespace Lingy.UI.Pages
         private void Window_PreviewMouseDown(object sender, MouseButtonEventArgs e)
         {
             if (!(e.OriginalSource is TextBox))
-                Keyboard.ClearFocus();
+                System.Windows.Input.Keyboard.ClearFocus();
         }
 
         private void AddButton_Click(object sender, RoutedEventArgs e)

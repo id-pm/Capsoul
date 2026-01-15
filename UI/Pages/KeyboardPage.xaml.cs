@@ -13,7 +13,7 @@ namespace Lingy.UI.Pages
     [MenuPage("KeyboardPage", "Keyboard", nameof(AppState.Instance.KeyboardBindState))]
     public partial class KeyboardPage : Page, INotifyPropertyChanged, ITutorialProvider
     {
-        private double width = 40;
+        private readonly double _width = 40;
         private KeyTextBinding bind;
         private bool _extraFlag;
         public bool ExtraFlag
@@ -40,9 +40,9 @@ namespace Lingy.UI.Pages
             //EditAltText.Click += EditAltText_Click;
             Keyboard.PropertyChanged += Keyboard_PropertyChanged;
             label.IsVisibleChanged += (_, _) =>
-                MyRow.Height = new GridLength(label.IsVisible ? width : 0);
+                MyRow.Height = new GridLength(label.IsVisible ? _width : 0);
             label.MouseDown += SwapBindText;
-            MyRow.Height = new GridLength(label.IsVisible ? width : 0);
+            MyRow.Height = new GridLength(label.IsVisible ? _width : 0);
             
         }
 

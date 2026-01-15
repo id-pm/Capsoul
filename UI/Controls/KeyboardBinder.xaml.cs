@@ -1,5 +1,8 @@
-﻿using Lingy.Models;
+﻿using Lingy.ff;
+using Lingy.Interfaces;
+using Lingy.Models;
 using Lingy.Models.Keyboard;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
@@ -10,28 +13,52 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using Key = Lingy.Models.Key;
 
-
 namespace Lingy.UI.Controls
 {
     public partial class KeyboardBinder : UserControl, INotifyPropertyChanged
     {
+        public KeyboardInitMode Mode
+        {
+            get => (KeyboardInitMode)GetValue(ModeProperty);
+            set => SetValue(ModeProperty, value);
+        }
+        private KeyboardLayout _layout;
+        private static void OnModeChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            if (d is not KeyboardBinder binder)
+                return;
+
+            if (binder._layout == null)
+                return;
+
+            binder.ApplyMode();
+        }
+        private void ApplyMode()
+        {
+            SetState(Mode, _layout);
+        }
+        public static readonly DependencyProperty ModeProperty =
+        DependencyProperty.Register( nameof(Mode), typeof(KeyboardInitMode), typeof(KeyboardBinder),
+            new PropertyMetadata(KeyboardInitMode.Bind, OnModeChanged));
+
+        private readonly Dictionary<KeyboardInitMode, Func<IKeyboardInitState>> _stateFactory = new()
+        {
+            { KeyboardInitMode.Bind, () => new BindKeyboardState() },
+            { KeyboardInitMode.Translit, () => new TranslitKeyboardState() }
+        };
+
+        private IKeyboardInitState _state;
         public ObservableCollection<KeyboardSection> Sections { get; } = [];
-        private Dictionary<Key, List<KeyConfig>> _dictionaryKeys = [];
-        private Dictionary<string,List<KeyConfig>> _dictionaryKeysByState = [];
-        public event PropertyChangedEventHandler PropertyChanged;
+        internal Dictionary<Key, List<KeyConfig>> DictionaryKeys { get; set; } = [];
+        internal Dictionary<string, List<KeyConfig>> DictionaryKeysByState { get; set; } = [];
         public bool IsClicked { get; set; } = true;
+
+        #region INotifyPropertyChanged
+        public event PropertyChangedEventHandler PropertyChanged;
         protected void OnPropertyChanged([CallerMemberName] string name = null)
             => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
-        
-        public KeyboardLayoutMode LayoutMode
-        {
-            get => _layoutMode;
-            set
-            {
-                _layoutMode = value;
-            }
-        }
-        private KeyboardLayoutMode _layoutMode = KeyboardLayoutMode.Compact;
+        #endregion
+
         private bool _isNumLockOn;
         public bool IsNumLockOn
         {
@@ -39,8 +66,11 @@ namespace Lingy.UI.Controls
             set
             {
                 _isNumLockOn = value;
-                foreach (var key in _dictionaryKeysByState["NumLock"])
-                    key.ApplyState(_isNumLockOn ? "On" : "Off");
+                if (DictionaryKeysByState.TryGetValue("NumLock", out List<KeyConfig> numKeys))
+                {
+                    foreach (var key in numKeys)
+                        key.ApplyState(_isNumLockOn ? "On" : "Off");
+                }
                 OnPropertyChanged(nameof(IsNumLockOn));
             }
         }
@@ -63,61 +93,14 @@ namespace Lingy.UI.Controls
         public KeyboardBinder()
         {
             InitializeComponent();
-            var layout = KeyboardLayoutLoader.Load(@"C:\Users\nekit\OneDrive\Desktop\keyboard.txt");
-            DataContext = this;
-            InitKeyboard(layout, "Default");
-            //bool isNumLockOn = Keyboard.IsKeyToggled(System.Windows.Input.Key.NumLock);
-            IsNumLockOn = Keyboard.IsKeyToggled(System.Windows.Input.Key.NumLock);
-            Loaded += (s, e) =>
+            _layout = KeyboardLayoutLoader.Load(@"C:\Users\nekit\OneDrive\Desktop\keyboard.txt");
+            Loaded += (_, _) =>
             {
-                Window window = Window.GetWindow(this);
-                if (window != null)
-                {
-                    window.PreviewKeyDown += Window_KeyDown;
-                }
+                ApplyMode();
             };
-        }
-        private void InitKeyboard(KeyboardLayout layout, string currentState)
-        {
-            Sections.Clear();
-            foreach (var section in layout.Sections)
-            {
-                Sections.Add(section);
-                foreach (var row in section.Rows)
-                    foreach (var key in row.Keys)
-                    {
-                        if (string.IsNullOrEmpty(key.Group)) continue;
-                        if (!_dictionaryKeysByState.TryGetValue(key.Group, out var list))
-                        {
-                            list = [];
-                            _dictionaryKeysByState[key.Group] = list;
-                        }
 
-                        if (!list.Contains(key))
-                            list.Add(key);
-                    }
-            }
-            _dictionaryKeys = layout.KeysByVirtualKey;
-            foreach(var systemKey in AppState.Instance.SystemKeys)
-            {
-                if(_dictionaryKeys.TryGetValue(systemKey, out var list))
-                {
-                    foreach (var key in list)
-                    {
-                        key.IsSystem = true;
-                    }
-                }
-            }
-            foreach(KeyTextBinding bind in AppState.Bindings)
-            {
-                if(_dictionaryKeys.TryGetValue((Key)bind.KeyCode, out var list))
-                {
-                    foreach (var key in list)
-                    {
-                        key.IsAssigned = true;
-                    }
-                }
-            }
+            DataContext = this;
+            IsNumLockOn = Keyboard.IsKeyToggled(System.Windows.Input.Key.NumLock);
         }
 
         private void Window_KeyDown(object sender, KeyEventArgs e)
@@ -126,12 +109,12 @@ namespace Lingy.UI.Controls
             Key keyCode = (Key)KeyInterop.VirtualKeyFromKey(e.Key);
             if (AppState.Instance.SystemKeys.Contains(keyCode)) return;
             if (keyCode == Key.NumLock) IsNumLockOn = Keyboard.IsKeyToggled(System.Windows.Input.Key.NumLock);
-            if(_dictionaryKeys.TryGetValue(keyCode, out var list))
+            if (DictionaryKeys.TryGetValue(keyCode, out var list))
                 SelectedKey = list.FirstOrDefault();
         }
         private void FindKeysAndSetPressed(Key key, bool value)
         {
-            foreach (var keyConfig in _dictionaryKeys[key])
+            foreach (var keyConfig in DictionaryKeys[key])
             {
                 if(keyConfig.Key == key)
                     keyConfig.IsPressed = value;
@@ -140,10 +123,21 @@ namespace Lingy.UI.Controls
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-            KeyConfig config = ((Button)sender).DataContext as KeyConfig;
-            if(AppState.Instance.SystemKeys.Contains(config.Key)) return;
-            SelectedKey = config;
+            if (sender is not Button button)
+                return;
+
+            if (button.DataContext is not KeyConfig config)
+                return;
+
+            _state.OnKeyClicked(this, config);
         }
-        
+        public void SetState(KeyboardInitMode mode, KeyboardLayout layout)
+        {
+            if (!_stateFactory.TryGetValue(mode, out var factory))
+                throw new ArgumentOutOfRangeException(nameof(mode));
+
+            _state = factory();
+            _state.InitKeyboard(this, layout);
+        }
     }
 }

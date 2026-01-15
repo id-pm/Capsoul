@@ -113,7 +113,29 @@
                     <Ellipse Fill="{DynamicResource SelectedButtonColor}"/>
                     <TextBlock Text="{DynamicResource SelectedButton}"/>
                 </StackPanel>
-                <z:KeyboardBinder x:Name="Keyboard" Grid.Row="1"/>
+                <z:KeyboardBinder Mode="Bind" x:Name="Keyboard" Grid.Row="1"/>
+                <!--<StackPanel Grid.Row="1" Orientation="Horizontal"  VerticalAlignment="Top" HorizontalAlignment="Right" Margin="10">
+                    <TextBlock Text="Num Lock">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}"/>
+                                <Setter Property="FontSize" Value="15"/>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <Ellipse  Width="10" Height="10" HorizontalAlignment="Left" Margin="10,6">
+                        <Ellipse.Style>
+                            <Style TargetType="Ellipse">
+                                <Setter Property="Fill" Value="{DynamicResource IndicatorOff}"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsNumLockOn}" Value="True">
+                                        <Setter Property="Fill" Value="{DynamicResource IndicatorOn}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Ellipse.Style>
+                    </Ellipse>
+                </StackPanel>-->
             </Grid>
         </ScrollViewer>
         

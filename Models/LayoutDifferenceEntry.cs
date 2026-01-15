@@ -4,6 +4,5 @@
     {
         public char Symbol { get; set; }
         public uint VkCode { get; set; }
-        public bool Shifted { get; set; }
     }
 }

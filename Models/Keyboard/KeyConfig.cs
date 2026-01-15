@@ -50,8 +50,19 @@ namespace Lingy.Models.Keyboard
         }
         public bool IsEmpty => string.IsNullOrEmpty(Id);
         public bool IsTall { get; init; }
-
-        public string Label => CurrentState?.Label ?? Id;
+        private string _label;
+        public string Label
+        {
+            get => _label??Id;
+            set
+            {
+                if (_label != value)
+                {
+                    _label = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
         public Key Key => (Key)(CurrentState?.VirtualKey ?? 0);
 
         private KeyState _currentState;
@@ -62,7 +73,7 @@ namespace Lingy.Models.Keyboard
             {
                 if (_currentState == value) return;
                 _currentState = value;
-                OnPropertyChanged(nameof(Label));
+                Label = _currentState.Label;
             }
         }
 
