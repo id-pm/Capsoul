@@ -64,7 +64,7 @@ namespace Lingy
                 });
             }
 
-            return diff.OrderBy(d => d.Symbol).ToList();
+            return [.. diff.OrderBy(d => d.Symbol)];
         }
 
         private static bool IsPrintable(char c)
@@ -111,7 +111,7 @@ namespace Lingy
         public static List<(string, string)> DetectLanguageGroups(string input)
         {
             if (string.IsNullOrEmpty(input))
-                return new List<(string, string)>();
+                return [];
 
             var chars = input.ToLowerInvariant();
             var scored = new List<(int index, int score)>();
@@ -146,9 +146,9 @@ namespace Lingy
 
             var dict = new Dictionary<string, List<string>>();
 
-            foreach (var item in scored)
+            foreach (var (index, score) in scored)
             {
-                var currentLayout = _layouts[item.index];
+                var currentLayout = _layouts[index];
                 var bestLayout = _layouts[best.index];
 
                 string translated = TranslatePerLayout(input, bestLayout, currentLayout);
@@ -162,9 +162,9 @@ namespace Lingy
             }
 #pragma warning restore CS8602 // Dereference of a possibly null reference.
 
-            foreach (var item in scored)
+            foreach (var (index, score) in scored)
             {
-                var currentLayout = _layouts[item.index];
+                var currentLayout = _layouts[index];
                 var bestLayout = _layouts[best.index];
                 string translated = TranslatePerLayout(input, bestLayout, currentLayout);
 
@@ -202,7 +202,7 @@ namespace Lingy
         static string GetISOLanguage(IntPtr hkl)
         {
             int langId = hkl.ToInt32() & 0xFFFF;
-            StringBuilder sb = new StringBuilder(10);
+            StringBuilder sb = new(10);
 
             int ret = GetLocaleInfo((uint)langId, LOCALE_SISO639LANGNAME, sb, sb.Capacity);
             if (ret > 0)

@@ -1,8 +1,6 @@
-﻿using Lingy.ff;
-using Lingy.Interfaces;
+﻿using Lingy.Interfaces;
 using Lingy.Models;
 using Lingy.Models.Keyboard;
-using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
@@ -40,12 +38,6 @@ namespace Lingy.UI.Controls
         public static readonly DependencyProperty ModeProperty =
         DependencyProperty.Register( nameof(Mode), typeof(KeyboardInitMode), typeof(KeyboardBinder),
             new PropertyMetadata(KeyboardInitMode.Bind, OnModeChanged));
-
-        private readonly Dictionary<KeyboardInitMode, Func<IKeyboardInitState>> _stateFactory = new()
-        {
-            { KeyboardInitMode.Bind, () => new BindKeyboardState() },
-            { KeyboardInitMode.Translit, () => new TranslitKeyboardState() }
-        };
 
         private IKeyboardInitState _state;
         public ObservableCollection<KeyboardSection> Sections { get; } = [];
@@ -133,10 +125,7 @@ namespace Lingy.UI.Controls
         }
         public void SetState(KeyboardInitMode mode, KeyboardLayout layout)
         {
-            if (!_stateFactory.TryGetValue(mode, out var factory))
-                throw new ArgumentOutOfRangeException(nameof(mode));
-
-            _state = factory();
+            _state = KeyboardInitializer.SetMode(mode)();
             _state.InitKeyboard(this, layout);
         }
     }

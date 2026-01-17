@@ -26,6 +26,7 @@ namespace Lingy.UI.Pages
             var content = _popup.Content as UIElement;
             _popup.Content = null;
             Demo.Children.Add(content);
+            KeyboardLayoutNormalizerService.GetMissingLowerSymbols("ua", "en");
         }
         private void SwitchSelected_Click(object sender, RoutedEventArgs e)
         {

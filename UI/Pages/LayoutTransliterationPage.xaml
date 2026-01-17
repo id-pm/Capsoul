@@ -28,18 +28,9 @@
                 StackOrientation="Horizontal"/>
             <Grid>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="300"/>
+                    <ColumnDefinition Width="auto"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
-                <ScrollViewer Grid.Column="0" Height="{Binding ActualHeight, ElementName=keyboardBinder, Mode=OneWay}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" CanContentScroll="True">
-                    <ListBox x:Name="LayoutsListBox" ItemsSource="{Binding Layouts}">
-                        <ListBox.ItemTemplate>
-                            <DataTemplate>
-                                <CheckBox Content="{Binding Name}" IsChecked="{Binding IsSelected, Mode=TwoWay}" />
-                            </DataTemplate>
-                        </ListBox.ItemTemplate>
-                    </ListBox>
-                </ScrollViewer>
                 <ui:KeyboardBinder x:Name="keyboardBinder" Mode="Translit" Grid.Column="1" HorizontalAlignment="Center"/>
             </Grid>
             <!--<ScrollViewer Height="300" Margin="10,70" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" CanContentScroll="True">
@@ -51,8 +42,6 @@
                     </ListBox.ItemTemplate>
                 </ListBox>
             </ScrollViewer>-->
-
-
         </StackPanel>
         <StackPanel VerticalAlignment="Top" HorizontalAlignment="Right" Margin="10" Orientation="Horizontal">
             <TextBlock Margin="5" Style="{DynamicResource bold}" Text="{DynamicResource Display mode}"/>
