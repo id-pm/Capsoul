@@ -3,14 +3,11 @@ using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Globalization;
 using System.Linq;
-using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
-using System.Windows.Documents;
 using static Lingy.Win32;
 
 namespace Lingy
@@ -350,11 +347,12 @@ namespace Lingy
                 }
 
                 reverseMaps[i] = reverse;
-
+                string ISO = GetISOLanguage(hkl) ?? "??";
+                string name = GetExactKeyboardLayoutName(hkl) ?? ISO;
                 layoutInfos[i] = (
                     new HashSet<char>(reverse.Keys),
-                    GetISOLanguage(hkl) ?? "??",
-                    GetExactKeyboardLayoutName(hkl) ?? layoutInfos[i].ISO
+                    ISO,
+                    name
                 );
             });
 
