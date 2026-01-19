@@ -3,7 +3,9 @@ using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Globalization;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
@@ -26,6 +28,7 @@ namespace Lingy
             if (IsRunning) return;
             await InitAsync();
             IsRunning = true;
+            GetExactKeyboardLayoutName();
         }
 
         public Task StopAsync(CancellationToken token = default)
@@ -43,6 +46,7 @@ namespace Lingy
 
         public static ObservableCollection<LayoutPairs> GetLayoutPairs()
         {
+
             //var missing = GetMissingLowerSymbols("ru", "uk");
             //foreach (var key in missing)
             //{
@@ -81,6 +85,42 @@ namespace Lingy
                 }
             }
             return layoutPairs;
+        }
+        [DllImport("user32.dll")]
+        static extern IntPtr GetForegroundWindow();
+        [DllImport("user32.dll")]
+        static extern uint GetWindowThreadProcessId(IntPtr hwnd, IntPtr lpdwProcessId);
+        [DllImport("user32.dll")]
+        static extern IntPtr GetKeyboardLayout(uint idThread);
+        public static string GetExactKeyboardLayoutName()
+        {
+           
+
+            IntPtr foregroundHWnd = GetForegroundWindow();
+            uint threadId = GetWindowThreadProcessId(foregroundHWnd, IntPtr.Zero);
+            IntPtr activeHkl = GetKeyboardLayout(threadId);
+
+            // Щоб дізнатися назву "Tatar" чи "Enhanced", нам потрібно 
+            // тимчасово перевірити цей HKL у нашому потоці
+            IntPtr oldHkl = ActivateKeyboardLayout(activeHkl, 0);
+
+            StringBuilder nameContainer = new StringBuilder(9);
+            GetKeyboardLayoutName(nameContainer);
+
+            // Повертаємо попередню розкладку нашому потоку
+            ActivateKeyboardLayout(oldHkl, 0);
+
+            string klid = nameContainer.ToString();
+            string hklPath = $@"System\CurrentControlSet\Control\Keyboard Layouts\{klid}";
+            using (RegistryKey key = Registry.LocalMachine.OpenSubKey(hklPath))
+            {
+                if (key != null)
+                {
+                    return key.GetValue("Layout Text")?.ToString() ?? "Unknown";
+                }
+            }
+
+            return $"Unknown";
         }
         private static double ComputeJaccard(HashSet<char> a, HashSet<char> b)
         {

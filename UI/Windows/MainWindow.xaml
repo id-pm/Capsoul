@@ -34,7 +34,7 @@
                 <ColumnDefinition x:Name="MenuColumn" Width="Auto"/>
                 <ColumnDefinition/>
             </Grid.ColumnDefinitions>
-            <Grid Grid.Column="1" VerticalAlignment="Top">
+            <Grid Grid.Column="1" VerticalAlignment="Top" Panel.ZIndex="99">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="35"/>
