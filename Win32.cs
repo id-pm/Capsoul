@@ -66,6 +66,7 @@ namespace Lingy
         public const int WS_THICKFRAME = 0x00040000;
         public const int EVENT_SYSTEM_FOREGROUND = 0x0003;
         public const int WINEVENT_OUTOFCONTEXT = 0;
+        public const uint LOCALE_SISO639LANGNAME = 0x59;
 
         public delegate IntPtr LowLevelKeyboardProc(int nCode, IntPtr wParam, IntPtr lParam);
         public static IntPtr SetHook(LowLevelKeyboardProc proc)
@@ -179,10 +180,12 @@ namespace Lingy
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
         public static extern int GetLocaleInfo(uint Locale, uint LCType, StringBuilder lpLCData, int cchData);
 
-        public const uint LOCALE_SISO639LANGNAME = 0x59;
-
         [DllImport("user32.dll")]
         public static extern int GetKeyboardLayoutList(int nBuff, [Out] IntPtr[] lpList);
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        public static extern bool GetKeyboardLayoutName(StringBuilder pwszKLID);
+
 
         [DllImport("user32.dll", SetLastError = true)]
         public static extern bool UnloadKeyboardLayout(IntPtr hkl);

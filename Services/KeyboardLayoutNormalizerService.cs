@@ -11,6 +11,7 @@ using static Lingy.Win32;
 
 namespace Lingy
 {
+    public record LayoutPairs(string BaseLayoutISO, int BaseLayoutIndex, string СompareLayoutISO, int СompareLayoutIndex);
     internal class KeyboardLayoutNormalizerService : IAppService
     {
         private static Dictionary<KeyInfo, char> _main;
@@ -37,6 +38,63 @@ namespace Lingy
             _layouts = new IntPtr[count];
             GetKeyboardLayoutList(count, _layouts);
             await Task.Run(BuildLayoutMaps);
+        }
+
+        public static ObservableCollection<LayoutPairs> GetLayoutPairs()
+        {
+            //var missing = GetMissingLowerSymbols("ru", "uk");
+            //foreach (var key in missing)
+            //{
+            //    var bind = AppState.Bindings.FirstOrDefault(x => x.KeyCode == key.VkCode);
+            //    if (bind != null)
+            //    {
+            //        if (string.IsNullOrEmpty(bind.Text))
+            //            bind.Text = key.Symbol.ToString();
+            //        else
+            //            bind.AltText = key.Symbol.ToString();
+            //    }
+            //    else
+            //    {
+            //        //AppState.Bindings.Add(new KeyTextBinding((int)key.VkCode, key.Symbol.ToString()));
+            //    }
+            //}
+            ////AppState.SaveBindingsCollection();
+            //return;
+
+            var layoutPairs = new ObservableCollection<LayoutPairs>();
+
+            var keys = _layoutInfo.Keys.ToArray();
+            for (int i = 0; i < keys.Length; i++)
+            {
+                for (int j = i + 1; j < keys.Length; j++)
+                {
+                    var a = _layoutInfo[keys[i]].Letters;
+                    var b = _layoutInfo[keys[j]].Letters;
+                    double similarity = ComputeJaccard(a, b);
+                    if (similarity > 0.7)
+                        layoutPairs.Add(new (
+                            _layoutInfo[keys[i]].ISO, i, 
+                            _layoutInfo[keys[j]].ISO, j)
+                        );
+                }
+            }
+            return layoutPairs;
+        }
+        private static double ComputeJaccard(HashSet<char> a, HashSet<char> b)
+        {
+            if (a == null || b == null)
+                return 0.0;
+
+            if (a.Count == 0 && b.Count == 0)
+                return 1.0;
+
+            int intersectionCount = a.Intersect(b).Count();
+            int unionCount = a.Union(b).Count();
+
+            if (unionCount == 0)
+                return 0.0;
+
+            return (double)intersectionCount / unionCount;
         }
 
         public static List<LayoutDifferenceEntry> GetMissingLowerSymbols(string isoBase, string isoCompare)
@@ -258,7 +316,6 @@ namespace Lingy
 
                 var chars = new HashSet<char>(reverse.Keys);
                 string iso = GetISOLanguage(hkl) ?? "??";
-
                 lock (_layoutInfo!)
                     _layoutInfo[hkl] = (chars, iso);
             });

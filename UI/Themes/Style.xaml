@@ -114,12 +114,10 @@
                             <Setter TargetName="LeftIndicator" Property="Background" Value="Transparent"/>
                         </Trigger>
 
-                        <!-- Keyboard focus -->
                         <Trigger Property="IsKeyboardFocused" Value="True">
 
                         </Trigger>
-
-                        <!-- Збільшуємо товщину лівого бордеру для вибраного -->
+                        
                         <Trigger Property="IsSelected" Value="True">
                             <Setter TargetName="LeftIndicator" Property="Width" Value="4"/>
                         </Trigger>
@@ -383,6 +381,14 @@
                                 <RemoveStoryboard BeginStoryboardName="BeginStoryboardCheckedFalse"/>
                             </Trigger.EnterActions>
                         </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsChecked" Value="True"/>
+                                <Condition Property="Tag" Value="Gray"/>
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="ForegroundPanel" Property="Background" Value="Gray"/>
+                        </MultiTrigger>
+                       
                         <Trigger Property="IsChecked" Value="False">
                             <Setter TargetName="ForegroundPanel" Property="Background" Value="Gray"/>
                             <Trigger.EnterActions>

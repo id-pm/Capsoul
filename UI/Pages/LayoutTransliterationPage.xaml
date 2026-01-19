@@ -13,7 +13,7 @@
         <Style TargetType="TextBlock"  BasedOn="{StaticResource basic}"/>
     </Page.Resources>
     <Grid>
-        <StackPanel VerticalAlignment="Center" Margin="40">
+        <StackPanel VerticalAlignment="Center" Margin="10,40,10,10">
             <Grid x:Name="Demo" VerticalAlignment="Top"  MinHeight="150"/>
             <CheckBox IsChecked="{Binding ToggleLang, Source={x:Static root:AppState.Instance}, Mode=TwoWay}">
                 <TextBlock Text="{DynamicResource Change the language during transliteration}"/>
@@ -22,16 +22,33 @@
                 MinValue=".5" MaxValue="5" 
                 SliderValue="{Binding ZoomTranslit, Source={x:Static root:AppState.Instance}, Mode=TwoWay}"
                 Text="{DynamicResource Size}"
-                Width="300"
-                DragStarted="SizeSlider_DragStarted"
-                DragCompleted="SizeSlider_DragCompleted"
+                Width="300" 
                 StackOrientation="Horizontal"/>
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="auto"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
-                <ui:KeyboardBinder x:Name="keyboardBinder" Mode="Translit" Grid.Column="1" HorizontalAlignment="Center"/>
+                <ScrollViewer Grid.Column="0" Height="{Binding ActualHeight, ElementName=keyboardBinder, Mode=OneWay}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" CanContentScroll="True">
+                    <ListBox x:Name="LayoutsListBox" ItemsSource="{Binding Layouts}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock>
+                                    <TextBlock.Text>
+                                        <MultiBinding StringFormat="{}{0} + {1}">
+                                            <Binding Path="BaseLayoutISO"/>
+                                            <Binding Path="СompareLayoutISO"/>
+                                        </MultiBinding>
+                                    </TextBlock.Text>
+                                </TextBlock>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </ScrollViewer>
+                <StackPanel Orientation="Vertical" Grid.Column="1">
+                    <CheckBox HorizontalAlignment="Center" Tag="Gray"/>
+                    <ui:KeyboardBinder x:Name="keyboardBinder" Mode="Translit"  HorizontalAlignment="Center"/>
+                </StackPanel>
             </Grid>
             <!--<ScrollViewer Height="300" Margin="10,70" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" CanContentScroll="True">
                 <ListBox x:Name="LayoutsListBox" ItemsSource="{Binding Layouts}">
