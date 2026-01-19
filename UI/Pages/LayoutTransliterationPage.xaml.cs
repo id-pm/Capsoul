@@ -1,6 +1,9 @@
-﻿using Lingy.Models;
+﻿using Lingy.ff;
+using Lingy.Models;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -13,8 +16,54 @@ namespace Lingy.UI.Pages
     /// Interaction logic for LayoutTransliterationPage.xaml
     /// </summary>
     [MenuPage("Transliteration", "TranslateIcon", nameof(AppState.Instance.TranslitState))]
-    public partial class LayoutTransliterationPage : Page, ITutorialProvider
+    public partial class LayoutTransliterationPage : Page, ITutorialProvider, INotifyPropertyChanged
     {
+        #region INotifyPropertyChanged
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        protected void OnPropertyChanged(string propertyName)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
+        #endregion
+
+        private LayoutPairs _selectedLayout;
+        public LayoutPairs SelectedLayout
+        {
+            get => _selectedLayout;
+            set
+            {
+                if (_selectedLayout != value)
+                {
+                    _selectedLayout = value;
+                    OnPropertyChanged(nameof(SelectedLayout));
+                    OnLayoutSelected();
+                }
+            }
+        }
+
+        private void OnLayoutSelected()
+        {
+            int mainLayout = SelectedLayout.BaseLayoutIndex;
+            int compareLayout = SelectedLayout.СompareLayoutIndex;
+            bool needSwap = CheckBoxToggle.IsChecked ?? false;
+            if (needSwap)
+            {
+                (compareLayout, mainLayout) = (mainLayout, compareLayout);
+            }
+            var keys = GetMissingLowerSymbols(mainLayout, compareLayout);
+            foreach (var section in keyboardBinder.Sections)
+                foreach (var row in section.Rows)
+                    foreach (var key in row.Keys)
+                    {
+                        if (keys.Any(x => x.VkCode == (uint)key.Key))
+                        {
+                           key.Label = keys.FirstOrDefault(x => x.VkCode == (uint)key.Key).Symbol.ToString();
+                        }
+                        else if (key.Key == Models.Key.CapsLock) continue;
+                        else key.Label = "";
+                    }
+        }
 
         public ObservableCollection<LayoutPairs> Layouts { get; set; } = [];
         public LayoutTransliterationPage()
@@ -28,10 +77,6 @@ namespace Lingy.UI.Pages
             var content = _popup.Content as UIElement;
             _popup.Content = null;
             Demo.Children.Add(content);
-        }
-        private void SwitchSelected_Click(object sender, RoutedEventArgs e)
-        {
-
         }
         private void DisplayModeComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
@@ -48,6 +93,11 @@ namespace Lingy.UI.Pages
         {
             return new List<TutorialStep>();
             //throw new System.NotImplementedException();
+        }
+
+        private void CheckBoxToggleCheck(object sender, RoutedEventArgs e)
+        {
+            OnLayoutSelected();
         }
     }
 }

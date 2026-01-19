@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Windows.Documents;
 using static Lingy.Win32;
 
 namespace Lingy
@@ -62,7 +63,6 @@ namespace Lingy
             //return;
 
             var layoutPairs = new ObservableCollection<LayoutPairs>();
-
             var keys = _layoutInfo.Keys.ToArray();
             for (int i = 0; i < keys.Length; i++)
             {
@@ -72,10 +72,12 @@ namespace Lingy
                     var b = _layoutInfo[keys[j]].Letters;
                     double similarity = ComputeJaccard(a, b);
                     if (similarity > 0.7)
-                        layoutPairs.Add(new (
-                            _layoutInfo[keys[i]].ISO, i, 
-                            _layoutInfo[keys[j]].ISO, j)
+                    {
+                        layoutPairs.Add(new(
+                            _layoutInfo[keys[i]].ISO.ToUpper(), i,
+                            _layoutInfo[keys[j]].ISO.ToUpper(), j)
                         );
+                    }
                 }
             }
             return layoutPairs;
@@ -97,22 +99,22 @@ namespace Lingy
             return (double)intersectionCount / unionCount;
         }
 
-        public static List<LayoutDifferenceEntry> GetMissingLowerSymbols(string isoBase, string isoCompare)
+        public static List<LayoutDifferenceEntry> GetMissingLowerSymbols(int mainLayoutIndex, int compareLayoutIndex)
         {
-            var baseLayout = _layouts.First(l => _layoutInfo[l].ISO == isoBase);
-            var compareLayout = _layouts.First(l => _layoutInfo[l].ISO == isoCompare);
+            var baseLayout = _layouts[mainLayoutIndex];
+            var compareLayout = _layouts[compareLayoutIndex];
 
             var baseReverse = _reversePerLayout[baseLayout];
             var compareReverse = _reversePerLayout[compareLayout];
 
             var diff = new List<LayoutDifferenceEntry>();
 
-            foreach (var kvp in baseReverse)
+            foreach (var kvp in compareReverse)
             {
                 char c = kvp.Key;
                 KeyInfo info = kvp.Value;
 
-                if (compareReverse.ContainsKey(c) || !IsPrintable(c) || info.Shift)
+                if (baseReverse.ContainsKey(c) || !IsPrintable(c) || info.Shift)
                     continue;
 
                 diff.Add(new LayoutDifferenceEntry
@@ -278,12 +280,17 @@ namespace Lingy
             if (_layouts == null || _layouts.Length == 0)
                 return;
 
-            Parallel.ForEach(_layouts, hkl =>
+            var reverseMaps = new Dictionary<char, KeyInfo>[_layouts.Length];
+            var layoutInfos = new (HashSet<char> Letters, string ISO)[_layouts.Length];
+
+            Parallel.For(0, _layouts.Length, i =>
             {
+                var hkl = _layouts[i];
                 var reverse = new Dictionary<char, KeyInfo>(capacity: 512);
 
                 byte[] keyStateNormal = new byte[256];
                 byte[] keyStateShift = new byte[256];
+
                 GetKeyboardState(keyStateNormal);
                 Array.Copy(keyStateNormal, keyStateShift, 256);
                 keyStateShift[0x10] = 0x80; // VK_SHIFT
@@ -292,34 +299,41 @@ namespace Lingy
                 {
                     if (TryGetChar(vk, keyStateNormal, hkl, out char normalChar))
                     {
-                        var keyInfo = new KeyInfo(hkl, vk, false);
-                        lock (_main!)
-                            _main[keyInfo] = normalChar;
-
-                        if (!reverse.ContainsKey(normalChar))
-                            reverse[normalChar] = keyInfo;
+                        reverse.TryAdd(
+                            normalChar,
+                            new KeyInfo(hkl, vk, false)
+                        );
                     }
 
                     if (TryGetChar(vk, keyStateShift, hkl, out char shiftChar))
                     {
-                        var keyInfo = new KeyInfo(hkl, vk, true);
-                        lock (_main!)
-                            _main[keyInfo] = shiftChar;
-
-                        if (!reverse.ContainsKey(shiftChar))
-                            reverse[shiftChar] = keyInfo;
+                        reverse.TryAdd(
+                            shiftChar,
+                            new KeyInfo(hkl, vk, true)
+                        );
                     }
                 }
 
-                lock (_reversePerLayout!)
-                    _reversePerLayout[hkl] = reverse;
-
-                var chars = new HashSet<char>(reverse.Keys);
-                string iso = GetISOLanguage(hkl) ?? "??";
-                lock (_layoutInfo!)
-                    _layoutInfo[hkl] = (chars, iso);
+                reverseMaps[i] = reverse;
+                layoutInfos[i] = (
+                    new HashSet<char>(reverse.Keys),
+                    GetISOLanguage(hkl) ?? "??"
+                );
             });
+
+            for (int i = 0; i < _layouts.Length; i++)
+            {
+                var hkl = _layouts[i];
+                var reverse = reverseMaps[i];
+
+                foreach (var pair in reverse)
+                    _main[pair.Value] = pair.Key;
+
+                _reversePerLayout[hkl] = reverse;
+                _layoutInfo[hkl] = layoutInfos[i];
+            }
         }
+
         private static bool TryGetChar(uint vk, byte[] keyState, IntPtr hkl, out char ch)
         {
             ch = '\0';

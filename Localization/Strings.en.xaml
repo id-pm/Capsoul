@@ -27,6 +27,13 @@
     <sys:String x:Key="BindedButton">Button with a bind</sys:String>
     <sys:String x:Key="SystemButton">System button</sys:String>
     <sys:String x:Key="SelectedButton">Selected button</sys:String>
+
+
+    <sys:String x:Key="You have similar keyboard layouts">
+        You have similar keyboard layouts. Select from the list which ones you want to merge
+    </sys:String>
     
-    
+    <sys:String x:Key="AddCharacters">
+        Add "{1}" chars to "{0}" layout
+    </sys:String>
 </ResourceDictionary>

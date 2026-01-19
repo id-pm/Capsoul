@@ -2,7 +2,6 @@
 using Lingy.Models;
 using Lingy.Models.Keyboard;
 using Lingy.UI.Controls;
-using System;
 using System.Linq;
 using Key = Lingy.Models.Key;
 
@@ -11,7 +10,6 @@ namespace Lingy.ff
     internal class TranslitKeyboardState : IKeyboardInitState
     {
         public KeyboardInitMode Mode => KeyboardInitMode.Translit;
-
         public void InitKeyboard(KeyboardBinder binder, KeyboardLayout layout)
         {
             binder.Sections.Clear();

@@ -26,39 +26,91 @@
                 StackOrientation="Horizontal"/>
             <Grid>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition x:Name="LeftCol" Width="auto" MaxWidth="250"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
-                <ScrollViewer Grid.Column="0" Height="{Binding ActualHeight, ElementName=keyboardBinder, Mode=OneWay}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" CanContentScroll="True">
-                    <ListBox x:Name="LayoutsListBox" ItemsSource="{Binding Layouts}">
-                        <ListBox.ItemTemplate>
-                            <DataTemplate>
-                                <TextBlock>
-                                    <TextBlock.Text>
-                                        <MultiBinding StringFormat="{}{0} + {1}">
-                                            <Binding Path="BaseLayoutISO"/>
-                                            <Binding Path="СompareLayoutISO"/>
-                                        </MultiBinding>
-                                    </TextBlock.Text>
-                                </TextBlock>
-                            </DataTemplate>
-                        </ListBox.ItemTemplate>
-                    </ListBox>
-                </ScrollViewer>
+                <StackPanel Orientation="Vertical" Grid.Column="0" MaxWidth = "{Binding ElementName=LeftCol, Path=MaxWidth}">
+                    <TextBlock TextWrapping="Wrap" Text="{DynamicResource You have similar keyboard layouts}" Margin="0,20"/>
+                    <ScrollViewer 
+                                VerticalScrollBarVisibility="Auto" 
+                                HorizontalScrollBarVisibility="Disabled" 
+                                CanContentScroll="True"
+                                >
+                        <ListBox x:Name="LayoutsListBox" 
+                            ItemsSource="{Binding Layouts}" 
+                            SelectedItem="{Binding SelectedLayout}" 
+                            HorizontalContentAlignment="Right"
+                            HorizontalAlignment="Center"
+                            FontSize="20"
+                            MaxHeight="200">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock>
+                                        <TextBlock.Text>
+                                            <MultiBinding StringFormat="{}{0} + {1} ⇒">
+                                                <Binding Path="BaseLayoutISO"/>
+                                                <Binding Path="СompareLayoutISO"/>
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </ScrollViewer>
+                </StackPanel>
                 <StackPanel Orientation="Vertical" Grid.Column="1">
-                    <CheckBox HorizontalAlignment="Center" Tag="Gray"/>
+                    <StackPanel.Style>
+                        <Style TargetType="StackPanel">
+                            <Setter Property="Visibility" Value="Visible"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding SelectedLayout}" Value="{x:Null}">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </StackPanel.Style>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10">
+                        <TextBlock>
+                            <TextBlock.Text>
+                                <MultiBinding StringFormat="{StaticResource AddCharacters}">
+                                    <Binding Path="SelectedLayout.BaseLayoutISO"/>
+                                    <Binding Path="SelectedLayout.СompareLayoutISO"/>
+                                </MultiBinding>
+                            </TextBlock.Text>
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock" BasedOn="{StaticResource basic}">
+                                    <Setter Property="Opacity" Value="1"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsChecked, ElementName=CheckBoxToggle}" Value="True">
+                                            <Setter Property="Opacity" Value="0.5"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <CheckBox x:Name="CheckBoxToggle" Tag="Gray" Margin="10, 0" Unchecked="CheckBoxToggleCheck" Checked="CheckBoxToggleCheck"/>
+                        <TextBlock>
+                            <TextBlock.Text>
+                                <MultiBinding StringFormat="{StaticResource AddCharacters}">
+                                    <Binding Path="SelectedLayout.СompareLayoutISO"/>
+                                    <Binding Path="SelectedLayout.BaseLayoutISO"/>
+                                </MultiBinding>
+                            </TextBlock.Text>
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock" BasedOn="{StaticResource basic}">
+                                    <Setter Property="Opacity" Value="0.5"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsChecked, ElementName=CheckBoxToggle}" Value="True">
+                                            <Setter Property="Opacity" Value="1"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </StackPanel>
                     <ui:KeyboardBinder x:Name="keyboardBinder" Mode="Translit"  HorizontalAlignment="Center"/>
                 </StackPanel>
             </Grid>
-            <!--<ScrollViewer Height="300" Margin="10,70" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" CanContentScroll="True">
-                <ListBox x:Name="LayoutsListBox" ItemsSource="{Binding Layouts}">
-                    <ListBox.ItemTemplate>
-                        <DataTemplate>
-                            <CheckBox Content="{Binding Name}" IsChecked="{Binding IsSelected, Mode=TwoWay}" />
-                        </DataTemplate>
-                    </ListBox.ItemTemplate>
-                </ListBox>
-            </ScrollViewer>-->
         </StackPanel>
         <StackPanel VerticalAlignment="Top" HorizontalAlignment="Right" Margin="10" Orientation="Horizontal">
             <TextBlock Margin="5" Style="{DynamicResource bold}" Text="{DynamicResource Display mode}"/>
