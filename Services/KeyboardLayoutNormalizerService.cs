@@ -7,6 +7,7 @@ using System.Globalization;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Documents;
@@ -19,7 +20,7 @@ namespace Lingy
     {
         private static Dictionary<KeyInfo, char> _main;
         private static Dictionary<IntPtr, Dictionary<char, KeyInfo>> _reversePerLayout;
-        private static Dictionary<IntPtr, (HashSet<char> Letters, string ISO)> _layoutInfo;
+        private static Dictionary<IntPtr, (HashSet<char> Letters, string ISO, string Name)> _layoutInfo;
         private static IntPtr[] _layouts;
         public record LayoutDetectionResult(string IsoCodes, string TranslatedText, int Score);
         public bool IsRunning { get; private set; }
@@ -28,7 +29,6 @@ namespace Lingy
             if (IsRunning) return;
             await InitAsync();
             IsRunning = true;
-            GetExactKeyboardLayoutName();
         }
 
         public Task StopAsync(CancellationToken token = default)
@@ -41,6 +41,21 @@ namespace Lingy
             int count = GetKeyboardLayoutList(0, null!);
             _layouts = new IntPtr[count];
             GetKeyboardLayoutList(count, _layouts);
+
+            //foreach (IntPtr layout in _layouts)
+            //{
+            //    var sb = new StringBuilder(9);
+            //    GetKeyboardLayoutName(sb);
+
+            //    string klid = sb.ToString();
+
+            //    string path = $@"SYSTEM\CurrentControlSet\Control\Keyboard Layouts\{klid}";
+
+            //    using var key = Registry.LocalMachine.OpenSubKey(path);
+            //    string name = key.GetValue("Layout Text") as string;
+
+            //}
+
             await Task.Run(BuildLayoutMaps);
         }
 
@@ -78,49 +93,29 @@ namespace Lingy
                     if (similarity > 0.7)
                     {
                         layoutPairs.Add(new(
-                            _layoutInfo[keys[i]].ISO.ToUpper(), i,
-                            _layoutInfo[keys[j]].ISO.ToUpper(), j)
+                            _layoutInfo[keys[i]].Name, i,
+                            _layoutInfo[keys[j]].Name, j)
                         );
                     }
                 }
             }
             return layoutPairs;
         }
-        [DllImport("user32.dll")]
-        static extern IntPtr GetForegroundWindow();
-        [DllImport("user32.dll")]
-        static extern uint GetWindowThreadProcessId(IntPtr hwnd, IntPtr lpdwProcessId);
-        [DllImport("user32.dll")]
-        static extern IntPtr GetKeyboardLayout(uint idThread);
-        public static string GetExactKeyboardLayoutName()
+
+        public static string? GetExactKeyboardLayoutName(IntPtr hkl)
         {
-           
-
-            IntPtr foregroundHWnd = GetForegroundWindow();
-            uint threadId = GetWindowThreadProcessId(foregroundHWnd, IntPtr.Zero);
-            IntPtr activeHkl = GetKeyboardLayout(threadId);
-
-            // Щоб дізнатися назву "Tatar" чи "Enhanced", нам потрібно 
-            // тимчасово перевірити цей HKL у нашому потоці
-            IntPtr oldHkl = ActivateKeyboardLayout(activeHkl, 0);
-
-            StringBuilder nameContainer = new StringBuilder(9);
+            ActivateKeyboardLayout(hkl, 0);
+            StringBuilder nameContainer = new(9);
             GetKeyboardLayoutName(nameContainer);
-
-            // Повертаємо попередню розкладку нашому потоку
-            ActivateKeyboardLayout(oldHkl, 0);
-
             string klid = nameContainer.ToString();
             string hklPath = $@"System\CurrentControlSet\Control\Keyboard Layouts\{klid}";
-            using (RegistryKey key = Registry.LocalMachine.OpenSubKey(hklPath))
+            using var key = Registry.LocalMachine.OpenSubKey(hklPath);
+            string name = key.GetValue("Layout Text") as string;
+            if (!string.IsNullOrEmpty(name))
             {
-                if (key != null)
-                {
-                    return key.GetValue("Layout Text")?.ToString() ?? "Unknown";
-                }
+                return Regex.Replace(name, @"\s*\(.*?\)", "").Trim();
             }
-
-            return $"Unknown";
+            return null; 
         }
         private static double ComputeJaccard(HashSet<char> a, HashSet<char> b)
         {
@@ -315,13 +310,13 @@ namespace Lingy
         {
             _main = new Dictionary<KeyInfo, char>(capacity: 4096);
             _reversePerLayout = new Dictionary<IntPtr, Dictionary<char, KeyInfo>>();
-            _layoutInfo = new Dictionary<IntPtr, (HashSet<char> Letters, string ISO)>();
+            _layoutInfo = [];
 
             if (_layouts == null || _layouts.Length == 0)
                 return;
 
             var reverseMaps = new Dictionary<char, KeyInfo>[_layouts.Length];
-            var layoutInfos = new (HashSet<char> Letters, string ISO)[_layouts.Length];
+            var layoutInfos = new (HashSet<char> Letters, string ISO, string Name)[_layouts.Length];
 
             Parallel.For(0, _layouts.Length, i =>
             {
@@ -355,9 +350,11 @@ namespace Lingy
                 }
 
                 reverseMaps[i] = reverse;
+
                 layoutInfos[i] = (
                     new HashSet<char>(reverse.Keys),
-                    GetISOLanguage(hkl) ?? "??"
+                    GetISOLanguage(hkl) ?? "??",
+                    GetExactKeyboardLayoutName(hkl) ?? layoutInfos[i].ISO
                 );
             });
 

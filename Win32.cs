@@ -186,7 +186,6 @@ namespace Lingy
         [DllImport("user32.dll", CharSet = CharSet.Unicode)]
         public static extern bool GetKeyboardLayoutName(StringBuilder pwszKLID);
 
-
         [DllImport("user32.dll", SetLastError = true)]
         public static extern bool UnloadKeyboardLayout(IntPtr hkl);
 

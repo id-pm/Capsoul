@@ -28,9 +28,11 @@
                 <TextBlock TextWrapping="Wrap" Text="{DynamicResource You have similar keyboard layouts}" Margin="0,20"/>
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition x:Name="LeftCol" Width="auto" MaxWidth="250"/>
+                        <ColumnDefinition x:Name="LeftCol" Width="auto"/>
                         <ColumnDefinition Width="10"/>
                         <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="auto"/>
                     </Grid.ColumnDefinitions>
                     <StackPanel Orientation="Vertical" Grid.Column="0" MaxWidth = "{Binding ElementName=LeftCol, Path=MaxWidth}" VerticalAlignment="Center">
                         <ScrollViewer 
@@ -111,6 +113,11 @@
                             </TextBlock>
                         </StackPanel>
                         <ui:KeyboardBinder x:Name="keyboardBinder" Mode="Translit"  HorizontalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Vertical" Grid.Column="4" VerticalAlignment="Center">
+                        <CheckBox IsChecked="{Binding ToggleLang, Source={x:Static root:AppState.Instance}, Mode=TwoWay}">
+                            <TextBlock Text="{DynamicResource Change the language during transliteration}"/>
+                        </CheckBox>
                     </StackPanel>
                 </Grid>
             </StackPanel>

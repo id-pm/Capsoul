@@ -34,6 +34,6 @@
     </sys:String>
     
     <sys:String x:Key="AddCharacters">
-        Add "{1}" chars to "{0}" layout
+        Add {1} chars to {0} layout
     </sys:String>
 </ResourceDictionary>
