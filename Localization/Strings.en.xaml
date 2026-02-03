@@ -1,0 +1,155 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+
+    <!--===========AboutPage============-->
+    <sys:String x:Key="Contacts">Contact information</sys:String>
+    <sys:String x:Key="Welcome">Welcome to Capsoul!</sys:String>
+    <sys:String x:Key="AboutCapsoul">Capsoul!</sys:String>
+    <sys:String x:Key="DownloadButton">Download</sys:String>
+    <sys:String x:Key="CheckUpdateButton">Check for updates</sys:String>
+    <sys:String x:Key="ServiceDisabled">Service disabled</sys:String>
+
+    <!--=======================================================-->
+
+    
+    <!--===========KeyboardPage============-->
+    <sys:String x:Key="EditButton">Edit</sys:String>
+    <sys:String x:Key="PressAny">Press any button</sys:String>
+    <sys:String x:Key="Save">Save</sys:String>
+    <sys:String x:Key="Cancel">Cancel</sys:String>
+    <sys:String x:Key="Remove">Remove</sys:String>
+    <sys:String x:Key="AltMode">Alt mode</sys:String>
+
+    <sys:String x:Key="BindedButton">Key with a bind</sys:String>
+    <sys:String x:Key="SystemButton">System key</sys:String>
+    <sys:String x:Key="SelectedButton">Selected key</sys:String>
+    <!--=======================================================-->
+
+
+    <!--===========TranslitPage============-->
+    <sys:String x:Key="TransliterationPanelSettings">Transliteration panel settings</sys:String>
+    <sys:String x:Key="Change the language during transliteration">Change the language during transliteration</sys:String>
+    <sys:String x:Key="Size">Size</sys:String>
+    <sys:String x:Key="KeyСombinations">Key combinations</sys:String>
+    <sys:String x:Key="SelectFirst">(first, select the text)</sys:String>
+    <sys:String x:Key="OpenTranslit">Open the transliteration window</sys:String>
+    <sys:String x:Key="ChangeCase">Change case (upper/lower)</sys:String>
+    <sys:String x:Key="MergingLayouts">Merging layouts</sys:String>
+    <sys:String x:Key="You have similar keyboard layouts">
+        You have similar keyboard layouts. Select from the list which ones you want to merge
+    </sys:String>
+    <sys:String x:Key="AssignmentConflict">Key assignment conflict detected:</sys:String>
+    <sys:String x:Key="AddAsAlt">Add as Alt</sys:String>
+    <sys:String x:Key="Skip">Skip</sys:String>
+    <sys:String x:Key="Replace">Replace</sys:String>
+    <sys:String x:Key="AddCharactersButtonText">Add characters</sys:String>
+    <sys:String x:Key="NeedAdmin">⚠️Administrator rights are required to perform this action.</sys:String>
+    <sys:String x:Key="AddCharacters">Add {1} chars to {0} layout</sys:String>
+    <sys:String x:Key="RemoveLayout">Remove {0} keyboard layout</sys:String>
+    <sys:String x:Key="ThisIsDemo" xml:space="preserve">This is a 1:1 scale demonstration panel.
+Turn the slider below to adjust the size for convenient viewing.</sys:String>
+    <!--=======================================================-->
+
+    
+    <!--===========SnippetsEditortPage============-->
+    <sys:String x:Key="OpenSnippet">Open the snippets window</sys:String>
+    <sys:String x:Key="Navigation">Navigation</sys:String>
+    <sys:String x:Key="SelectSnippet">Select snippet</sys:String>
+    <sys:String x:Key="Zoom">Scale</sys:String>
+    <sys:String x:Key="Width">Width</sys:String>
+    <sys:String x:Key="AddNewButton">Add new button</sys:String>
+    <sys:String x:Key="EnterText">Enter text here...</sys:String>
+    <sys:String x:Key="Add">Add</sys:String>
+    <sys:String x:Key="Mode">Mode</sys:String>
+    <!--=======================================================-->
+
+
+    <!--===========Menu============-->
+    <sys:String x:Key="KeyboardPage">KeyboardPage</sys:String>
+    <sys:String x:Key="Transliteration">Transliteration</sys:String>
+    <sys:String x:Key="SnippetPanelEditor">Snippets Panel Editor</sys:String>
+    <sys:String x:Key="About">About</sys:String>
+    <sys:String x:Key="Settings">Settings</sys:String>
+    <!--=======================================================-->
+    
+
+    <!--===========Display mode============-->
+    <sys:String x:Key="Display mode">Display mode</sys:String>
+    <sys:String x:Key="Near cursor">Near cursor</sys:String>
+    <sys:String x:Key="Follow cursor">Follow cursor</sys:String>
+    <sys:String x:Key="Screen center">Screen center</sys:String>
+    <!--=======================================================-->
+
+    <!--SettingsPage-->
+    <sys:String x:Key="Lang">Language</sys:String>
+    <sys:String x:Key="Theme">Theme</sys:String>
+    <sys:String x:Key="StartWithWin">Start applications automatically on startup</sys:String>
+    <sys:String x:Key="CheckUpdate">Automatically check for updates</sys:String>
+    <sys:String x:Key="UseGameMode">Use game mode</sys:String>
+<!--========================================-->
+    
+
+    <!--LayoutTransliterationPage Tutorial-->
+    <sys:String x:Key="LayoutTransliterationPage.Tutorial.1" xml:space="preserve">Transliteration is a useful feature for users who work with two or more language layouts. It allows you to quickly convert text typed in the wrong layout into the correct version without having to retype it.
+If necessary, you can always disable this feature if you don't need it.</sys:String>
+    <sys:String x:Key="LayoutTransliterationPage.Tutorial.2">To open the transliteration window, select the text typed in the wrong layout, 
+        then hold down Caps Lock and press the space bar until the desired layout appears.</sys:String>
+    <sys:String x:Key="LayoutTransliterationPage.Tutorial.3">The transliteration window looks like this</sys:String>
+    <sys:String x:Key="LayoutTransliterationPage.Tutorial.4">You can change the size of the transliteration window using this slider.</sys:String>
+    <sys:String x:Key="LayoutTransliterationPage.Tutorial.5" xml:space="preserve">Set this switch to the “on” position to switch to the transliterated layout.
+
+If several layouts are suitable for transliteration, the first one in the list will be selected.</sys:String>
+    <sys:String x:Key="LayoutTransliterationPage.Tutorial.6">Display mode allows you to select the position of 
+        the transliteration window on the screen.</sys:String>
+    <sys:String x:Key="LayoutTransliterationPage.Tutorial.7" xml:space="preserve">If you accidentally typed text in uppercase, select it, press Caps Lock and Shift twice to convert the text to lowercase.
+This combination also works in reverse.</sys:String>
+    <sys:String x:Key="LayoutTransliterationPage.Tutorial.8">If you have two very similar layouts, 
+        you can automatically combine them into one using key bindings.</sys:String>
+    <!--=======================================================-->
+
+
+    <!--LayoutTransliterationPage Tutorial-->
+    <sys:String x:Key="SnippetsEditorPage.Tutorial.1">Snippets Panel allows you to create pre-written text blocks. 
+        You can add templates, email addresses, frequently used phrases, signatures, addresses, phone numbers, 
+        or standard responses so that you have everything at your fingertips and 
+        can quickly insert them where needed.</sys:String>
+    <sys:String x:Key="SnippetsEditorPage.Tutorial.2">To add a new snippet, enter the desired text and click the “Add” button.</sys:String>
+    <sys:String x:Key="SnippetsEditorPage.Tutorial.3">To delete a snippet, click on it, and a 🅧 button will appear. Click it to delete the snippet.</sys:String>
+    <sys:String x:Key="SnippetsEditorPage.Tutorial.4">To change the order of snippets, hold down the left mouse button on the desired snippet and drag it to the desired location. The item you are dragging will become semi-transparent.</sys:String>
+    <sys:String x:Key="SnippetsEditorPage.Tutorial.5">You can change the appearance of the panel: scale it to change the size of snippets and adjust the width to conveniently place blocks. The height of the panel is set automatically.</sys:String>
+    <sys:String x:Key="SnippetsEditorPage.Tutorial.6">Display mode allows you to select the position of the window with snippets on the screen.</sys:String>
+    <sys:String x:Key="SnippetsEditorPage.Tutorial.7">To use the snippet panel, place the cursor where you want to insert text and press Caps + Tab. While holding down Caps, select a snippet with the mouse and click on it, or use the arrow keys to navigate and confirm your selection with the Enter key.</sys:String>
+    <!--=======================================================-->
+
+    <!--KeyboardPage Tutorial-->
+    <sys:String x:Key="KeyboardPage.Tutorial.1" xml:space="preserve">On this page, one can configure text bindings for keyboard keys.
+
+Each binding specifies the text that will be inserted in place of the standard character.</sys:String>
+    <sys:String x:Key="KeyboardPage.Tutorial.2">Advice: If one wishes to utilize binds for an alternate language layout,
+        it is recommended to navigate to Transliteration to configure them automatically.</sys:String>
+    <sys:String x:Key="KeyboardPage.Tutorial.3" xml:space="preserve">All binds operate in conjunction with the [Caps Lock] key.
+When you press the [Caps Lock] key, it locks in anticipation of a combination.
+To use it in normal mode, release the key immediately.</sys:String>
+    <sys:String x:Key="KeyboardPage.Tutorial.4">For your convenience, a virtual keyboard is positioned before you, which will assist 
+        you in selecting the desired button.</sys:String>
+    <sys:String x:Key="KeyboardPage.Tutorial.5" xml:space="preserve">Select any key (except for system keys) to which you want to assign text and proceed to the next step.
+
+You can also press the desired key on your physical keyboard, and it will be detected automatically.</sys:String>
+    <sys:String x:Key="KeyboardPage.Tutorial.6">In the editing panel, you see the selected key and the text it inserts.</sys:String>
+    <sys:String x:Key="KeyboardPage.Tutorial.7" xml:space="preserve">To change or add text:
+    Click the “Edit” button
+    Enter the desired text in the input field
+    Click “Save.”</sys:String>
+    <sys:String x:Key="KeyboardPage.Tutorial.8">If the key already has a bind, you can use Alt Mode — 
+        it allows you to add a second value for 
+        the same button without overwriting the existing bind.</sys:String>
+    <sys:String x:Key="KeyboardPage.Tutorial.9">You now have an expanded editing panel that shows an
+        alternative bind for the selected key.</sys:String>
+    <sys:String x:Key="KeyboardPage.Tutorial.10">You can quickly swap the main and secondary text using this button.</sys:String>
+    <sys:String x:Key="KeyboardPage.Tutorial.11">To view the text of a key binding, you don't have to press it — 
+        just hover your cursor over it on the virtual keyboard.</sys:String>
+    <sys:String x:Key="KeyboardPage.Tutorial.12">The legend shows the meaning of the key colors so you don't get confused.</sys:String>
+    <!--=======================================================-->
+</ResourceDictionary>

@@ -1,0 +1,41 @@
+﻿<Page x:Class="Capsoul.UI.Pages.SettingsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Capsoul.UI.Pages"
+      xmlns:s="clr-namespace:Capsoul"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="SettingsPage">
+    <Page.Resources>
+        <Style TargetType="TextBlock" BasedOn="{StaticResource basic}"/>
+        <Style TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+            <Setter Property="Margin" Value="0,20"/>
+        </Style>
+    </Page.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" MinWidth="300" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="50">
+        <StackPanel>
+            <Grid>
+                <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top">
+                    <TextBlock Text="{DynamicResource Lang}"/>
+                    <ComboBox  Width="120" x:Name="LangComboBox"/>
+                </StackPanel>
+                <StackPanel HorizontalAlignment="Right" VerticalAlignment="Top">
+                    <TextBlock Text="{DynamicResource Theme}"/>
+                    <ComboBox  Width="120" x:Name="ThemeComboBox"/>
+                </StackPanel>
+            </Grid>
+            <CheckBox x:Name="AutoStartCheckBox" IsChecked="{Binding AutoStart, Source={x:Static s:AppState.Instance}, Mode=TwoWay}">
+                <TextBlock Text="{DynamicResource StartWithWin}"/>
+            </CheckBox>
+            <CheckBox IsEnabled="False">
+                <TextBlock Text="{DynamicResource CheckUpdate}"/>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding GameMode, Source={x:Static s:AppState.Instance}, Mode=TwoWay}">
+                <TextBlock Text="{DynamicResource UseGameMode}"/>
+            </CheckBox>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

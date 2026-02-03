@@ -1,0 +1,164 @@
+﻿<UserControl x:Class="Capsoul.UI.Controls.KeyboardBinder"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Capsoul.UI.Controls"
+             xmlns:root="clr-namespace:Capsoul">
+
+    <UserControl.Resources>
+
+        <Style TargetType="Button" x:Key="Keyboard key" BasedOn="{StaticResource KeyboardKeyStyle}">
+            <Setter Property="ToolTip" Value="{x:Null}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="ToolTipService.InitialShowDelay" Value="0"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsAssigned}" Value="True">
+                    <Setter Property="ToolTip">
+                        <Setter.Value>
+                            <ToolTip>
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Text.Main}"/>
+                                    <TextBlock Text="{Binding Text.Alt}"/>
+                                </StackPanel>
+                            </ToolTip>
+                        </Setter.Value>
+                    </Setter>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding IsEmpty}" Value="True">
+                    <Setter Property="Opacity" Value="0"/>
+                    <Setter Property="IsHitTestVisible" Value="False"/>
+                    <Setter Property="Focusable" Value="False"/>
+                    <Setter Property="ToolTip" Value="{x:Null}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding IsSystem}" Value="True">
+                    <Setter Property="Cursor" Value="Arrow" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <ItemsPanelTemplate x:Key="KeyboardRowPanel">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"/>
+        </ItemsPanelTemplate>
+
+        <ItemsPanelTemplate x:Key="KeyboardMainPanel">
+            <StackPanel Orientation="Vertical" HorizontalAlignment="Left"/>
+        </ItemsPanelTemplate>
+
+        <DropShadowEffect x:Key="DropShadow"
+              BlurRadius="20"
+              ShadowDepth="2"
+              Color="#000000"
+              Opacity="0.35"/>
+
+        <Style TargetType="ToolTip">
+            <Setter Property="OverridesDefaultStyle" Value="True"/>
+            <Setter Property="HasDropShadow" Value="True"/>
+            <Setter Property="Background" Value="{DynamicResource BackgroundBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToolTip">
+                        <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{DynamicResource AccentLightBrush}"
+                            BorderThickness="1"
+                            CornerRadius="8"
+                            Padding="{TemplateBinding Padding}"
+                            SnapsToDevicePixels="True"
+                            Effect="{StaticResource DropShadow}">
+
+                            <StackPanel Orientation="Vertical" Margin="2">
+                                <TextBlock Text="{Binding Text.Main}"  FontWeight="Bold" Foreground="{DynamicResource ForegroundBrush}"/>
+                                <TextBlock Text="{Binding Text.Alt}" Foreground="Gray">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                            <Style.Triggers>
+                                                <DataTrigger 
+                                                    Binding="{Binding Source={x:Static root:AppState.Instance}, Path=AltMode}" 
+                                                    Value="False">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                </DataTrigger>
+                                                <Trigger Property="Text" Value="">
+                                                    <Setter Property="Height" Value="0"/>
+                                                </Trigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <DataTemplate x:Key="KeyboardRowTemplate">
+            <ItemsControl ItemsSource="{Binding}"
+                      ItemsPanel="{StaticResource KeyboardRowPanel}">
+                <ItemsControl.Style>
+                    <Style TargetType="ItemsControl">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Count}" Value="0">
+                                <Setter Property="Height" Value="44"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ItemsControl.Style>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Button Content="{Binding Label}"
+                            Style="{StaticResource Keyboard key}" Click="Button_Click" Cursor="Hand"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </DataTemplate>
+    </UserControl.Resources>
+    
+    <ItemsControl ItemsSource="{Binding Sections}">
+        <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+                <StackPanel Orientation="Horizontal"/>
+            </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+            <DataTemplate>
+                <ItemsControl ItemsSource="{Binding Rows}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Vertical"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <ItemsControl ItemsSource="{Binding Keys}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal"/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button
+                                        Content="{Binding Label}"
+                                        Width="{Binding Width}"
+                                        Style="{StaticResource Keyboard key}"
+                                        Click="Button_Click"/>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <DataTemplate.Resources>
+                    <Style TargetType="ItemsControl">
+                        <Setter Property="Margin" Value="0,0,5,0"/>
+                    </Style>
+                </DataTemplate.Resources>
+            </DataTemplate>
+        </ItemsControl.ItemTemplate>
+    </ItemsControl>
+</UserControl>

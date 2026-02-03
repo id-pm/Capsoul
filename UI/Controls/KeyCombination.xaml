@@ -1,0 +1,71 @@
+﻿<UserControl x:Class="Capsoul.UI.Controls.KeyCombination"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Capsoul.UI.Controls"
+             >
+    <UserControl.Resources>
+        <Style TargetType="Button" x:Key="Key" BasedOn="{StaticResource KeyboardKeyStyle}">
+            <Setter Property="IsHitTestVisible" Value="False"/>
+            <Setter Property="Margin" Value="0,0,0,0"/>
+        </Style>
+        <Style TargetType="TextBlock" x:Key="L">
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="Margin" Value="5,0"/>
+            <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}"/>
+        </Style>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+    </UserControl.Resources>
+    <StackPanel Orientation="Horizontal">
+        <ItemsControl ItemsSource="{Binding Keys, RelativeSource={RelativeSource AncestorType=UserControl}}" AlternationCount="100">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <StackPanel Orientation="Horizontal"/>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal">
+                        <Grid Visibility="{Binding ShowPluses,
+                            RelativeSource={RelativeSource AncestorType=UserControl},
+                            Converter={StaticResource BoolToVis}}">
+                            <TextBlock Text="+"
+                                Margin="4,0"
+                                VerticalAlignment="Center"
+                                >
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource L}">
+                                        <Setter Property="Visibility" Value="Visible"/>
+
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding (ItemsControl.AlternationIndex),
+          RelativeSource={RelativeSource AncestorType=ContentPresenter}}"
+                     Value="0">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                            </DataTrigger>
+
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </Grid>
+                        <Button Content="{Binding Text}"
+                            Width="{Binding Width}"
+                            Style="{StaticResource Key}" />
+                    </StackPanel>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <TextBlock Text=" ⮕ "
+                   Style="{StaticResource L}"
+                   VerticalAlignment="Center"/>
+        <TextBlock Text="{Binding ResultText, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                   FontSize="20"
+                   VerticalAlignment="Center"/>
+    </StackPanel>
+</UserControl>

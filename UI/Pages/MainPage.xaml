@@ -1,0 +1,67 @@
+﻿<Page x:Class="Capsoul.UI.Pages.MainPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:svg ="clr-namespace:Capsoul.UI.SvgViewer"
+      xmlns:local="clr-namespace:Capsoul.UI.Pages"
+      xmlns:ui="clr-namespace:Capsoul.UI.Controls"
+      Title="MainPage">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0" Margin="0,50" Orientation="Vertical">
+            <TextBlock Text="{DynamicResource Welcome}" 
+                       Style="{StaticResource TitlePage}" 
+                       FontSize="28"
+                       FontWeight="Bold"/>
+            <TextBlock Text="{DynamicResource AboutCapsoul}"
+                       Style="{StaticResource basic}"
+                       FontSize="16"
+                       TextWrapping="Wrap"
+                       Margin="15,5,0,0"/>
+        </StackPanel>
+        <Grid Grid.Row="1">
+            <TextBlock Text="{DynamicResource CheckUpdateButton}"
+                Style="{StaticResource TitlePage}"/>
+            <ui:UpdateInfo  Margin="0, 50" Width="400" HorizontalAlignment="Left"/>
+        </Grid>
+        <StackPanel Grid.Row="2" VerticalAlignment="Bottom" Orientation="Vertical">
+            <TextBlock Style="{StaticResource TitlePage}" Text="{DynamicResource Contacts}"/>
+            <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Disabled">
+                <ItemsControl ItemsSource="{Binding Contacts}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Background="Transparent" BorderThickness="0" Cursor="Hand"
+                                 Click="ContactButton_Click" Style="{DynamicResource ContactButtonStyle}">
+                                <StackPanel Orientation="Horizontal" Margin="5,0">
+                                    <svg:Svg Width="20" Height="20" Margin="0,0,5,0" FileName="{Binding Icon}" Path="Social">
+                                        <svg:Svg.Style>
+                                            <Style TargetType="svg:Svg">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding UseForegroundBrush}" Value="True">
+                                                        <Setter Property="Fill" Value="{DynamicResource ForegroundBrush}"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </svg:Svg.Style>
+                                    </svg:Svg>
+                                    <TextBlock Text="{Binding Text}" Style="{StaticResource basic}"  VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </StackPanel>
+    </Grid>
+</Page>

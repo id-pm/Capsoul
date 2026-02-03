@@ -1,0 +1,43 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+
+    <Color x:Key="AccentLightColor">#4CC2FF</Color>
+    <Color x:Key="BackgroundColor">#FFFFFF</Color>
+    <Color x:Key="BorderColor">#CCCCCC</Color>
+
+    <SolidColorBrush x:Key="BindedButtonColor" Color="Orange"/>
+    <SolidColorBrush x:Key="SystemButtonColor" Color="OrangeRed"/>
+    <SolidColorBrush x:Key="SelectedButtonColor" Color="DodgerBlue"/>
+
+    <SolidColorBrush x:Key="BackgroundMenuBrush" Color="#F9F9F9"/>
+    <SolidColorBrush x:Key="BackgroundButtonBrush" Color="#F0F0F0"/>
+
+    <SolidColorBrush x:Key="ComboBoxAccentBrush" Color="{DynamicResource AccentLightColor}" />
+    <SolidColorBrush x:Key="ComboBoxNormalBackgroundBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="ComboBoxNormalForegroundBrush" Color="#333333" />
+    <SolidColorBrush x:Key="ComboBoxDisabledForegroundBrush" Color="#999999" />
+    <SolidColorBrush x:Key="ComboBoxDisabledBackgroundBrush" Color="#EEEEEE" />
+    <SolidColorBrush x:Key="ComboBoxDisabledBorderBrush" Color="{DynamicResource BorderColor}" />
+
+    <SolidColorBrush x:Key="SliderTrackBrush" Color="#D0D0D0"/>
+    <SolidColorBrush x:Key="SliderThumbBrush" Color="{DynamicResource AccentLightColor}"/>
+    <SolidColorBrush x:Key="SliderThumbHoverBrush" Color="DodgerBlue"/>
+
+    <SolidColorBrush x:Key="BackgroundBrush" Color="{DynamicResource BackgroundColor}"/>
+    <SolidColorBrush x:Key="BackgroundPanelBrush" Color="#FAFAFA"/>
+    <SolidColorBrush x:Key="BackgroundSnippetButtonBrush" Color="#EAEAEA"/>
+    <SolidColorBrush x:Key="BorderBrush" Color="{DynamicResource BorderColor}"/>
+    <SolidColorBrush x:Key="ForegroundBrush" Color="#222222"/>
+    <SolidColorBrush x:Key="AccentLightBrush" Color="{DynamicResource AccentLightColor}"/>
+    <SolidColorBrush x:Key="IndicatorOn" Color="LimeGreen"/>
+    <SolidColorBrush x:Key="IndicatorOff" Color="Gray"/>
+    <SolidColorBrush x:Key="GreenButton" Color="#28A745"/>
+
+    <SolidColorBrush x:Key="Ico1Brush" Color="#E5594F"/>
+    <SolidColorBrush x:Key="Ico2Brush" Color="#C45FA0"/>
+    <SolidColorBrush x:Key="Ico3Brush" Color="#F39A2B"/>
+    <SolidColorBrush x:Key="Ico4Brush" Color="#F0D043"/>
+    <SolidColorBrush x:Key="Ico5Brush" Color="#4A5699"/>
+    <SolidColorBrush x:Key="Ico6Brush" Color="#6277BA"/>
+</ResourceDictionary>

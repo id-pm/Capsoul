@@ -1,0 +1,81 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+
+    <PublishSingleFile>true</PublishSingleFile>
+
+    <Nullable>enable</Nullable>
+
+    <DebugType>none</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+
+
+    <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>
+    <CopyOutputPdbFiles>false</CopyOutputPdbFiles>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <SupportedOSPlatformVersion>7.0</SupportedOSPlatformVersion>
+  </PropertyGroup>
+<PropertyGroup Condition="'$(Configuration)'=='Debug'">
+  <DebugType>full</DebugType>
+  <DebugSymbols>true</DebugSymbols>
+</PropertyGroup>
+<ItemGroup>
+  <Compile Remove="Keyboards\**" />
+  <EmbeddedResource Remove="Keyboards\**" />
+  <None Remove="Keyboards\**" />
+  <Page Remove="Keyboards\**" />
+</ItemGroup>
+<ItemGroup>
+  <None Remove="Icons\Color\Abou2t.svg" />
+  <None Remove="Icons\Color\about.svg" />
+  <None Remove="Icons\Color\About2.svg" />
+  <None Remove="Icons\Color\help.svg" />
+  <None Remove="Icons\Color\Keyboard.svg" />
+  <None Remove="Icons\Color\menu.svg" />
+  <None Remove="Icons\Color\settings.svg" />
+  <None Remove="Icons\Color\snippetPanel.svg" />
+  <None Remove="Icons\Social\Discord.svg" />
+  <None Remove="Icons\Social\Email.svg" />
+  <None Remove="Icons\Social\Github.svg" />
+  <None Remove="Icons\Social\Telegram.svg" />
+</ItemGroup>
+<ItemGroup>
+  <Resource Include="Icons\Color\About.svg" />
+  <Resource Include="Icons\Color\Help.svg" />
+  <Resource Include="Icons\Color\Keyboard.svg" />
+  <Resource Include="Icons\Color\Menu.svg" />
+  <Resource Include="Icons\Color\Settings.svg" />
+  <Resource Include="Icons\Color\SnippetPanel.svg" />
+  <Resource Include="Icons\Color\Translit.svg" />
+  <Resource Include="Icons\Social\Discord.svg" />
+  <Resource Include="Icons\Social\Email.svg" />
+  <Resource Include="Icons\Social\Github.svg" />
+  <Resource Include="Icons\Social\Telegram.svg" />
+  <Resource Include="Resources\keyboard.json">
+    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+  </Resource>
+</ItemGroup>
+<ItemGroup>
+  <Compile Update="Properties\Settings.Designer.cs">
+    <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    <AutoGen>True</AutoGen>
+    <DependentUpon>Settings.settings</DependentUpon>
+  </Compile>
+</ItemGroup>
+<ItemGroup>
+  <None Update="Properties\Settings.settings">
+    <Generator>SettingsSingleFileGenerator</Generator>
+    <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+  </None>
+  <None Update="tray.ico">
+    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+  </None>
+  <None Update="tray2.ico">
+    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+  </None>
+</ItemGroup>
+</Project>

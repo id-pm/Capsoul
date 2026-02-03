@@ -1,0 +1,168 @@
+﻿<UserControl x:Class="Capsoul.UI.Controls.MenuControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:anim="clr-namespace:Capsoul.UI.Animations"
+             xmlns:ui="clr-namespace:Capsoul.UI.SvgViewer"
+             xmlns:local="clr-namespace:Capsoul"
+             DataContext="{x:Static local:AppState.Instance}"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="200">
+    <UserControl.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource BackgroundButtonBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Height" Value="{Binding MinButtonSize}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <Border x:Name="border"
+                            Background="{DynamicResource BackgroundButtonBrush}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            CornerRadius="6"
+                            BorderThickness="{TemplateBinding BorderThickness}">
+
+                                <Grid Margin="8,0,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Ico -->
+                                    <ui:Svg Grid.Column="0"
+                                    FileName="{Binding Content.Icon, RelativeSource={RelativeSource TemplatedParent}}"
+                                    Width="40"
+                                    Height="40"
+                                    VerticalAlignment="Center"
+                                    HorizontalAlignment="Left"/>
+
+                                    <!-- Text -->
+                                    <TextBlock Grid.Column="1"
+                                       x:Name="TextBlockLabel"
+                                       Text="{Binding Content.Text, RelativeSource={RelativeSource TemplatedParent}}"
+                                       VerticalAlignment="Center"
+                                       HorizontalAlignment="Left"
+                                       TextWrapping="Wrap"
+                                       Margin="20,0,0,0"
+                                       Foreground="{DynamicResource ForegroundBrush}"/>
+                                </Grid>
+                            </Border>
+
+                            <Border x:Name="indicator" 
+                            Background="Transparent"
+                            CornerRadius="6,0,0,6" 
+                            HorizontalAlignment="Left" 
+                            Width="4" Margin="1,1,0,1"/>
+
+                            <!-- VisualStates -->
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal"/>
+
+                                    <VisualState x:Name="MouseOver">
+                                        <Storyboard>
+                                            <ColorAnimation 
+                                        Storyboard.TargetName="border"
+                                        Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                        To="{DynamicResource AccentLightColor}"
+                                        Duration="0:0:0.25"/>
+                                        </Storyboard>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                        </Grid>
+
+                        <ControlTemplate.Triggers>
+                            <DataTrigger Value="False" Binding="{Binding IsMenuOpened}">
+                                <Setter TargetName="TextBlockLabel" Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+
+                            <Trigger Property="Tag" Value="Active">
+                                <Setter TargetName="indicator" Property="Background" Value="{DynamicResource AccentLightBrush}"/>
+                                <Setter TargetName="border" Property="Background" Value="{DynamicResource BackgroundButtonBrush}"/>
+                            </Trigger>
+
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <EventSetter Event="Click" Handler="SelectMenuOption"/>
+        </Style>
+
+
+        <Style x:Key="Border" TargetType="Border">
+            <Setter Property="LayoutTransform">
+                <Setter.Value>
+                    <ScaleTransform x:Name="scale" 
+                        ScaleX="{Binding ZoomMenu, Source={x:Static local:AppState.Instance}, Mode=TwoWay}" 
+                        ScaleY="{Binding ZoomMenu, Source={x:Static local:AppState.Instance}, Mode=TwoWay}"/>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Background" Value="{DynamicResource BackgroundMenuBrush}"/>
+            <Setter Property="MinHeight" Value="250"/>
+            <Setter Property="MaxWidth" Value="250"/>
+            <Setter Property="MinWidth" Value="250"/>
+            <Style.Triggers>
+
+                <DataTrigger  Value="False" Binding="{Binding IsMenuOpened}">
+                    <Setter Property="MinWidth" Value="0"/>
+                    <Setter Property="Width" Value="{Binding MinButtonSizeWithBorder}"/>
+                </DataTrigger>
+
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Value="False" Binding="{Binding IsMenuPinned}"/>
+                        <Condition Value="False" Binding="{Binding IsMenuOpened}"/>
+                    </MultiDataTrigger.Conditions>
+                    <Setter Property="Background" Value="Transparent"/>
+                    <Setter Property="Height" Value="{Binding MinButtonSizeWithBorder}"/>
+                    <Setter Property="MinHeight" Value="{Binding MinButtonSizeWithBorder}"/>
+                    <Setter Property="VerticalAlignment" Value="Top"/>
+                    <Setter Property="RenderTransform">
+                        <Setter.Value>
+                            <ScaleTransform 
+                                ScaleX=".7" 
+                                ScaleY=".7" />
+                        </Setter.Value>
+                    </Setter>
+                </MultiDataTrigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+
+    <Border Style="{StaticResource Border}">
+        <Grid x:Name="MenuOptions" >
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0">
+                <Button x:Name="MenuButton" Width="{Binding MinButtonSize}" MaxWidth="{Binding MinButtonSize}" HorizontalAlignment="Left" Click="ToggleMenu_Click" Tag="Menu"/>
+            </StackPanel>
+            <StackPanel Grid.Row="1">
+                <StackPanel.Style>
+                    <Style TargetType="StackPanel">
+                        <Setter Property="Visibility" Value="Visible"/>
+                        <Style.Triggers>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Value="False" Binding="{Binding IsMenuPinned}"/>
+                                    <Condition Value="False" Binding="{Binding IsMenuOpened}"/>
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </MultiDataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </StackPanel.Style>
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

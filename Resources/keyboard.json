@@ -1,0 +1,1195 @@
+{
+  "id": "full_keyboard_us",
+  "name": "Full Keyboard (US)",
+  "sections": [
+    {
+      "id": "main",
+      "rows": [
+        {
+          "keys": [
+            {
+              "id": "Esc",
+              "gapBefore": 20,
+              "states": [
+                {
+                  "state": "Default",
+                  "virtualKey": 27
+                }
+              ]
+            },
+            {
+              "id": "F1",
+              "gapBefore": 24,
+              "states": [
+                {
+                  "state": "Default",
+                  "virtualKey": 112
+                }
+              ]
+            },
+            {
+              "id": "F2",
+              "states": [
+                {
+                  "state": "Default",
+                  "virtualKey": 113
+                }
+              ]
+            },
+            {
+              "id": "F3",
+              "states": [
+                {
+                  "state": "Default",
+                  "virtualKey": 114
+                }
+              ]
+            },
+            {
+              "id": "F4",
+              "states": [
+                {
+                  "state": "Default",
+                  "virtualKey": 115
+                }
+              ]
+            },
+            {
+              "id": "F5",
+              "gapBefore": 24,
+              "states": [
+                {
+                  "state": "Default",
+                  "virtualKey": 116
+                }
+              ]
+            },
+            {
+              "id": "F6",
+              "states": [
+                {
+                  "state": "Default",
+                  "virtualKey": 117
+                }
+              ]
+            },
+            {
+              "id": "F7",
+              "states": [
+                {
+                  "state": "Default",
+                  "virtualKey": 118
+                }
+              ]
+            },
+            {
+              "id": "F8",
+              "states": [
+                {
+                  "state": "Default",
+                  "virtualKey": 119
+                }
+              ]
+            },
+            {
+              "id": "F9",
+              "gapBefore": 24,
+              "states": [
+                {
+                  "state": "Default",
+                  "virtualKey": 120
+                }
+              ]
+            },
+            {
+              "id": "F10",
+              "states": [
+                {
+                  "state": "Default",
+                  "virtualKey": 121
+                }
+              ]
+            },
+            {
+              "id": "F11",
+              "states": [
+                {
+                  "state": "Default",
+                  "virtualKey": 122
+                }
+              ]
+            },
+            {
+              "id": "F12",
+              "states": [
+                {
+                  "state": "Default",
+                  "virtualKey": 123
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "keys": [
+            {
+              "id": "Oem3",
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "`",
+                  "virtualKey": 192
+                }
+              ]
+            },
+            {
+              "id": "D1",
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "1",
+                  "virtualKey": 49
+                }
+              ]
+            },
+            {
+              "id": "D2",
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "2",
+                  "virtualKey": 50
+                }
+              ]
+            },
+            {
+              "id": "D3",
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "3",
+                  "virtualKey": 51
+                }
+              ]
+            },
+            {
+              "id": "D4",
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "4",
+                  "virtualKey": 52
+                }
+              ]
+            },
+            {
+              "id": "D5",
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "5",
+                  "virtualKey": 53
+                }
+              ]
+            },
+            {
+              "id": "D6",
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "6",
+                  "virtualKey": 54
+                }
+              ]
+            },
+            {
+              "id": "D7",
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "7",
+                  "virtualKey": 55
+                }
+              ]
+            },
+            {
+              "id": "D8",
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "8",
+                  "virtualKey": 56
+                }
+              ]
+            },
+            {
+              "id": "D9",
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "9",
+                  "virtualKey": 57
+                }
+              ]
+            },
+            {
+              "id": "D0",
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "0",
+                  "virtualKey": 48
+                }
+              ]
+            },
+            {
+              "id": "OemMinus",
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "-",
+                  "virtualKey": 189
+                }
+              ]
+            },
+            {
+              "id": "OemPlus",
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "=",
+                  "virtualKey": 187
+                }
+              ]
+            },
+            {
+              "id": "Back",
+              "width": 88,
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "Backspace",
+                  "virtualKey": 8
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "keys": [
+            {
+              "id": "Tab",
+              "width": 60,
+              "states": [
+                {
+                  "state": "Default",
+                  "virtualKey": 9
+                }
+              ]
+            },
+            {
+              "id": "Q",
+              "states": [
+                {
+                  "state": "Default",
+                  "virtualKey": 81
+                }
+              ]
+            },
+            {
+              "id": "W",
+              "states": [
+                {
+                  "state": "Default",
+                  "virtualKey": 87
+                }
+              ]
+            },
+            {
+              "id": "E",
+              "states": [
+                {
+                  "state": "Default",
+                  "virtualKey": 69
+                }
+              ]
+            },
+            {
+              "id": "R",
+              "states": [
+                {
+                  "state": "Default",
+                  "virtualKey": 82
+                }
+              ]
+            },
+            {
+              "id": "T",
+              "states": [
+                {
+                  "state": "Default",
+                  "virtualKey": 84
+                }
+              ]
+            },
+            {
+              "id": "Y",
+              "states": [
+                {
+                  "state": "Default",
+                  "virtualKey": 89
+                }
+              ]
+            },
+            {
+              "id": "U",
+              "states": [
+                {
+                  "state": "Default",
+                  "virtualKey": 85
+                }
+              ]
+            },
+            {
+              "id": "I",
+              "states": [
+                {
+                  "state": "Default",
+                  "virtualKey": 73
+                }
+              ]
+            },
+            {
+              "id": "O",
+              "states": [
+                {
+                  "state": "Default",
+                  "virtualKey": 79
+                }
+              ]
+            },
+            {
+              "id": "P",
+              "states": [
+                {
+                  "state": "Default",
+                  "virtualKey": 80
+                }
+              ]
+            },
+            {
+              "id": "OemOpenBrackets",
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "[",
+                  "virtualKey": 219
+                }
+              ]
+            },
+            {
+              "id": "Oem6",
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "]",
+                  "virtualKey": 221
+                }
+              ]
+            },
+            {
+              "id": "Oem102",
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "\\",
+                  "virtualKey": 226
+                }
+              ]
+            },
+            {
+              "id": "Oem5",
+              "width": 24,
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "/",
+                  "virtualKey": 220
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "keys": [
+            {
+              "id": "CapsLock",
+              "width": 72,
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "Caps Lock",
+                  "virtualKey": 20
+                }
+              ]
+            },
+            {
+              "id": "A",
+              "states": [
+                {
+                  "state": "Default",
+                  "virtualKey": 65
+                }
+              ]
+            },
+            {
+              "id": "S",
+              "states": [
+                {
+                  "state": "Default",
+                  "virtualKey": 83
+                }
+              ]
+            },
+            {
+              "id": "D",
+              "states": [
+                {
+                  "state": "Default",
+                  "virtualKey": 68
+                }
+              ]
+            },
+            {
+              "id": "F",
+              "states": [
+                {
+                  "state": "Default",
+                  "virtualKey": 70
+                }
+              ]
+            },
+            {
+              "id": "G",
+              "states": [
+                {
+                  "state": "Default",
+                  "virtualKey": 71
+                }
+              ]
+            },
+            {
+              "id": "H",
+              "states": [
+                {
+                  "state": "Default",
+                  "virtualKey": 72
+                }
+              ]
+            },
+            {
+              "id": "J",
+              "states": [
+                {
+                  "state": "Default",
+                  "virtualKey": 74
+                }
+              ]
+            },
+            {
+              "id": "K",
+              "states": [
+                {
+                  "state": "Default",
+                  "virtualKey": 75
+                }
+              ]
+            },
+            {
+              "id": "L",
+              "states": [
+                {
+                  "state": "Default",
+                  "virtualKey": 76
+                }
+              ]
+            },
+            {
+              "id": "Oem1",
+              "states": [
+                {
+                  "state": "Default",
+                  "label": ";",
+                  "virtualKey": 186
+                }
+              ]
+            },
+            {
+              "id": "OemQuotes",
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "'",
+                  "virtualKey": 222
+                }
+              ]
+            },
+            {
+              "id": "Return",
+              "width": 100,
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "Enter",
+                  "virtualKey": 13
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "keys": [
+            {
+              "id": "LShift",
+              "width": 96,
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "Shift",
+                  "virtualKey": 160
+                }
+              ]
+            },
+            {
+              "id": "Z",
+              "states": [
+                {
+                  "state": "Default",
+                  "virtualKey": 90
+                }
+              ]
+            },
+            {
+              "id": "X",
+              "states": [
+                {
+                  "state": "Default",
+                  "virtualKey": 88
+                }
+              ]
+            },
+            {
+              "id": "C",
+              "states": [
+                {
+                  "state": "Default",
+                  "virtualKey": 67
+                }
+              ]
+            },
+            {
+              "id": "V",
+              "states": [
+                {
+                  "state": "Default",
+                  "virtualKey": 86
+                }
+              ]
+            },
+            {
+              "id": "B",
+              "states": [
+                {
+                  "state": "Default",
+                  "virtualKey": 66
+                }
+              ]
+            },
+            {
+              "id": "N",
+              "states": [
+                {
+                  "state": "Default",
+                  "virtualKey": 78
+                }
+              ]
+            },
+            {
+              "id": "M",
+              "states": [
+                {
+                  "state": "Default",
+                  "virtualKey": 77
+                }
+              ]
+            },
+            {
+              "id": "OemComma",
+              "states": [
+                {
+                  "state": "Default",
+                  "label": ",",
+                  "virtualKey": 188
+                }
+              ]
+            },
+            {
+              "id": "OemPeriod",
+              "states": [
+                {
+                  "state": "Default",
+                  "label": ".",
+                  "virtualKey": 190
+                }
+              ]
+            },
+            {
+              "id": "Oem2",
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "/",
+                  "virtualKey": 191
+                }
+              ]
+            },
+            {
+              "id": "RShift",
+              "width": 120,
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "Shift",
+                  "virtualKey": 161
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "keys": [
+            {
+              "id": "LControl",
+              "width": 60,
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "Ctrl",
+                  "virtualKey": 162
+                }
+              ]
+            },
+            {
+              "id": "LWin",
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "Win",
+                  "virtualKey": 91
+                }
+              ]
+            },
+            {
+              "id": "LAlt",
+              "width": 60,
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "Alt",
+                  "virtualKey": 164
+                }
+              ]
+            },
+            {
+              "id": "Space",
+              "width": 252,
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "Space",
+                  "virtualKey": 32
+                }
+              ]
+            },
+            {
+              "id": "RAlt",
+              "width": 60,
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "Alt",
+                  "virtualKey": 165
+                }
+              ]
+            },
+            {
+              "id": "RWin",
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "Win",
+                  "virtualKey": 92
+                }
+              ]
+            },
+            {
+              "id": "Apps",
+              "width": 60,
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "Menu",
+                  "virtualKey": 93
+                }
+              ]
+            },
+            {
+              "id": "RControl",
+              "width": 60,
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "Ctrl",
+                  "virtualKey": 163
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "navigation",
+      "rows": [
+        {
+          "keys": [
+            {
+              "id": "PrintScreen",
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "Print\nScreen",
+                  "virtualKey": 44
+                }
+              ]
+            },
+            {
+              "id": "ScrollLock",
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "Scroll\nLock",
+                  "virtualKey": 145
+                }
+              ]
+            },
+            {
+              "id": "Pause",
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "Pause",
+                  "virtualKey": 19
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "keys": [
+            {
+              "id": "Insert",
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "Insert",
+                  "virtualKey": 45
+                }
+              ]
+            },
+            {
+              "id": "Home",
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "Home",
+                  "virtualKey": 36
+                }
+              ]
+            },
+            {
+              "id": "PageUp",
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "Page\nUp",
+                  "virtualKey": 33
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "keys": [
+            {
+              "id": "Delete",
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "Delete",
+                  "virtualKey": 46
+                }
+              ]
+            },
+            {
+              "id": "End",
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "End",
+                  "virtualKey": 35
+                }
+              ]
+            },
+            {
+              "id": "PageDown",
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "Page\nDown",
+                  "virtualKey": 34
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "keys": [
+            {}
+          ]
+        },
+        {
+          "keys": [
+            {},
+            {
+              "id": "ArrowUp",
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "↑",
+                  "virtualKey": 38
+                }
+              ]
+            },
+            {}
+          ]
+        },
+        {
+          "keys": [
+            {
+              "id": "ArrowLeft",
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "←",
+                  "virtualKey": 37
+                }
+              ]
+            },
+            {
+              "id": "ArrowDown",
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "↓",
+                  "virtualKey": 40
+                }
+              ]
+            },
+            {
+              "id": "ArrowRight",
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "→",
+                  "virtualKey": 39
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "numpad",
+      "rows": [
+        {
+          "keys": [
+            {}
+          ]
+        },
+        {
+          "keys": [
+            {
+              "id": "NumLock",
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "Num",
+                  "virtualKey": 144
+                }
+              ]
+            },
+            {
+              "id": "Divide",
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "/",
+                  "virtualKey": 111
+                }
+              ]
+            },
+            {
+              "id": "Multiply",
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "*",
+                  "virtualKey": 106
+                }
+              ]
+            },
+            {
+              "id": "Subtract",
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "-",
+                  "virtualKey": 109
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "keys": [
+            {
+              "id": "NumPad7",
+              "group": "NumLock",
+              "states": [
+                {
+                  "state": "On",
+                  "label": "7",
+                  "virtualKey": 103
+                },
+                {
+                  "state": "Off",
+                  "label": "Home",
+                  "virtualKey": 36
+                }
+              ]
+            },
+            {
+              "id": "NumPad8",
+              "group": "NumLock",
+              "states": [
+                {
+                  "state": "On",
+                  "label": "8",
+                  "virtualKey": 104
+                },
+                {
+                  "state": "Off",
+                  "label": "↑",
+                  "virtualKey": 38
+                }
+              ]
+            },
+            {
+              "id": "NumPad9",
+              "group": "NumLock",
+              "states": [
+                {
+                  "state": "On",
+                  "label": "9",
+                  "virtualKey": 105
+                },
+                {
+                  "state": "Off",
+                  "label": "Page\nUp",
+                  "virtualKey": 33
+                }
+              ]
+            },
+            {}
+          ]
+        },
+        {
+          "keys": [
+            {
+              "id": "NumPad4",
+              "group": "NumLock",
+              "states": [
+                {
+                  "state": "On",
+                  "label": "4",
+                  "virtualKey": 100
+                },
+                {
+                  "state": "Off",
+                  "label": "←",
+                  "virtualKey": 37
+                }
+              ]
+            },
+            {
+              "id": "NumPad5",
+              "group": "NumLock",
+              "states": [
+                {
+                  "state": "On",
+                  "label": "5",
+                  "virtualKey": 101
+                },
+                {
+                  "state": "Off",
+                  "label": "Clear",
+                  "virtualKey": 12
+                }
+              ]
+            },
+            {
+              "id": "NumPad6",
+              "group": "NumLock",
+              "states": [
+                {
+                  "state": "On",
+                  "label": "6",
+                  "virtualKey": 102
+                },
+                {
+                  "state": "Off",
+                  "label": "→",
+                  "virtualKey": 39
+                }
+              ]
+            },
+            {
+              "id": "Add",
+              "isTall": true,
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "+",
+                  "virtualKey": 107
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "keys": [
+            {
+              "id": "NumPad1",
+              "group": "NumLock",
+              "states": [
+                {
+                  "state": "On",
+                  "label": "1",
+                  "virtualKey": 97
+                },
+                {
+                  "state": "Off",
+                  "label": "End",
+                  "virtualKey": 35
+                }
+              ]
+            },
+            {
+              "id": "NumPad2",
+              "group": "NumLock",
+              "states": [
+                {
+                  "state": "On",
+                  "label": "2",
+                  "virtualKey": 98
+                },
+                {
+                  "state": "Off",
+                  "label": "↓",
+                  "virtualKey": 40
+                }
+              ]
+            },
+            {
+              "id": "NumPad3",
+              "group": "NumLock",
+              "states": [
+                {
+                  "state": "On",
+                  "label": "3",
+                  "virtualKey": 99
+                },
+                {
+                  "state": "Off",
+                  "label": "Page\nDown",
+                  "virtualKey": 34
+                }
+              ]
+            },
+            {}
+          ]
+        },
+        {
+          "keys": [
+            {
+              "id": "NumPad0",
+              "group": "NumLock",
+              "width": 84,
+              "states": [
+                {
+                  "state": "On",
+                  "label": "0",
+                  "virtualKey": 96
+                },
+                {
+                  "state": "Off",
+                  "label": "Insert",
+                  "virtualKey": 45
+                }
+              ]
+            },
+            {
+              "id": "Decimal",
+              "group": "NumLock",
+              "states": [
+                {
+                  "state": "On",
+                  "label": ".",
+                  "virtualKey": 110
+                },
+                {
+                  "state": "Off",
+                  "label": "Delete",
+                  "virtualKey": 46
+                }
+              ]
+            },
+            {
+              "id": "Enter",
+              "isTall": true,
+              "states": [
+                {
+                  "state": "Default",
+                  "label": "Enter",
+                  "virtualKey": 13
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
